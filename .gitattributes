@@ -1,0 +1,3 @@
+# Preserve source bytes, including the Gutenberg notice and licence.
+references/dewey-1910.txt -text
+references/peirce-1878.txt -text

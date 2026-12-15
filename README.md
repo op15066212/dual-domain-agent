@@ -1,6 +1,6 @@
 # Agent 最终架构：双域协同、自主求解、独立核验
 
-**版本 1.3 · 2026 年 12 月 15 日｜先理解问题，再选择解法；让反馈既能纠正做法，也能纠正前提。**
+**版本 1.4 · 2026 年 12 月 16 日｜主图逐点标注思想来源，附离线读本。**
 
 - [阅读离线原文](references/agent-2026-0hsZvO.md)
 - [下载 Markdown](https://raw.githubusercontent.com/op15066212/dual-domain-agent/main/references/agent-2026-0hsZvO.md)
@@ -20,42 +20,56 @@
 
 图中箭头表示信息可以往返，不规定求解顺序。模型与框架各自查看原话和实物。动态证据图贯穿全过程，双方共享依据，不必共享结论。
 
-**读图只抓一个区别：** 如果目标理解没错，改做法就够了；如果一开始就问错了问题，再努力优化也可能南辕北辙。第五节列出这些方法的思想来源。
+**读图方法。** 用图上的编号查第五节。每个节点都有思想出处、含义和例子。字母只标位置，箭头表示信息可以往返。
 
 ```text
-                 用户原话、语境与边界
-                          ↕
-            默认跳出框架，审视问题本身
-                          │
-        ┌─────────────────┼─────────────────┐
-    字面含义          隐含意图          潜在结构
-    明确要求          反讽隐喻          隐含前提
-    已知事实          表达目的          概念边界
-        └─────────────────┼─────────────────┘
-                          ↕
-           当前理解：什么结果算回答了问题？
-                          ↕
-             ┌────────────┴────────────┐
-          可说域                    显形域
-       提出可检验的解释          用原型表现直觉
-       推出不同预测   ←──→       比较作品与体验
-       用反例检验                从意外中发现新问题
-             └────────────┬────────────┘
-                          ↕
-     强模型    ←──→  动态证据图  ←──→   独立框架
-   自主选路与构造    来源与依赖       对照原话与实物
-   换方法或改假设    反例与修订       查找共同盲点
-        └─────────────────┼─────────────────┘
-                          ↓
-             对照原始愿望与当前有效要求
-         对题吗？做对了吗？检查能发现错吗？
-                          │
-          ├─ 做法有误 → 单环：改解法，回到求解
-          ├─ 前提可疑 → 双环：重审理解或核验规则
-          ├─ 依据不足 → 补证据，不急于判错
-          ├─ 确实受阻 → 交代缺口与恢复条件
-          └─ 已经达标 → 交付；新反例可重开相关判断
+             A01 原话 · A02 语境 · A03 边界
+                           ↕
+         A04 默认跳出框架，A05 审视问题本身
+                           │
+        ┌──────────────────┼──────────────────┐
+   A06 字面含义       A09 隐含意图       A13 潜在结构
+   A07 明确要求       A10 反讽           A14 隐含前提
+   A08 已知事实       A11 隐喻           A15 概念边界
+                      A12 表达目的
+        └──────────────────┼──────────────────┘
+                           ↕
+          A16 当前理解：什么结果才算回答了问题？
+                           ↕
+            ┌──────────────┴──────────────┐
+        B01 可说域                    B05 显形域
+        B02 提出解释                 B06 直觉
+        B03 推出预测       ←→        B07 原型
+        B04 反例检验                 B08 比较作品
+                                     B09 体验判断
+                                     B10 发现新问题
+            └──────────────┬──────────────┘
+                           ↕
+   C01 强模型   ←→   C06 动态证据图  ←→   C11 独立框架
+   C02 自主选路      C07 来源             C12 对照原话
+   C03 构造          C08 依赖             C13 对照实物
+   C04 换方法        C09 反例             C14 共同盲点
+   C05 改假设        C10 修订
+                           ↓
+            D01 原始愿望 · D02 当前要求
+       D03 对题吗？D04 做对了吗？D05 检查可靠吗？
+                           │
+   ┌─ 单环学习 Single-Loop Learning
+   │  D06 做法有误 → D07 改解法 → D08 返回求解 → C01
+   ├─ 双环学习 Double-Loop Learning
+   │  D09 前提可疑 → D10 重审理解 → A16
+   │                └ D11 重审核验 → C11
+   ├─ D12 依据不足 → D13 补证据 → C06
+   ├─ D14 确实受阻 → D15 缺口与 D16 恢复条件
+   └─ D17 达标 → D18 交付 → D19 反例重开 → C08
 ```
+
+**两条回路怎么选？** Chris Argyris（克里斯·阿吉里斯）与 Donald A. Schön（唐纳德·舍恩）研究了组织如何纠错。下面借用他们的区分，详见第五节 S10、S11。
+
+- **单环学习（Single-Loop Learning）** 保持目标和准则不变，调整行动。例：已确定要在拖动时刷新正文，修正只在松手后刷新的代码。
+- **双环学习（Double-Loop Learning）** 追问支配行动的假设是否本来就错了。例：当检查只看滑块位置时，先纠正“滑块动就代表正文动”的假设，再复验旧结果。
+
+缺证先补证。两条回路可以先后使用；重新检查假设不能代替用户修改要求。
 
 ## 一、同一个愿望，分别看什么？
 
@@ -463,7 +477,9 @@
 
 **1.2 → 1.3**：把语境复核、原型反馈、反例检验和两种纠错路径放进主图。增加同一故障的三组对照，区分改做法、改前提与补证据。方法按需选用，不增加强制流程。
 
-## 五、唯一元理论是否需要改变？
+**1.3 → 1.4**：将原有主图拆为可查阅的节点，补齐作者、思想解释及误用边界，保留原始著作与本文应用之间的区别。
+
+## 五、唯一元理论与节点出处
 
 **本设计保留一个元理论。** 用[《Agent 可废止推理的形式化 2026》](https://blog.lonae.com/posts/agent-2026-0hsZvO)解释已形成的判断如何接受、修订与撤回。选择它作为统一依据，不等于它已经证明了本架构的全部工程设计。
 
@@ -472,6 +488,8 @@
 文件保存自[博客原页](https://blog.lonae.com/posts/agent-2026-0hsZvO)，内容未经改写。下载整个仓库后，附录中的相对路径从仓库根目录解析；单独使用提示词时，请换成本机保存路径。
 
 原文权利归原权利人，不适用本仓库的 知识共享署名 4.0 许可。原文 SHA-256（文件校验值）：`62421ac76f384d5b444e81cfc15be2708b0e856a934f3fa790648b0b00b21f2a`。
+
+博客页作者字段为“博主”，未核实个人署名，不代填作者姓名。
 
 | 层次 | 回答的问题 | 例子 |
 |---|---|---|
@@ -485,21 +503,167 @@
 
 如何产生灵感、比较审美、分配算力或隔离权限，分别由创作方法、评价方式、调度策略和权限机制处理。它们可以改进或替换，无须另立元理论。
 
-### 沿着主图复用哪些思想？
+### 逐节点读图：59 个节点，四组问题
 
-**唯一元理论仍是可废止推理。** 它处理的是判断如何接受、修订和撤回。下表是设计借鉴，包含哲学、语用学和实践研究。左侧是思想来源，右侧是本架构的用法，不是原作者提出的智能体规范。
+每行先说明思想，再举例说明本架构如何使用它。编号只用于查阅，不是要求模型照做的步骤。点击 S 编号可看出处；完整作者和版本列在表后。多个节点共用一个思想时，重复引用，不为凑数另造理论。
 
-| 主图位置与思想来源 | 落到任务上 | 避免的误用 |
-|---|---|---|
-| 理解语境：[伽达默尔的诠释学](https://plato.stanford.edu/entries/gadamer/)和[格赖斯的会话含义](https://plato.stanford.edu/entries/implicature/) | 用整段对话解释一句话，再用这句话修正整体理解。分开“说了什么”和“借此表达什么”。 | 不用猜测的言外之意覆盖明确要求。 |
-| 重新提问：[柯林伍德的预设分析](https://plato.stanford.edu/entries/collingwood/)和[杜威的探究理论](https://plato.stanford.edu/entries/dewey/) | 从不明确的困扰中找出真正要回答的问题。拿掉一个默认条件，看问题是否仍成立。 | 重新定义问题不等于替用户改目标。 |
-| 生成候选：[皮尔士的溯因推理](https://plato.stanford.edu/entries/abduction/peirce.html) | 为意外现象提出可能解释，推出不同预测，优先找能区分它们的例子。 | 解释得通不等于已经证实。 |
-| 让经验显形：[朗格的符号形式](https://plato.stanford.edu/entries/langer/)和[波兰尼的默会知识](https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368.html) | 说不清时，用作品展示差别。可以先知道怎样做，再逐步说清为什么。 | 不把双域等同于两种媒介，也不把直觉当证明。 |
-| 从行动中学习：[舍恩的反思性实践](https://doi.org/10.1016/0950-7051(92)90020-G) | 让草图、程序或构造暴露原先没想到的限制，必要时重画问题边界。 | 原型不只用来展示既定方案。 |
-| 独立核验：[波普尔的可反驳性](https://plato.stanford.edu/entries/popper/)和[朗基诺对公开批评的研究](https://plato.stanford.edu/entries/scientific-objectivity/) | 指出什么结果会推翻判断，让不同方法有机会发现共同盲点，并说明反对意见改变了什么。 | 多人同意不能代替独立证据。 |
-| 处理反例：[拉卡托斯的证明与反驳](https://plato.stanford.edu/entries/lakatos/) | 追查反例击中了原命题、定义还是证明中的某一步。修订后的命题另列。 | 不能把反例排除在新定义外，就说原命题已证。 |
-| 选择修订层次：[阿吉里斯的双环学习](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) | 区分“做法有误”和“支配做法的假设有误”。必要时连检查方法一起重审。 | 不是每次失败都要推翻整套框架。 |
-| 限定撤回范围：[可废止推理](https://plato.stanford.edu/entries/logic-defeasible/)与[信念修订](https://plato.stanford.edu/entries/formal-belief/) | 依据动态证据图复查支持链。保留仍有独立依据的判断，撤回失据部分。 | 依赖追踪是工程做法，不等于已实现全部形式公理。 |
+### A · 从原话到可修订的理解
+
+| 节点 | 思想与出处 | 这项思想说什么 | 在这里怎样用 |
+|---|---|---|---|
+| A01 原话 | 诠释学·伽达默尔 [S1](https://plato.stanford.edu/entries/gadamer/) | 理解要回到文本，而不是只读自己的概括。 | 保留“按住期间”，不能摘要成“滑动后”。 |
+| A02 语境 | 诠释学循环·伽达默尔 [S1](https://plato.stanford.edu/entries/gadamer/) | 局部依靠整体理解，局部也能纠正整体。 | 一句“真快啊”要和等待经过一起读。 |
+| A03 边界 | 言语行为·奥斯汀 [S3](https://plato.stanford.edu/entries/speech-acts/) | 提问、请求、承诺的效力不同。 | “能不能发布？”不自动等于批准发布。 |
+| A04 跳出框架 | 问题重构·舍恩 [S9](https://doi.org/10.1016/0950-7051(92)90020-G) | 先看原有看法让什么变得显眼，又遮住了什么。 | “优化按钮”也许漏掉了正文根本没更新。 |
+| A05 审视问题 | 探究理论·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 从不确定的处境中形成具体可研究的问题。 | 把“很慢”暂分为等待数据和显示延迟。 |
+| A06 字面含义 | 说出与含意·格赖斯 [S2](https://plato.stanford.edu/entries/implicature/) | 先辨认话语直接说了什么，再推断言外之意。 | “真快”字面在评价速度，不足以证明满意。 |
+| A07 明确要求 | 言语行为·奥斯汀 [S3](https://plato.stanford.edu/entries/speech-acts/) | 要辨认说话者借这句话要求对方做什么。 | “不超过 30 秒”是上限，不是建议时长。 |
+| A08 已知事实 | 可废止推理·可核实前提 [S17](https://plato.stanford.edu/entries/logic-defeasible/) | 现有依据支持的事实也有适用范围。 | 一次测到 28 秒，只说明被测文件。 |
+| A09 隐含意图 | 会话含义·格赖斯 [S2](https://plato.stanford.edu/entries/implicature/) | 结合语境推断说话者想传达但未直说的内容。 | 标为候选读法，后续更正优先。 |
+| A10 反讽 | 会话含义·格赖斯 [S2](https://plato.stanford.edu/entries/implicature/) | 语境与字面评价冲突时，可能是在表达相反态度。 | 等待很久后说“真快”，不直接记作好评。 |
+| A11 隐喻 | 非字面表达·格赖斯 [S2](https://plato.stanford.edu/entries/implicature/) | 借一个领域的说法提示另一领域的关系，不必逐字照搬。 | 音乐“有呼吸感”可试乐句留白，不必加入呼吸音。 |
+| A12 表达目的 | 言语行为·奥斯汀 [S3](https://plato.stanford.edu/entries/speech-acts/) | 同一陈述可以用来抱怨、提醒或请求解释。 | 先分清“解释反讽”和“替我反驳”。 |
+| A13 潜在结构 | 预设分析·柯林伍德 [S4](https://plato.stanford.edu/entries/collingwood/) | 追问什么条件让这个问题有意义。 | 估算开销之前，看看问题是否默认偏好不变。 |
+| A14 隐含前提 | 问答逻辑·柯林伍德 [S4](https://plato.stanford.edu/entries/collingwood/) | 找出问题已默认、尚未论证的条件。 | 知道寿命并不推出知道未来价格。 |
+| A15 概念边界 | 证明与反驳·拉卡托斯 [S14](https://plato.stanford.edu/entries/lakatos/) | 边界例子能暴露定义遗漏或改变了对象。 | “知道一个日期”和“全知”不能互换。 |
+| A16 当前理解 | 诠释学与可废止推理 [S17](https://plato.stanford.edu/entries/logic-defeasible/) | 解释能被语境纠正，不能替代原话。 | 误读后重查验收条件；没有新要求就不改目标。 |
+
+### B · 从直觉到可检验的解释
+
+| 节点 | 思想与出处 | 这项思想说什么 | 在这里怎样用 |
+|---|---|---|---|
+| B01 可说域 | 论述性符号·朗格 [S7](https://plato.stanford.edu/entries/langer/) | 可明确陈述的关系能被逐项讨论。 | “成品不超过 30 秒”交给测量核验。 |
+| B02 提出解释 | 溯因·皮尔士 [S6](https://plato.stanford.edu/entries/abduction/) | 为意外现象构造能解释它的候选假设。 | 正文不动，可能在等松手，也可能在等渲染。 |
+| B03 推出预测 | 演绎·皮尔士 [S6](https://plato.stanford.edu/entries/abduction/) | 从假设和条件推出应出现的可观察差异。 | 若只在松手更新，按住停顿也不会刷新。 |
+| B04 反例检验 | 可反驳性·波普尔 [S12](https://plato.stanford.edu/entries/popper/) | 选择若主张有误就可能揭示错误的观察。 | 按住未松却已刷新，足以质疑“只在松手更新”。 |
+| B05 显形域 | 呈现性符号·朗格 [S7](https://plato.stanford.edu/entries/langer/) | 整体形式能呈现难以逐句传达的关系。 | 用两段旋律呈现松紧感，不硬凑一个审美分数。 |
+| B06 直觉 | 默会知识·波兰尼 [S8](https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368.html) | 人能在实践中分辨某些尚说不清的差异。 | 保留“不自然”的线索，不把它写成已证缺陷。 |
+| B07 原型 | 反思性实践·舍恩 [S9](https://doi.org/10.1016/0950-7051(92)90020-G) | 做出来的东西会显出原先忽略的限制。 | 试录后听见尾音被截断，再调整乐句。 |
+| B08 比较作品 | 呈现性符号·朗格 [S7](https://plato.stanford.edu/entries/langer/) | 表达效果依赖整体关系，局部参数不能替代作品。 | 在相同播放条件下试听同一交付版本。 |
+| B09 体验判断 | 艺术与经验·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 作品的意义要联系实际经历来理解。 | 区分“我听到停顿”“我觉得自然”和“用户喜欢”。 |
+| B10 发现新问题 | 反思性实践·舍恩 [S9](https://doi.org/10.1016/0950-7051(92)90020-G) | 意外结果可能迫使实践者重构问题。 | 原以为是速度，试听后发现问题在断句。 |
+
+### C · 从求解到独立核验
+
+| 节点 | 思想与出处 | 这项思想说什么 | 在这里怎样用 |
+|---|---|---|---|
+| C01 强模型 | 探究理论·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 把方法选择交给面对问题的求解者。 | 不规定必须先写计划或生成几个方案。 |
+| C02 自主选路 | 实用主义探究·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 比较不同做法会带来的后果。 | 优先试能区分原因且代价低的路径。 |
+| C03 构造 | 溯因·皮尔士与反思性实践·舍恩 [S6](https://plato.stanford.edu/entries/abduction/) [S9](https://doi.org/10.1016/0950-7051(92)90020-G) | 把候选解释做成可观察的情形。 | 构造能让两种解释给出不同预测的样例。 |
+| C04 换方法 | 单环学习·阿吉里斯与舍恩 [S10](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) [S11](https://books.google.com/books?id=2aYOAQAAMAAJ) | 目标和判断依据仍有效时调整行动。 | 同一时长要求下，换一种导出方法。 |
+| C05 改假设 | 双环学习·阿吉里斯与舍恩 [S10](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) [S11](https://books.google.com/books?id=2aYOAQAAMAAJ) | 当支配行动的假设造成偏差时，重审假设本身。 | 质疑“滑块变了就代表正文变了”。 |
+| C06 动态证据图 | 真值维护·多伊尔 [S15](https://doi.org/10.1016/0004-3702(79)90008-0) | 把结论和支持它的理由关联起来。 | 只存能改变判断的关系，不强制登记所有念头。 |
+| C07 来源 | 科学客观性·朗基诺 [S13](https://plato.stanford.edu/entries/scientific-objectivity/) | 批评需要能查到判断所依赖的材料。 | 记录证据对应的版本、场景和取得方式。 |
+| C08 依赖 | 真值维护·多伊尔 [S15](https://doi.org/10.1016/0004-3702(79)90008-0) | 一个理由失效后，要检查是否还有其他充分理由。 | 两个测试读同一错误配置，不算两条独立依据。 |
+| C09 反例 | 证明与反驳·拉卡托斯 [S14](https://plato.stanford.edu/entries/lakatos/) | 反例不只否定结论，还能定位哪一步出了问题。 | 分别检查原命题、定义、引理和适用范围。 |
+| C10 修订 | 信念修订·阿尔乔乌龙、耶尔登福什、马金森 [S16](https://plato.stanford.edu/entries/logic-belief-revision/) | 吸收新信息时尽量保留仍相容的判断。 | 失去依据标未验证，有有效反例才标已反驳。 |
+| C11 独立框架 | 批判性互动·朗基诺 [S13](https://plato.stanford.edu/entries/scientific-objectivity/) | 异议要有机会改变结论，不靠重复赞同。 | 允许框架拒绝完成声明，也允许反例推翻检查。 |
+| C12 对照原话 | 诠释学·伽达默尔 [S1](https://plato.stanford.edu/entries/gadamer/) | 复核者应重新接触原始表达。 | 避免求解者与检查者只看同一份错误摘要。 |
+| C13 对照实物 | 实践检验·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 看行动实际造成什么后果。 | 测导出的成品，而非项目中的目标时长。 |
+| C14 共同盲点 | 语境经验主义·朗基诺 [S13](https://plato.stanford.edu/entries/scientific-objectivity/) | 不同视角的批评有助于暴露共享假设。 | 工具和脚本若同读一张表，就另从定义算边界值。 |
+
+### D · 从反馈到修订、交付或重开
+
+| 节点 | 思想与出处 | 这项思想说什么 | 在这里怎样用 |
+|---|---|---|---|
+| D01 原始愿望 | 哲学诠释学·伽达默尔 [S1](https://plato.stanford.edu/entries/gadamer/) | 局部答案应放回完整问题中理解。 | 功能变快了，仍要看用户等待的环节是否变快。 |
+| D02 当前要求 | 信念修订与言语行为 [S16](https://plato.stanford.edu/entries/logic-belief-revision/) [S3](https://plato.stanford.edu/entries/speech-acts/) | 区分更正误读和明确变更承诺。 | “更喜欢 B”不自动放宽 30 秒上限。 |
+| D03 对题吗 | 问答逻辑·柯林伍德 [S4](https://plato.stanford.edu/entries/collingwood/) | 回答的意义取决于它回应的是哪个问题。 | 证明了有限范围，不等于证明全称命题。 |
+| D04 做对了吗 | 实践检验·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 把预期和实际后果对照。 | 只对最终版本作完成声明，不能拼接不同版本的优点。 |
+| D05 检查可靠吗 | 批判理性主义·波普尔 [S12](https://plato.stanford.edu/entries/popper/) | 检查本身也要承担被推翻的风险。 | 放入已知错误和正确新解，分别看漏检与误拦。 |
+| D06 做法有误 | 单环学习·阿吉里斯与舍恩 [S10](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) [S11](https://books.google.com/books?id=2aYOAQAAMAAJ) | 标准无误，行动与预期不符。 | 先复现失败，再查实现，不先改目标。 |
+| D07 改解法 | 单环学习·阿吉里斯与舍恩 [S10](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) [S11](https://books.google.com/books?id=2aYOAQAAMAAJ) | 在原有准则下调整策略。 | 修复拖动期间未刷新正文的逻辑。 |
+| D08 返回求解 | 反思性实践·舍恩 [S9](https://doi.org/10.1016/0950-7051(92)90020-G) | 新行动应接受实际情境的反馈。 | 用原失败样本复测，不能只看改过代码。 |
+| D09 前提可疑 | 双环学习·阿吉里斯与舍恩 [S10](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) [S11](https://books.google.com/books?id=2aYOAQAAMAAJ) | 反复出错可能源于用来判断成功的前提。 | 所有测试都绿而用户仍遇到问题时，检查测错对象的可能。 |
+| D10 重审理解 | 问题重构·舍恩 [S9](https://doi.org/10.1016/0950-7051(92)90020-G) | 更换观察问题的框架，可能改变要解决的子问题。 | 从“按钮响应”回到“正文何时可读”。 |
+| D11 重审核验 | 双环学习·阿吉里斯与舍恩 [S10](https://store.hbr.org/product/double-loop-learning-in-organizations/77502) [S11](https://books.google.com/books?id=2aYOAQAAMAAJ) | 检查规则也可能固化了错误假设。 | 先证明旧规则漏错，再验证新检查，不删硬条件。 |
+| D12 依据不足 | 可废止推理·证据边界 [S17](https://plato.stanford.edu/entries/logic-defeasible/) | 支持不够与存在反证是不同状态。 | 录像没拍到按住期间，只能标未验证。 |
+| D13 补证据 | 探究理论·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 主动创造能区分假设的观察条件。 | 补录按住、停顿、松手全过程。 |
+| D14 确实受阻 | 探究理论·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 探究所需条件不具备时，限定当前结论。 | 设备缺失不证明程序有错，更不证明问题无解。 |
+| D15 缺口 | 可废止推理 [S17](https://plato.stanford.edu/entries/logic-defeasible/) | 只承诺证据覆盖的部分。 | 指出哪项要求、哪个版本或哪个时刻未核实。 |
+| D16 恢复条件 | 实践检验·杜威 [S5](https://plato.stanford.edu/entries/dewey/) | 把未知转为下次可以检验的问题。 | 说明需要哪台设备或哪段记录，得到后做什么。 |
+| D17 达标 | 实践检验与信念修订 [S16](https://plato.stanford.edu/entries/logic-belief-revision/) | 目前有充分依据，不表示以后不能修正。 | 必要条件逐项对上最终版本，体验按约定方式评估。 |
+| D18 交付 | 言语行为·奥斯汀 [S3](https://plato.stanford.edu/entries/speech-acts/) | 说“完成”意味着承担可核对的结果承诺。 | 提供作品入口，分开实测、体验判断和用户反馈。 |
+| D19 反例重开 | 真值维护·多伊尔与可废止推理 [S15](https://doi.org/10.1016/0004-3702(79)90008-0) [S17](https://plato.stanford.edu/entries/logic-defeasible/) | 新反例只影响依赖失效前提的判断。 | 先核对版本和场景，再重开受影响的验收项。 |
+
+### 哪些是借鉴，哪些是本设计保留的选择？
+
+- **直接复用。** 用单环与双环区分两种学习，用溯因与演绎区分“提出解释”和“推出预测”，用真值维护追踪依据。无需把这些做法重新命名为新理论。
+- **删去重复。** 逐节点表替代旧的九行概览。不再把“生成多个解释”列为必经工序。有歧义时才需要比较读法，不要求凑数。
+- **保留双域。** 朗格研究符号形式，波兰尼研究难以言明的知识。两者都不能单独决定一件作品应怎样验收。这里按用途分域：同一段录音能证明时长，也能呈现听感。
+- **保留工程边界。** 将模型、核验器和证据记录分开，是为了防止自报成功。授权、用户原话的优先级、恢复条件和交付状态都是本设计的约定，不是哲学家提出的操作规程。
+
+这些取舍是本文的组合与应用，不主张首创。若更简单的实现能守住同一边界，可以替换现有组件。
+
+### 作者、著作与查阅入口
+
+下列中文解释是本设计的转述，不是引文或逐字翻译。思想提出者与介绍该思想的作者分列。标作“百科条目”的链接来自《斯坦福哲学百科》，不把条目作者误作原著作者。
+
+- **S1** · Hans-Georg Gadamer，《真理与方法》（1960）。
+  [Jeff Malpas、Niall Keane撰写的百科条目](https://plato.stanford.edu/entries/gadamer/)。
+- **S2** · H. P. Grice，〈Logic and Conversation〉（1975）。
+  [Wayne Davis撰写的百科条目](https://plato.stanford.edu/entries/implicature/)。
+- **S3** · J. L. Austin，How to Do Things with Words（1962）。
+  [Mitchell Green撰写的百科条目](https://plato.stanford.edu/entries/speech-acts/)。
+- **S4** · R. G. Collingwood，An Autobiography（1939）、An Essay on Metaphysics（1940）。
+  [Giuseppina D’Oro、James Connelly撰写的百科条目](https://plato.stanford.edu/entries/collingwood/)。
+- **S5** · John Dewey，How We Think（1910）、Art as Experience（1934）、Logic: The Theory of Inquiry（1938）。
+  [David Hildebrand撰写的百科条目](https://plato.stanford.edu/entries/dewey/)。
+- **S6** · Charles S. Peirce，〈Deduction, Induction, and Hypothesis〉（1878）及后期溯因研究。
+  [Igor Douven撰写的百科条目](https://plato.stanford.edu/entries/abduction/)。
+- **S7** · Susanne K. Langer，Philosophy in a New Key（1942）、Feeling and Form（1953）。
+  [Juliet Floyd撰写的百科条目](https://plato.stanford.edu/entries/langer/)。
+- **S8** · Michael Polanyi，The Tacit Dimension（1966）。
+  [芝加哥大学出版社书目](https://press.uchicago.edu/ucp/books/book/chicago/T/bo6035368.html)。
+- **S9** · Donald A. Schön，The Reflective Practitioner（1983）；〈Designing as reflective conversation with the materials of a design situation〉（1992）。
+  [1992 年论文入口](https://doi.org/10.1016/0950-7051(92)90020-G)。
+- **S10** · Chris Argyris，〈Double Loop Learning in Organizations〉（1977），《哈佛商业评论》。
+  [原刊书目](https://store.hbr.org/product/double-loop-learning-in-organizations/77502)。
+- **S11** · Chris Argyris、Donald A. Schön，Organizational Learning: A Theory of Action Perspective（1978）。
+  [合著书目](https://books.google.com/books?id=2aYOAQAAMAAJ)。
+- **S12** · Karl Popper，The Logic of Scientific Discovery（英文版 1959）。
+  [Stephen Thornton撰写的百科条目](https://plato.stanford.edu/entries/popper/)。
+- **S13** · Helen E. Longino，Science as Social Knowledge（1990）、The Fate of Knowledge（2002）。
+  [Julian Reiss、Jan Sprenger撰写的百科条目](https://plato.stanford.edu/entries/scientific-objectivity/)。
+- **S14** · Imre Lakatos，Proofs and Refutations（1976，John Worrall、Elie Zahar 编）。
+  [Alan Musgrave、Charles Pigden撰写的百科条目](https://plato.stanford.edu/entries/lakatos/)。
+- **S15** · Jon Doyle，〈A Truth Maintenance System〉（1979）。
+  [原论文入口](https://doi.org/10.1016/0004-3702(79)90008-0)。
+- **S16** · Carlos E. Alchourrón、Peter Gärdenfors、David Makinson。
+  〈On the Logic of Theory Change: Partial Meet Contraction and Revision Functions〉（1985）。
+  [Sven Ove Hansson撰写的百科条目](https://plato.stanford.edu/entries/logic-belief-revision/)。
+- **S17** · 可废止推理是研究传统，不归于单一提出者。本架构的唯一元理论来源见本节开头。
+  [Robert Koons撰写的百科条目](https://plato.stanford.edu/entries/logic-defeasible/)。
+
+皮尔士的 1878 年文章使用“假设”一词，不能把后期溯因理论的全部内容倒推给早期文章。朗格的两种符号形式也不等于“文字和艺术”两种媒介。此处借鉴她对表达方式的区分，不把双域说成她的原有分类。
+
+### 仓库里的离线读本与权利说明
+
+#### John Dewey，How We Think（1910）
+
+[完整英文电子书](references/dewey-1910.txt)
+
+[Project Gutenberg 第 37423 号](https://www.gutenberg.org/ebooks/37423)。
+
+建议从第六章读起。保留项目原有署名、制作信息、使用说明和完整许可，未改写下载文件。作品在美国属公有领域，其他地区按当地法律处理。
+#### Charles S. Peirce，Deduction, Induction, and Hypothesis（1878）
+
+[英文转录本](references/peirce-1878.txt)
+
+[Wikisource 第 8851432 版及贡献者记录](https://en.wikisource.org/w/index.php?oldid=8851432)。
+
+原刊为 Popular Science Monthly 第 13 卷。保留正文与注释，转为纯文本，去除网页导航和翻页标记，重排表格与符号，脚注移至文末。不是扫描影印本。
+
+皮尔士转录整理版按[知识共享署名—相同方式共享 4.0](https://creativecommons.org/licenses/by-sa/4.0/)提供。这两份读本不适用本仓库设计文档的许可。核对正文时以各自标明的版本为准。
+
+其余文献未确认可在此公开分发全文，保留书目、来源和可离线阅读的中文导读，不复刻受保护的表达。既有元理论文件另列在第五节开头；可在线阅读及标注出处不等于获得转载许可。
+
+离线文件校验值（SHA-256，按仓库原始字节计算）：
+
+```text
+89edab6c11ce0369bf32aef310ae6275ad53ab3b1df8e84c9d9b54dc116f184f  dewey-1910.txt
+f31b516416acdc6c818465d11c3fb351e965d911e75522077860813203a4d678  peirce-1878.txt
+```
 
 ---
 
