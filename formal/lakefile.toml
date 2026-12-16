@@ -1,0 +1,6 @@
+name = "dual-domain"
+version = "1.5.0"
+defaultTargets = ["DualDomain"]
+
+[[lean_lib]]
+name = "DualDomain"
