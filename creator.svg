@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1040" width="960" height="1040" role="img" aria-labelledby="title desc">
+<title id="title">造物者 · 双域协同 1.6</title>
+<desc id="desc">求解和发现可并行。原题和试作分别核验。可以重做、重新提问或独立交付。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#476077"/></marker></defs>
+<rect width="960" height="1040" rx="22" fill="#fcfbf6"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#203449">
+<text x="55" y="60" font-size="37" font-weight="700">造物者</text>
+<text x="209" y="58" font-size="22">双域协同　/　1.6</text>
+<text x="905" y="58" text-anchor="end" font-size="19">可说域 ∙ 推演与判断　　显形域 ∙ 体验与试作</text>
+<path d="M55 83H905" stroke="#bbc8cf"/>
+<g fill="none" stroke="#476077" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+<path d="M480 216V236H275V258"/><path d="M480 236H685V258"/>
+<path d="M275 364V558"/><path d="M685 364V408"/>
+<path d="M515 462H382V558"/>
+<path d="M445 612H513"/>
+<path d="M275 664V720"/><path d="M382 664V694H638V720"/>
+<path d="M685 826V872"/>
+<g stroke-dasharray="7 6">
+<path d="M790 560V516"/>
+<path d="M855 925H912V312H857"/>
+<path d="M515 642H480V538H412V558"/>
+<path d="M105 612H56V312H103"/>
+<path d="M445 312H513"/>
+</g></g>
+<g font-size="19" text-anchor="middle" fill="#405469">
+<text x="191" y="456">直接解</text><text x="446" y="444">试作品</text>
+<text x="180" y="697">已达标</text><text x="538" y="685">单独验收</text>
+<text x="463" y="527">复验</text>
+<text x="275" y="913" font-size="23" font-weight="700" fill="#2052a1">原题完成即可交付</text>
+<text x="275" y="950" font-size="20">探索受预算与授权约束</text>
+<text x="480" y="1018">实线为成果去向　·　虚线为可选回访　·　证据变化时重新判断</text></g>
+<g id="n01" transform="translate(310 112)">
+<rect width="340" height="104" rx="16" fill="#edf1f6" stroke="#213854" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#213854">01　愿望</text>
+<text x="22" y="80" font-size="21" fill="#24374b">保留原话、约定与边界</text></g>
+<g id="n02" transform="translate(105 260)">
+<rect width="340" height="104" rx="16" fill="#e6f0ff" stroke="#2052a1" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#2052a1">02　求解</text>
+<text x="22" y="80" font-size="21" fill="#24374b">先回答眼前的问题</text></g>
+<g id="n03" transform="translate(515 260)">
+<rect width="340" height="104" rx="16" fill="#def5eb" stroke="#006552" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#006552">03　发现</text>
+<text x="22" y="80" font-size="21" fill="#24374b">原题有解，还能问什么？</text></g>
+<g id="n04" transform="translate(515 410)">
+<rect width="340" height="104" rx="16" fill="#def5eb" stroke="#006552" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#006552">04　构造</text>
+<text x="22" y="80" font-size="21" fill="#24374b">让直觉变成可试的作品</text></g>
+<g id="n05" transform="translate(105 560)">
+<rect width="340" height="104" rx="16" fill="#edf1f6" stroke="#213854" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#213854">05　独立核验</text>
+<text x="22" y="80" font-size="21" fill="#24374b">看实物，找反例，查盲点</text></g>
+<g id="n06" transform="translate(515 560)">
+<rect width="340" height="104" rx="16" fill="#fff0d9" stroke="#973e18" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#973e18">06　修订</text>
+<text x="22" y="80" font-size="21" fill="#24374b">改做法，或重审前提</text></g>
+<g id="n07" transform="translate(105 722)">
+<rect width="340" height="104" rx="16" fill="#e6f0ff" stroke="#2052a1" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#2052a1">07　交付原题</text>
+<text x="22" y="80" font-size="21" fill="#24374b">给出结果和未解的部分</text></g>
+<g id="n08" transform="translate(515 722)">
+<rect width="340" height="104" rx="16" fill="#def5eb" stroke="#006552" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#006552">08　留下创造</text>
+<text x="22" y="80" font-size="21" fill="#24374b">给出样品、用法和边界</text></g>
+<g id="n09" transform="translate(515 874)">
+<rect width="340" height="104" rx="16" fill="#def5eb" stroke="#006552" stroke-width="1.6"/>
+<text x="22" y="43" font-size="26" font-weight="700" fill="#006552">09　复用与再问</text>
+<text x="22" y="80" font-size="21" fill="#24374b">换一个问题，让别人试</text></g>
+</g></svg>

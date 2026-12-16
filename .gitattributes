@@ -2,3 +2,4 @@
 references/dewey-1910.txt -text
 references/peirce-1878.txt -text
 references/bazel/*.txt -text
+references/peirce-1908.txt -text
