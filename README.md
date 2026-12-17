@@ -64,7 +64,7 @@
 可以近似地表示为：
 
 ```math
-X^*\in\operatorname*{arg\,max}_{X\in C}V_G(X)
+X^*\in\arg\max_{X\in C}V_G(X)
 ```
 
 模型可以自由改变求解方法、表示方式和探索空间，但主要评价依据仍然是原始目标。
@@ -204,7 +204,7 @@ Q_0\rightarrow Q_1\rightarrow Q_2\rightarrow Q_3\rightarrow\cdots
 两个月以后，新的任务恰好需要：
 
 ```math
-F=\operatorname{Compose}(A,C,D)
+F=\mathrm{Compose}(A,C,D)
 ```
 
 系统能否主动发现这些原先互不关联的成果可以组合？
@@ -218,8 +218,8 @@ F=\operatorname{Compose}(A,C,D)
 但它还不能证明：
 
 ```math
-\operatorname{Creativity}(1.6)>
-\operatorname{Creativity}(1.5)
+\mathrm{Creativity}(1.6)>
+\mathrm{Creativity}(1.5)
 ```
 
 这是两个不同的命题。
