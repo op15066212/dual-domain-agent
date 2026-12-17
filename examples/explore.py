@@ -61,6 +61,14 @@ def main() -> None:
         seen.add((trial.question, trial.change))
         left -= trial.cost
     check(left == 4 and len(seen) == 2, "no rebranding of the same question")
+    check(choose([replace(invert, name="alias")], left, reserve, seen) is None,
+          "renaming cannot bypass duplicate detection")
+    proposed = choose([invert], left, reserve, set())
+    check(proposed == invert, "proposal fits before revocation")
+    if proposed is None:
+        raise AssertionError("missing proposal")
+    current = replace(proposed, allowed=False)
+    check(choose([current], left, reserve, set()) is None, "recheck before dispatch")
     check(choose([look], 4, reserve, set()) is None, "protect original task")
     check(choose([look], 5, reserve, set()) == look, "exact budget")
     check(choose([invert], 1, 2, set()) is None, "reserve deficit")
