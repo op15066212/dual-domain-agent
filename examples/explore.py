@@ -1,0 +1,99 @@
+"""Bounded exploration and reuse, with the existing rotation example. Python 3.10+."""
+from dataclasses import dataclass, replace
+from itertools import product
+
+from rotation import check, key, same
+
+
+@dataclass(frozen=True)
+class Trial:
+    name: str
+    cost: int
+    question: str
+    change: str
+    allowed: bool = True
+
+
+def choose(options: list[Trial], left: int, reserve: int,
+           seen: set[tuple[str, str]]) -> Trial | None:
+    if not 0 <= reserve <= left:
+        return None
+    eligible = (t for t in options if t.allowed and 0 < t.cost <= left - reserve
+                and t.question.strip() and t.change.strip()
+                and (t.question, t.change) not in seen)
+    return min(eligible, key=lambda t: (t.cost, t.name), default=None)
+
+
+@dataclass(frozen=True)
+class Tool:
+    version: int
+    dependencies: tuple[tuple[str, int], ...] = ()
+    retired: bool = False
+
+
+def reusable(catalog: dict[str, Tool], name: str, expected: int,
+             trail: tuple[str, ...] = ()) -> bool:
+    item = catalog.get(name)
+    if item is None or item.retired or item.version != expected or name in trail:
+        return False
+    return all(reusable(catalog, dep, version, trail + (name,))
+               for dep, version in item.dependencies)
+
+
+def group(words: list[str], *, flip: bool) -> dict[str, list[str]]:
+    result: dict[str, list[str]] = {}
+    for word in words:
+        result.setdefault(key(word, flip=flip), []).append(word)
+    return result
+
+
+def main() -> None:
+    look = Trial("heads", 2, "fixed origin?", "add a downbeat")
+    invert = Trial("reverse", 1, "flip?", "reverse input")
+    options = [look, invert]
+    seen: set[tuple[str, str]] = set()
+    left, reserve = 7, 3
+    check(choose(options, left, reserve, seen) == invert, "cheap discriminator")
+    check(choose([replace(invert, allowed=False)], left, reserve, seen) is None,
+          "withdrawn permission")
+    check(choose([replace(invert, cost=0)], left, reserve, seen) is None, "zero cost loop")
+    while (trial := choose(options, left, reserve, seen)) is not None:
+        seen.add((trial.question, trial.change))
+        left -= trial.cost
+    check(left == 4 and len(seen) == 2, "no rebranding of the same question")
+    check(choose([look], 4, reserve, set()) is None, "protect original task")
+    check(choose([look], 5, reserve, set()) == look, "exact budget")
+    check(choose([invert], 1, 2, set()) is None, "reserve deficit")
+    # An endless source of fresh questions still shares the initial allowance.
+    left = 7
+    for i in range(10):
+        nxt = choose([replace(invert, question=str(i))], left, reserve, set())
+        if nxt is None:
+            break
+        left -= nxt.cost
+    check(left == reserve and i == 4, "no fresh budget for descendants")
+
+    catalog = {"key": Tool(1), "group": Tool(1, (("key", 1),)),
+               "index": Tool(1, (("group", 1),)), "other": Tool(1)}
+    check(reusable(catalog, "index", 1), "initial reuse")
+    check(not reusable(catalog, "missing", 1), "missing tool")
+    catalog["key"] = Tool(2)
+    check(not reusable(catalog, "index", 1), "transitive version mismatch")
+    check(reusable(catalog, "other", 1), "unrelated tool still usable")
+    catalog.update(group=Tool(2, (("key", 2),)), index=Tool(2, (("group", 2),)))
+    check(reusable(catalog, "index", 2), "updated references")
+    words = ["ABC", "BCA", "CBA", "AAA"]
+    for flip in (True, False):
+        buckets = group(words, flip=flip)
+        for x, y in product(words, repeat=2):
+            check(any(x in bucket and y in bucket for bucket in buckets.values())
+                  == same(x, y, flip=flip), "independent integration check")
+    catalog["key"] = Tool(2, retired=True)
+    check(not reusable(catalog, "index", 2), "retired upstream")
+    catalog["key"] = Tool(2, (("index", 2),))
+    check(not reusable(catalog, "index", 2), "circular support")
+    print("PASS budget, duplicates, revocation, dependency checks and 32 grouping pairs")
+
+
+if __name__ == "__main__":
+    main()

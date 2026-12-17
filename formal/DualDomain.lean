@@ -125,6 +125,32 @@ theorem local_not_global :
     (∀ x ∈ [false], score x ≤ score false) ∧ score false < score true := by
   simp
 
+-- 1.7：原题的必交项由调用者确定，可选发现不能替代它们。
+def mayReport (original : Bool) (_optional : Nat) : Bool := original
+
+theorem extras_cannot_rescue (n : Nat) : mayReport false n = false := rfl
+
+-- 共享预算：一次合法探索付正整数成本，并保留必要开销。
+theorem reserve_step (b r c : Nat) (hc : 0 < c) (fit : c + r ≤ b) :
+    r ≤ b - c ∧ b - c < b := by omega
+
+theorem finite_trials (costs : List Nat) (b r : Nat)
+    (pos : ∀ c ∈ costs, 0 < c) (fit : costs.sum + r ≤ b) :
+    costs.length + r ≤ b := by
+  have bound : costs.length ≤ costs.sum := by
+    clear fit
+    induction costs with
+    | nil => simp
+    | cons a xs ih =>
+      have ha : 0 < a := pos a (by simp)
+      have ht := ih (fun c h => pos c (by simp [h]))
+      simp only [List.length_cons, List.sum_cons]
+      omega
+  omega
+
+theorem free_steps_break_limit :
+    [0, 0, 0].sum + 2 ≤ (2 : Nat) ∧ [0, 0, 0].length + 2 > 2 := by decide
+
 end DualDomain
 
 
@@ -143,3 +169,7 @@ end DualDomain
 #print axioms DualDomain.splice_fails
 #print axioms DualDomain.parts_insufficient
 #print axioms DualDomain.local_not_global
+#print axioms DualDomain.extras_cannot_rescue
+#print axioms DualDomain.reserve_step
+#print axioms DualDomain.finite_trials
+#print axioms DualDomain.free_steps_break_limit
