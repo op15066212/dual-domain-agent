@@ -111,7 +111,7 @@ $
 ## 版本与证据
 
 - [读图与复验指南](guide.md)提供节点对应、跨会话恢复方法和 1.5、1.6、1.7 的对照试验设计。
-- [1.5 全文与 65 个节点](README-1.5.md)及[原有反查表](review.md)保留供追溯。[1.6 原版](https://github.com/op15066212/dual-domain-agent/tree/875d3e8) · [八版成熟度评估](双域协同架构设计评估.md)。
+- [1.5 全文与 65 个节点](README-1.5.md)及[原有反查表](review.md)保留供追溯。[1.6 原版](https://github.com/op15066212/dual-domain-agent/tree/875d3e8) · [跨架构大横评](双域协同架构设计评估.md) · [架构演化历史](双域协同架构演化历史.md)。
 - [Lean 4 小模型](formal/README.md)只证明原有局部规则。当前版本是设计规范和教学实例。尚未比较三版在真实任务上的表现。
 - [S1–S17](references/README.zh-CN.md) · [S18–S29](references/methods.md) · [S30–S33 与皮尔士中英读本](references/creator.md)
 
