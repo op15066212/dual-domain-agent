@@ -1,5 +1,9 @@
 # 双域协同 1.8 · Lean 证明与边界
 
+[返回 1.8 设计](../README.md) · [对照 Python 案例](../examples/growth.py)
+
+在仓库的 `formal/` 目录执行下列 Lean 命令。检查对象是规则模型；证据真实性、预算记账和用户体验不由类型检查保证。
+
 [返回架构](../README.md) · [Lean 4 源码和公理检查](DualDomain.lean) · [全局反查](../review.md)
 
 进入仓库的 formal 目录，使用 Lean 4.35.0 与随附的 Std。以下两条命令分别构建项目、把警告视为错误并输出全部定理的公理依赖。
@@ -48,7 +52,7 @@ lake env lean -DwarningAsError=true DualDomain.lean
 - finite_trials 对正整数成本列表作归纳，总成本与预留不超过总预算时，试作次数最多为总预算减预留。
 - free_steps_break_limit 给出零成本反例。预算和预留都是 2，三次零成本试作仍能通过总额检查。
 
-基础规则小计 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
+基础规则共 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
 ## 成长判据
 
 成长判据包含 4 项，连同前面的 18 项，共 22 项。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
