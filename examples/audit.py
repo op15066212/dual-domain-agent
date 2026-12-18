@@ -46,7 +46,8 @@ def ranking(doc: str, columns: list[str], size: int) -> dict[str, list[str]]:
     header, *rows = table(doc, "名次 | 设计与来源 | 核心理念 | " + columns[0])
     require(header[3:] == [*columns, "总分"] and len(rows) == size, "评分量表或数量")
     result: dict[str, list[str]] = {}
-    totals: list[int] = []
+    previous: int | None = None
+    expected_rank = 0
     for row in rows:
         rank, source, concept, *scores = row
         name = source.split("](")[0].lstrip("[")
@@ -54,9 +55,11 @@ def ranking(doc: str, columns: list[str], size: int) -> dict[str, list[str]]:
         require(bool(concept) and "待核" not in concept and "待按" not in concept, name + "：缺摘要")
         *parts, total = map(number, scores)
         require(all(0 <= p <= 20 for p in parts) and total == sum(parts), name + "：分数")
-        require(not totals or total <= totals[-1], name + "：排序")
-        require(number(rank) == 1 + sum(n > total for n in totals), name + "：并列名次")
-        totals.append(total)
+        require(previous is None or total <= previous, name + "：排序")
+        if total != previous:
+            expected_rank += 1
+        require(number(rank) == expected_rank, f"{name}：应为第 {expected_rank} 名，实际为 {rank}")
+        previous = total
         result[name] = row[1:]
     return result
 
@@ -70,6 +73,17 @@ def audit(doc: str, summary: str) -> None:
     series = ["双域协同 " + v for v in VERSIONS]
     shortlist = [k for k in main if k not in series[:-1]][:10]
     require(list(top) == shortlist and all(top[k] == main[k] for k in top), "去重前十")
+
+    # Check the prose independently: one rank per distinct score, not per entry.
+    scores = [number(row[-1]) for row in top.values()]
+    levels = sorted(set(scores), reverse=True)
+    headings = []
+    for name, score in zip(top, scores, strict=True):
+        tie = "并列" if scores.count(score) > 1 else ""
+        rank = levels.index(score) + 1
+        headings.append(f"### {tie}第 {rank} 名 · {name}（{score} 分）")
+    actual = [line for line in summary.splitlines() if line.startswith(("### 第 ", "### 并列第 "))]
+    require(actual == headings, "前十个架构的小标题与名次、分数不一致")
 
     _, *rows = table(doc, "对象 | A1–A4")
     require(len(rows) == len(full) and {r[0] for r in rows} == set(full), "逐题对象")
