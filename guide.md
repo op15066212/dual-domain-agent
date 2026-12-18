@@ -6,7 +6,9 @@
 
 ![双域协同 1.8 工作流程](creator.svg)
 
-[在线逐步演示](https://op15066212.github.io/dual-domain-agent/) · [放大查看](creator.svg) · [交互图谱与逐步案例](atlas/README.md)
+[在线逐步演示](https://op15066212.github.io/dual-domain-agent/) · [放大查看](creator.svg) · [交互图谱与逐步案例](atlas/README.md) · [流程图文字版](FLOW.md)
+
+同步到本机时，从同一提交取 [PROMPT.md](PROMPT.md) 的首个 `text` 代码块和 [FLOW.md](FLOW.md) 的正文（不含末尾校验注释）。不要从历史页或本机旧副本拼接。修改主图后，对照节点、连线和文字版再更新注释里的 SHA-256（UTF-8，换行统一为 LF）。指纹只能发现文件变动，不能证明转写正确。
 
 ## 每个节点如何运行
 

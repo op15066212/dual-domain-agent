@@ -1,4 +1,5 @@
 """Offline consistency checks for live entry points and design tables (Python 3.10+)."""
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +155,13 @@ def audit_release(root: Path) -> None:
     require(f'<title>双域协同 {version} · ' in diagram and diagram == read(f'atlas/{slug}.svg'),
             '当前图和图谱不一致')
     require((root / f'atlas/{slug}.html').is_file(), '离线图谱缺失')
+    flow = read('FLOW.md')
+    digest = sha256(diagram.encode('utf-8')).hexdigest()
+    require(flow.startswith(f'### 造物者 · 双域协同 {version} ｜') and
+            flow.rstrip().endswith(f'<!-- creator.svg sha256-lf: {digest} -->'),
+            '流程图文字版与主图版本或指纹不同，请先核对转写')
+    for i in range(1, 10):
+        require(f'{i:02d} ' in flow, f'流程图文字版缺少节点 {i:02d}')
 
 
 if __name__ == "__main__":
