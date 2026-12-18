@@ -146,9 +146,10 @@ S_{t+1}=\mathrm{Update}(S_t,X_t,Y_t,E_t)
 python examples/rotation.py
 python examples/explore.py
 python examples/growth.py
+python examples/audit.py
 ```
 
-[轮转判同](examples/rotation.py)检查短串与反例；[探索调度](examples/explore.py)演示预算、去重、撤权和依赖检查；[成长对照](examples/growth.py)比较三种取名策略。[Lean 源码](formal/DualDomain.lean)检查局部规则和反例。这些证据不证明智能体能在真实任务中持续自主成长。
+[轮转判同](examples/rotation.py)检查短串与反例；[探索调度](examples/explore.py)演示预算、去重、撤权和依赖检查；[成长对照](examples/growth.py)分别检验必交条件和三种取名策略。[榜单复算](examples/audit.py)核对名次、分项、加权及跨表一致性，不判定主观评分是否合理。[Lean 源码](formal/DualDomain.lean)检查局部规则和反例。这些证据不证明智能体能在真实任务中持续自主成长。
 
 [中文读本](references/creator.md) · [方法来源](references/methods.md) · [设计评估](双域协同架构设计评估.md)
 

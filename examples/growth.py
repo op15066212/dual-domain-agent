@@ -13,11 +13,30 @@ def evaluate(always: bool, scoped: bool, flip: bool) -> int:
     )
 
 
+def delivered(required: set[str], verified: set[str]) -> bool:
+    """D3: the caller supplies explicit requirements, not inferred preferences."""
+    return bool(required) and required <= verified
+
+
 def admitted(base: tuple[int, int], new: tuple[int, int], *, live: bool) -> bool:
-    return live and new[0] <= base[0] and new[1] < base[1]
+    if live is not True or len(base) != 2 or len(new) != 2:
+        return False
+    if any(type(n) is not int or n < 0 for n in (*base, *new)):
+        return False
+    return new[0] <= base[0] and new[1] < base[1]
 
 
 def main() -> None:
+    # Same evidence, different wishes. An extra never replaces a missing requirement.
+    answer, both = {"answer"}, {"answer", "tool"}
+    for required, evidence, expected in (
+        (answer, answer, True), (both, answer, False), (both, both, True),
+        (answer, {"tool"}, False), (set(), both, False),
+    ):
+        if delivered(required, evidence) != expected:
+            raise AssertionError((required, evidence, expected))
+    print('PASS required vs optional deliverables')
+
     scores: list[tuple[int, int]] = []
     for name in ('directed', 'always', 'scoped'):
         always, scoped = name == 'always', name == 'scoped'
@@ -28,6 +47,9 @@ def main() -> None:
     if not (base[0] == 0 < base[1] and rigid[0] > 0 and rigid[1] == 0
             and selected == (0, 0)):
         raise AssertionError(scores)
+    for invalid in ((0, -1), (False, 0)):
+        if admitted(base, invalid, live=True):
+            raise AssertionError(invalid)
     if (admitted(base, base, live=True) or admitted(base, rigid, live=True)
             or admitted(base, selected, live=False)
             or not admitted(base, selected, live=True)):

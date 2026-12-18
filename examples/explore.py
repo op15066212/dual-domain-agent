@@ -13,10 +13,20 @@ class Trial:
     question: str
     change: str
     allowed: bool = True
+    condition: str = ""
+
+    @property
+    def identity(self) -> tuple[str, str] | tuple[str, str, str]:
+        # A missing condition keeps the original two-field key.
+        pair = (self.question.strip(), self.change.strip())
+        return (*pair, self.condition.strip()) if self.condition.strip() else pair
 
 
 def choose(
-    options: list[Trial], left: int, reserve: int, seen: set[tuple[str, str]]
+    options: list[Trial],
+    left: int,
+    reserve: int,
+    seen: set[tuple[str, str] | tuple[str, str, str]]
 ) -> Trial | None:
     if type(left) is not int or type(reserve) is not int:
         return None
@@ -30,7 +40,7 @@ def choose(
         and 0 < t.cost <= left - reserve
         and t.question.strip()
         and t.change.strip()
-        and (t.question, t.change) not in seen
+        and t.identity not in seen
     )
     return min(eligible, key=lambda t: (t.cost, t.name), default=None)
 
@@ -46,7 +56,9 @@ def reusable(
     catalog: dict[str, Tool], name: str, expected: int, trail: tuple[str, ...] = ()
 ) -> bool:
     item = catalog.get(name)
-    if item is None or item.retired or item.version != expected or name in trail:
+    if type(expected) is not int or item is None or type(item.version) is not int:
+        return False
+    if item.retired or item.version != expected or name in trail:
         return False
     return all(
         reusable(catalog, dep, version, trail + (name,))
@@ -65,7 +77,7 @@ def main() -> None:
     look = Trial("heads", 2, "fixed origin?", "add a downbeat")
     invert = Trial("reverse", 1, "flip?", "reverse input")
     options = [look, invert]
-    seen: set[tuple[str, str]] = set()
+    seen: set[tuple[str, str] | tuple[str, str, str]] = set()
     left, reserve = 7, 3
     check(choose(options, left, reserve, seen) == invert, "cheap discriminator")
     check(
@@ -81,13 +93,18 @@ def main() -> None:
         "boolean trial cost",
     )
     while (trial := choose(options, left, reserve, seen)) is not None:
-        seen.add((trial.question, trial.change))
+        seen.add(trial.identity)
         left -= trial.cost
     check(left == 4 and len(seen) == 2, "no rebranding of the same question")
     check(
         choose([replace(invert, name="alias")], left, reserve, seen) is None,
         "renaming cannot bypass duplicate detection",
     )
+    padded = replace(invert, question=" flip? ")
+    check(choose([padded], left, reserve, seen) is None, "outer spaces are not a change")
+    alternate = replace(invert, condition="bracelet")
+    check(choose([alternate], left, reserve, seen) == alternate, "new condition")
+    check(choose([alternate], left, reserve, {alternate.identity}) is None, "same condition")
     proposed = choose([invert], left, reserve, set())
     check(proposed == invert, "proposal fits before revocation")
     if proposed is None:
@@ -99,12 +116,14 @@ def main() -> None:
     check(choose([invert], 1, 2, set()) is None, "reserve deficit")
     # An endless source of fresh questions still shares the initial allowance.
     left = 7
+    spent_trials = 0
     for i in range(10):
         nxt = choose([replace(invert, question=str(i))], left, reserve, set())
         if nxt is None:
             break
         left -= nxt.cost
-    check(left == reserve and i == 4, "no fresh budget for descendants")
+        spent_trials += 1
+    check(left == reserve and spent_trials == 4, "no fresh budget for descendants")
 
     catalog = {
         "key": Tool(1),
@@ -113,6 +132,8 @@ def main() -> None:
         "other": Tool(1),
     }
     check(reusable(catalog, "index", 1), "initial reuse")
+    check(not reusable(catalog, "index", True), "boolean requested version")
+    check(not reusable({"key": Tool(True)}, "key", 1), "boolean catalog version")
     check(not reusable(catalog, "missing", 1), "missing tool")
     catalog["key"] = Tool(2)
     check(not reusable(catalog, "index", 1), "transitive version mismatch")

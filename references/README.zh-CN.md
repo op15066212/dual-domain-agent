@@ -154,7 +154,7 @@
 
 **用在这里**　C07、C11、C14。找另一种不共享错误答案表的核验方法，保留异议对应的证据和修订结果。多个智能体相互同意，并不等同于完成了上述社会条件。
 
-[Julian Reiss 与 Jan Sprenger 撰写的科学客观性条目](https://plato.stanford.edu/entries/scientific-objectivity/) · [《知识的命运》出版社书目](https://press.princeton.edu/books/ebook/9780691187013/the-fate-of-knowledge-pdf)
+[Julian Reiss 与 Jan Sprenger 撰写的科学客观性条目](https://plato.stanford.edu/entries/scientific-objectivity/) · [《知识的命运》出版社书目](https://press.princeton.edu/books/ebook/9780691187013/the-fate-of-knowledge-pdf) · [《知识的命运》电子版书目](https://api.crossref.org/works/10.1515/9780691187013)
 
 ## S14　拉卡托斯：用反例定位证明的边界
 

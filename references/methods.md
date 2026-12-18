@@ -8,7 +8,7 @@
 
 ## S18
 
-**未构想的替代方案**。P. Kyle Stanford，2006，[Exceeding Our Grasp](https://academic.oup.com/book/9366)。另见[理论的不充分决定性](https://plato.stanford.edu/entries/scientific-underdetermination/)。科学史上，后来才提出的理论，可能同样能解释先前的证据。
+**未构想的替代方案**。P. Kyle Stanford，2006，[Exceeding Our Grasp](https://academic.oup.com/book/9366)（[Crossref 书目](https://api.crossref.org/works/10.1093/0195174089.001.0001)）。另见[理论的不充分决定性](https://plato.stanford.edu/entries/scientific-underdetermination/)。科学史上，后来才提出的理论，可能同样能解释先前的证据。
 
 B11、D14 只在候选集合内比较。若声称全局最优，需另证候选覆盖范围或上界。未知替代方案的可能性本身不构成反证。
 
@@ -26,7 +26,7 @@ C15、D21 保留真实观察。照明偏红会削弱由外观推断固有颜色�
 
 ## S21
 
-**严厉检验**。Deborah Mayo，2018，[Statistical Inference as Severe Testing](https://www.cambridge.org/tg/universitypress/subjects/statistics-probability/statistical-theory-and-methods/statistical-inference-severe-testing-how-get-beyond-statistics-wars?format=HB&isbn=9781107054134)。通过检验能提供多少支持，取决于相关错误是否有机会暴露。
+**严厉检验**。Deborah Mayo，2018，[Statistical Inference as Severe Testing](https://doi.org/10.1017/9781107286184)（[Crossref 书目](https://api.crossref.org/works/10.1017/9781107286184)）。通过检验能提供多少支持，取决于相关错误是否有机会暴露。
 
 B12、D05 各放一个会失败和不该失败的样本。两个样本只能检查这两个例子，不能代替统计功效估计或完整的严厉度计算。
 
