@@ -2,7 +2,7 @@
 
 **1.7 ｜ 原始愿望决定必须交付什么。即使原题已有答案，模型仍可发现新问题、发明工具、创造作品，给后来的人多一种选择。**
 
-[双域协同架构](#双域协同架构) · [九节点工作流程](#九节点工作流程) · [九个节点的来源与旧版对应](guide.md) · [可运行案例](examples/rotation.py) · [中文读本](references/creator.md) · [1.5 完整架构](README-1.5.md)
+[在线走一遍案例](https://op15066212.github.io/dual-domain-agent/) · [双域协同架构](#双域协同架构) · [九节点工作流程](#九节点工作流程) · [九个节点的来源与旧版对应](guide.md) · [可运行案例](examples/rotation.py) · [中文读本](references/creator.md) · [1.5 完整架构](README-1.5.md)
 
 有人递来两段鼓点，问它们是不是同一段循环，只是从不同的拍子开始。求解者可以把第二段挪几拍，听一听。造物者还会问，**能不能给每个循环取一个名字，让它从哪一拍开始都叫同一个名字？**
 
@@ -14,7 +14,7 @@
 
 ![双域协同 1.7：可说域与显形域相互启发，求解与探索分别验收](creator.svg)
 
-[放大流程图](creator.svg) · [交互图谱与离线使用说明](atlas/README.md) · [下载仓库 ZIP](https://github.com/op15066212/dual-domain-agent/archive/refs/heads/main.zip)
+**[在线体验 1.7](https://op15066212.github.io/dual-domain-agent/)** · [放大流程图](creator.svg) · [各版图谱与离线说明](atlas/README.md) · [下载仓库 ZIP](https://github.com/op15066212/dual-domain-agent/archive/refs/heads/main.zip)
 
 ## 九节点工作流程
 

@@ -2,18 +2,20 @@
 
 [返回当前设计](../README.md) · [按版本查看静态图与原始出处](../双域协同架构演化历史.md)
 
-在仓库首页选择 **Code → Download ZIP**，解压后打开 `atlas/v1-7.html`。点击案例步骤，图上的绿色标记会跟着移动。橙色加号标出该版重点。示例是情境演示，并非实际性能测试。
+**[在线打开当前版本](https://op15066212.github.io/dual-domain-agent/)**。在页首选择版本，点击“下一步”查看案例和对应节点。橙色加号标出该版重点，绿色圆点标出当前步骤。案例是情境演示，并非实际性能测试。
+
+离线使用时，在仓库首页选择 **Code → Download ZIP**，解压后打开 `atlas/v1-7.html`。
 
 每个 HTML 都能单独离线使用；要在版本间切换，请将九个文件保留在同一目录。GitHub 的文件页展示源码，点击 **Download raw file** 也可单独下载。1.8 仅为建议与预览。
 
-| 版本 | 流程图 | 独立网页 |
-|---|---|---|
-| 1.0 | [查看 SVG](v1-0.svg) | [独立核验](v1-0.html) |
-| 1.1 | [查看 SVG](v1-1.svg) | [当前理解](v1-1.html) |
-| 1.2 | [查看 SVG](v1-2.svg) | [前提审查](v1-2.html) |
-| 1.3 | [查看 SVG](v1-3.svg) | [失败诊断](v1-3.html) |
-| 1.4 | [查看 SVG](v1-4.svg) | [方法追溯](v1-4.html) |
-| 1.5 | [查看 SVG](v1-5.svg) | [支持关系](v1-5.html) |
-| 1.6 | [查看 SVG](v1-6.svg) | [自主创造](v1-6.html) |
-| 1.7 | [查看 SVG](../creator.svg) | [共享预算](v1-7.html) |
-| 1.8（预览） | [查看 SVG](v1-8.svg) | [成长检验](v1-8.html) |
+| 版本 | 流程图 | 在线案例 | 网页源码 |
+|---|---|---|---|
+| 1.0 | [查看 SVG](v1-0.svg) | [独立核验](https://op15066212.github.io/dual-domain-agent/v1-0.html) | [源码](v1-0.html) |
+| 1.1 | [查看 SVG](v1-1.svg) | [当前理解](https://op15066212.github.io/dual-domain-agent/v1-1.html) | [源码](v1-1.html) |
+| 1.2 | [查看 SVG](v1-2.svg) | [前提审查](https://op15066212.github.io/dual-domain-agent/v1-2.html) | [源码](v1-2.html) |
+| 1.3 | [查看 SVG](v1-3.svg) | [失败诊断](https://op15066212.github.io/dual-domain-agent/v1-3.html) | [源码](v1-3.html) |
+| 1.4 | [查看 SVG](v1-4.svg) | [方法追溯](https://op15066212.github.io/dual-domain-agent/v1-4.html) | [源码](v1-4.html) |
+| 1.5 | [查看 SVG](v1-5.svg) | [支持关系](https://op15066212.github.io/dual-domain-agent/v1-5.html) | [源码](v1-5.html) |
+| 1.6 | [查看 SVG](v1-6.svg) | [自主创造](https://op15066212.github.io/dual-domain-agent/v1-6.html) | [源码](v1-6.html) |
+| 1.7 | [查看 SVG](../creator.svg) | [共享预算](https://op15066212.github.io/dual-domain-agent/v1-7.html) | [源码](v1-7.html) |
+| 1.8（预览） | [查看 SVG](v1-8.svg) | [成长检验](https://op15066212.github.io/dual-domain-agent/v1-8.html) | [源码](v1-8.html) |

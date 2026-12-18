@@ -18,12 +18,15 @@ class Trial:
 def choose(
     options: list[Trial], left: int, reserve: int, seen: set[tuple[str, str]]
 ) -> Trial | None:
+    if type(left) is not int or type(reserve) is not int:
+        return None
     if not 0 <= reserve <= left:
         return None
     eligible = (
         t
         for t in options
-        if t.allowed
+        if t.allowed is True
+        and type(t.cost) is int
         and 0 < t.cost <= left - reserve
         and t.question.strip()
         and t.change.strip()
@@ -72,6 +75,9 @@ def main() -> None:
     check(
         choose([replace(invert, cost=0)], left, reserve, seen) is None, "zero cost loop"
     )
+    check(choose([invert], True, 0, set()) is None, "boolean budget")
+    check(choose([replace(invert, cost=True)], left, reserve, set()) is None,
+          "boolean trial cost")
     while (trial := choose(options, left, reserve, seen)) is not None:
         seen.add((trial.question, trial.change))
         left -= trial.cost
