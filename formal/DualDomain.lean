@@ -173,3 +173,34 @@ end DualDomain
 #print axioms DualDomain.reserve_step
 #print axioms DualDomain.finite_trials
 #print axioms DualDomain.free_steps_break_limit
+
+namespace Growth
+
+structure Scores where
+  retained : Nat
+  transfer : Nat
+
+def accepted (before after : Scores) (live : Prop) : Prop :=
+  live ∧ after.retained ≤ before.retained ∧ after.transfer < before.transfer
+
+theorem storage_only (s : Scores) (live : Prop) : ¬ accepted s s live := by
+  intro h
+  exact Nat.lt_irrefl _ h.2.2
+
+theorem stale_evidence (a b : Scores) : ¬ accepted a b False := by
+  intro h
+  exact h.1
+
+theorem regression_blocks (a b : Scores) (live : Prop)
+    (worse : a.retained < b.retained) : ¬ accepted a b live := by
+  intro h
+  exact Nat.not_lt_of_ge h.2.1 worse
+
+theorem scoped_witness : accepted ⟨0, 1⟩ ⟨0, 0⟩ True := by
+  exact ⟨True.intro, Nat.le_refl _, Nat.zero_lt_succ 0⟩
+
+#print axioms storage_only
+#print axioms stale_evidence
+#print axioms regression_blocks
+#print axioms scoped_witness
+end Growth

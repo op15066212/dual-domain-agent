@@ -48,4 +48,7 @@ lake env lean -DwarningAsError=true DualDomain.lean
 - finite_trials 对正整数成本列表作归纳，总成本与预留不超过总预算时，试作次数最多为总预算减预留。
 - free_steps_break_limit 给出零成本反例。预算和预留都是 2，三次零成本试作仍能通过总额检查。
 
-总计 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
+1.7 小计 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
+## 1.8 成长判据
+
+另加 4 项，共 22 项。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
