@@ -1,4 +1,4 @@
-# 可以证明什么
+# 双域协同 1.8 · Lean 证明与边界
 
 [返回架构](../README.md) · [Lean 4 源码和公理检查](DualDomain.lean) · [全局反查](../review.md)
 
@@ -41,14 +41,14 @@ lake env lean -DwarningAsError=true DualDomain.lean
 
 必要项是否齐全、版本号是否唯一标识实物、反证是否适用、授权是否真实和组合检查是否可靠都由外界提供。若两份不同的文件共用版本号，此模型不能区分它们。Reach 只表示影响范围，不能从循环依赖推得支持。这里未形式化自然语言、通用 AGM、完整 ATMS、论辩扩展或所有运行时序。没有由此证明整套哲学体系一致，也没有证明某个 Agent 一定会正确运行。
 
-## 1.7 的四项补充
+## 试作预算与停止条件
 
 - extras_cannot_rescue 直接检查完成定义。原题未通过时，任意数量的可选成果都无法补足。
 - reserve_step 证明一次正成本试作后，余量严格减少且仍覆盖预留。
 - finite_trials 对正整数成本列表作归纳，总成本与预留不超过总预算时，试作次数最多为总预算减预留。
 - free_steps_break_limit 给出零成本反例。预算和预留都是 2，三次零成本试作仍能通过总额检查。
 
-1.7 小计 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
-## 1.8 成长判据
+基础规则小计 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
+## 成长判据
 
-另加 4 项，共 22 项。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
+成长判据包含 4 项，连同前面的 18 项，共 22 项。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
