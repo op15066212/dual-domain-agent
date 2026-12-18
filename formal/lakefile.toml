@@ -1,5 +1,5 @@
 name = "dual-domain"
-version = "1.5.0"
+version = "1.8.0"
 defaultTargets = ["DualDomain"]
 
 [[lean_lib]]

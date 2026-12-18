@@ -1,12 +1,8 @@
 # 双域协同 1.8 · Lean 证明与边界
 
-[返回 1.8 设计](../README.md) · [对照 Python 案例](../examples/growth.py)
+[返回 1.8 设计](../README.md) · [对照 Python 案例](../examples/growth.py) · [Lean 4 源码](DualDomain.lean) · [历史反查](../review.md)
 
-在仓库的 `formal/` 目录执行下列 Lean 命令。检查对象是规则模型；证据真实性、预算记账和用户体验不由类型检查保证。
-
-[返回架构](../README.md) · [Lean 4 源码和公理检查](DualDomain.lean) · [全局反查](../review.md)
-
-进入仓库的 formal 目录，使用 Lean 4.35.0 与随附的 Std。以下两条命令分别构建项目、把警告视为错误并输出全部定理的公理依赖。
+在仓库的 `formal/` 目录使用 Lean 4.35.0 与随附的 Std。以下命令分别构建项目、把警告视为错误并输出公理依赖。检查对象是规则模型；证据真实性、预算记账和用户体验不由类型检查保证。
 
 ```sh
 lake build

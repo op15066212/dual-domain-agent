@@ -1,4 +1,4 @@
-"""Offline consistency checks for the published 1.8 tables (Python 3.10+)."""
+"""Offline consistency checks for live entry points and design tables (Python 3.10+)."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,12 +123,46 @@ def audit(doc: str, summary: str) -> None:
         require(name in main and total == main[name][-1] and decimal(score) == weighted(name) == target, name + "：加权分")
 
 
+def audit_release(root: Path) -> None:
+    """Check live entry points only. Historical snapshots keep their original versions."""
+    version = VERSIONS[-1]
+    slug = 'v' + version.replace('.', '-')
+
+    def read(name: str) -> str:
+        return (root / name).read_text(encoding='utf-8')
+
+    def prompt(doc: str) -> str:
+        parts = doc.split('```text\n')
+        require(len(parts) == 2, '提示词代码块缺失或重复')
+        block, end, _ = parts[1].partition('\n```')
+        require(bool(end and block.strip()), '提示词为空或未闭合')
+        return block
+
+    home, guide = read('README.md'), read('guide.md')
+    for path in ('PROMPT.md', 'guide.md', 'formal/README.md'):
+        require(read(path).startswith(f'# 双域协同 {version} · '), path + '：标题版本')
+    require(prompt(home) == prompt(read('PROMPT.md')), '首页和独立提示词不同')
+    require(f'**{version} ｜' in home, '首页版本')
+    for doc in (home, guide):
+        require(f'/{slug}.html)' in doc, '在线入口版本')
+    _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
+    require(bool(heading) and plan.lstrip().startswith(f'实验组使用 [{version} 提示词](PROMPT.md)'),
+            '对照试验未指定当前提示词为实验组')
+    require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
+    require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
+    diagram = read('creator.svg')
+    require(f'<title>双域协同 {version} · ' in diagram and diagram == read(f'atlas/{slug}.svg'),
+            '当前图和图谱不一致')
+    require((root / f'atlas/{slug}.html').is_file(), '离线图谱缺失')
+
+
 if __name__ == "__main__":
     try:
+        audit_release(ROOT)
         audit(
             (ROOT / "双域协同架构设计评估.md").read_text(encoding="utf-8"),
             (ROOT / "主榜前十名架构分析.md").read_text(encoding="utf-8"),
         )
     except (OSError, ValueError, KeyError) as exc:
-        raise SystemExit(f"榜单复算失败：{exc}") from exc
-    print("PASS 33 main, 29 completeness, 580 items, 9 versions, weighted top 5, distinct top 10")
+        raise SystemExit(f"版本或榜单复算失败：{exc}") from exc
+    print(f"PASS {VERSIONS[-1]} release, 33 main, 29 completeness, 580 items, 9 versions, weighted top 5, distinct top 10")

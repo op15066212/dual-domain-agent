@@ -1,6 +1,6 @@
 import Std
 
-/- 双域协同 1.5 · 可废止判断的一个可执行小模型。所有外界输入都是参数。 -/
+/- 双域协同 1.8 · 可废止判断、交付、预算与成长判据。外界输入由调用者提供。 -/
 namespace DualDomain
 
 -- 一条证据可以仍为真，但它与当前主张的联系已经失效。
@@ -125,7 +125,7 @@ theorem local_not_global :
     (∀ x ∈ [false], score x ≤ score false) ∧ score false < score true := by
   simp
 
--- 1.7：原题的必交项由调用者确定，可选发现不能替代它们。
+-- 原题的必交项由调用者确定，可选发现不能替代它们。
 def mayReport (original : Bool) (_optional : Nat) : Bool := original
 
 theorem extras_cannot_rescue (n : Nat) : mayReport false n = false := rfl
