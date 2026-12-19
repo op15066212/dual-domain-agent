@@ -124,7 +124,7 @@ S_{t+1}=\mathrm{Update}(S_t,X_t,Y_t,E_t)
 
 ## 一段可直接采用的提示词
 
-[复制通用提示词](PROMPT.md)，再写下目标、约束和授权。正文只维护一份；旧版对照试验见[原始快照](https://github.com/op15066212/dual-domain-agent/blob/51092489296e0b250aca25914c708364c0a45215/PROMPT.md)。
+[复制通用提示词](PROMPT.md)，再写下目标、约束和授权。正文只维护一份，图不作为必需上下文。见[来源、生成机制与反例](REVIEW-RELATIONS.md#从视角到可检验的改变)；旧版对照试验见[原始快照](https://github.com/op15066212/dual-domain-agent/blob/51092489296e0b250aca25914c708364c0a45215/PROMPT.md)。
 
 ## 复验与证据边界
 

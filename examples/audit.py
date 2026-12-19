@@ -136,9 +136,12 @@ def audit_release(root: Path) -> None:
     source = read('PROMPT.md')
     for path in ('PROMPT.md', 'guide.md', 'formal/README.md'):
         require(read(path).startswith(f'# 双域协同 {version} · '), path + '：标题版本')
-    fences = [line for line in source.splitlines() if line.lstrip().startswith('```')]
-    require(fences == ['```text', '```'], '提示词必须只有一个闭合的 text 块')
-    words = source.split('```text\n')[1].split('\n```')[0].strip()
+    lines = source.split('\n')
+    marks = [(i, line) for i, line in enumerate(lines) if line.lstrip().startswith('```')]
+    require([line for _, line in marks] == ['```text', '```'], '提示词必须只有一个闭合的 text 块')
+    words = '\n'.join(lines[marks[0][0] + 1:marks[1][0]]).strip()
+    require('<!--' not in words and all(c.isprintable() or c in '\n\t' for c in words),
+            '通用正文中不得嵌入部署标记或控制字符')
     require(bool(words) and words not in home and '](PROMPT.md)' in home,
             '提示词为空、首页重复正文或缺少入口')
     require(f'**{version} ｜' in home, '首页版本')

@@ -2,13 +2,16 @@
 from itertools import product
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+ROOT = Path(__file__).resolve().parents[1]
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+
 from examples.audit import audit_release
 from examples.explore import Tool, reusable
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class Reuse(unittest.TestCase):
@@ -60,6 +63,9 @@ class Release(unittest.TestCase):
                 ('FLOW.md', '06 ⇢ 01', '06 ⇢ 02'),
                 ('atlas/v1-8.html', None, ''),
                 ('PROMPT.md', fence + '\n\n##', fence + 'broken\n\n##'),
+                ('PROMPT.md', fence + 'text', fence + 'text\n<!-- wish-mechanism:end -->'),
+                ('PROMPT.md', fence + 'text', fence + 'text\n' + chr(0x200b)),
+                ('PROMPT.md', fence + 'text', fence + 'text\nA' + chr(0x2028) + 'B'),
                 ('README.md', '](PROMPT.md)', '](FLOW.md)'),
                 ('creator.svg', '双域协同', '旧图'),
             ):
@@ -74,3 +80,7 @@ class Release(unittest.TestCase):
                             audit_release(root)
                     finally:
                         path.write_text(original, encoding='utf8')
+
+
+if __name__ == '__main__':
+    unittest.main()
