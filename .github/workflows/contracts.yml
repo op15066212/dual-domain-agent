@@ -18,3 +18,38 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B -m unittest discover -s tests
+      - if: github.event_name == 'push'
+        name: 仅从已核验的版本生成页面
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from examples.audit import VERSIONS
+          site = Path('_site')
+          site.mkdir()
+          for version in VERSIONS:
+              page = 'v' + version.replace('.', '-') + '.html'
+              (site / page).write_bytes((Path('atlas') / page).read_bytes())
+          (site / 'index.html').write_bytes((site / page).read_bytes())
+          PY
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  pages:
+    if: github.event_name == 'push'
+    needs: contracts
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

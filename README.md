@@ -134,7 +134,7 @@ S_{t+1}=\mathrm{Update}(S_t,X_t,Y_t,E_t)
 python -B -m unittest discover -s tests
 ```
 
-这条命令同时检查反例和下面四个示例的实际脚本入口。需要查看某个示例的完整输出时，可单独运行它，例如 `python examples/audit.py`。[自动检查](.github/workflows/contracts.yml)在面向 main 的拉取请求和 main 推送时复用同一个测试入口，不部署网页。它不运行 Lean 构建，也不证明页面可交互；Lean 需按[独立说明](formal/README.md)复验。
+这条命令同时检查反例和下面四个示例的实际脚本入口。需要查看某个示例的完整输出时，可单独运行它，例如 `python examples/audit.py`。[自动检查](.github/workflows/contracts.yml)在面向 main 的拉取请求和 main 推送时复用同一个测试入口，只有 main 推送通过检查后才发布[图谱](atlas/README.md)。它不运行 Lean 构建，也不证明页面可交互；Lean 需按[独立说明](formal/README.md)复验。
 
 [发布材料检查](examples/release_input.py)只读同一版的首页、提示词、指南、主图和文字图，返回版本与正文。它检查图内约定的关键连线，不证明图文语义等价。离线使用方应固定已审核的检查代码，只把待同步的文件当作数据；通过检查不等于批准部署。图谱、Lean 版本和历史对照另由 [audit.py](examples/audit.py) 检查。
 
