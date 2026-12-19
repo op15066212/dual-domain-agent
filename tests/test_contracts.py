@@ -1,10 +1,10 @@
 """Adversarial tests for the offline examples. No network or workspace edits."""
-from itertools import product
-from pathlib import Path
 import shutil
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == '__main__':
@@ -60,6 +60,11 @@ class Release(unittest.TestCase):
             fence = chr(96) * 3
             for name, old, new in (
                 ('FLOW.md', '05 → 07', '07 → 05'),
+                ('FLOW.md', '05 → 07', '05 → 070'),
+                ('FLOW.md', '05 → 07', '105 → 07'),
+                ('FLOW.md', '05 → 07', '07 → 05\n' + fence + '\n05 → 07'),
+                ('README.md', '**1.8 ｜', '**1.7 ｜'),
+                ('PROMPT.md', fence + 'text\n', fence + 'text\n' + chr(0x2028)),
                 ('FLOW.md', '06 ⇢ 01', '06 ⇢ 02'),
                 ('atlas/v1-8.html', None, ''),
                 ('PROMPT.md', fence + '\n\n##', fence + 'broken\n\n##'),

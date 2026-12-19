@@ -1,16 +1,15 @@
 """Offline consistency checks for live entry points and design tables (Python 3.10+)."""
-from hashlib import sha256
 from pathlib import Path
+
+if __package__:
+    from .release_input import release_input, require
+else:
+    from release_input import release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = [f"1.{i}" for i in range(9)]
 MAIN = ["理解", "求解", "核验", "创造", "控制"]
 FULL = ["A 理解", "B 核验", "C 修订与追溯", "D 创造", "E 交接与停止"]
-
-
-def require(ok: bool, label: str) -> None:
-    if not ok:
-        raise ValueError(label)
 
 
 def number(cell: str) -> int:
@@ -130,21 +129,12 @@ def audit_release(root: Path) -> None:
     slug = 'v' + version.replace('.', '-')
 
     def read(name: str) -> str:
-        return (root / name).read_text(encoding='utf-8')
+        return (root / name).read_bytes().decode('utf8').replace('\r\n', '\n')
 
+    actual, _ = release_input(read)
+    require(actual == version, '提示词版本与图谱不一致')
+    require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
     home, guide = read('README.md'), read('guide.md')
-    source = read('PROMPT.md')
-    for path in ('PROMPT.md', 'guide.md', 'formal/README.md'):
-        require(read(path).startswith(f'# 双域协同 {version} · '), path + '：标题版本')
-    lines = source.split('\n')
-    marks = [(i, line) for i, line in enumerate(lines) if line.lstrip().startswith('```')]
-    require([line for _, line in marks] == ['```text', '```'], '提示词必须只有一个闭合的 text 块')
-    words = '\n'.join(lines[marks[0][0] + 1:marks[1][0]]).strip()
-    require('<!--' not in words and all(c.isprintable() or c in '\n\t' for c in words),
-            '通用正文中不得嵌入部署标记或控制字符')
-    require(bool(words) and words not in home and '](PROMPT.md)' in home,
-            '提示词为空、首页重复正文或缺少入口')
-    require(f'**{version} ｜' in home, '首页版本')
     for doc in (home, guide):
         require(f'/{slug}.html)' in doc, '在线入口版本')
     _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
@@ -153,23 +143,11 @@ def audit_release(root: Path) -> None:
             '旧对照试验必须指向冻结版本')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
     require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
-    diagram = read('creator.svg')
-    require(f'<title>双域协同 {version} · ' in diagram and diagram == read(f'atlas/{slug}.svg'),
-            '当前图和图谱不一致')
+    require(read('creator.svg') == read(f'atlas/{slug}.svg'), '当前图和图谱不一致')
     for v in VERSIONS:
         page = read('atlas/v' + v.replace('.', '-') + '.html')
         require('<title>双域协同' in page and 'location.pathname' in page and
                 page.rstrip().endswith('</script></html>'), '图谱外壳不完整：' + v)
-    flow = read('FLOW.md')
-    digest = sha256(diagram.encode('utf-8')).hexdigest()
-    require(flow.startswith(f'### 造物者 · 双域协同 {version} ｜') and
-            flow.rstrip().endswith(f'<!-- creator.svg sha256-lf: {digest} -->'),
-            '流程图文字版与主图版本或指纹不同，请先核对转写')
-    for i in range(1, 10):
-        require(f'{i:02d} ' in flow, f'流程图文字版缺少节点 {i:02d}')
-    for edge in ('02 求解 → 05', '04 构造 → 05', '05 → 06', '05 → 07', '05 → 08',
-                 '02 ⇢ 03', '06 ⇢ 01', '06 ⇢ 02', '06 ⇢ 05', '09 ⇢ 03'):
-        require(flow.count(edge) == 1, '工作流连线缺失或重复：' + edge)
 
 
 if __name__ == "__main__":
