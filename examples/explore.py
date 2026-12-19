@@ -1,9 +1,13 @@
 """Bounded exploration and reuse, with the existing rotation example. Python 3.10+."""
 
 from dataclasses import dataclass, replace
+from graphlib import CycleError, TopologicalSorter
 from itertools import product
 
-from rotation import check, key, same
+if __package__:
+    from .rotation import check, key, same
+else:  # direct invocation documented in README.md
+    from rotation import check, key, same
 
 
 @dataclass(frozen=True)
@@ -55,15 +59,27 @@ class Tool:
 def reusable(
     catalog: dict[str, Tool], name: str, expected: int, trail: tuple[str, ...] = ()
 ) -> bool:
-    item = catalog.get(name)
-    if type(expected) is not int or item is None or type(item.version) is not int:
+    """Check every reachable edge, expanding each tool at most once."""
+    pending = [(name, expected)]
+    expanded: set[str] = set()
+    blocked = set(trail)
+    graph: TopologicalSorter[str] = TopologicalSorter()
+    while pending:
+        node, version = pending.pop()
+        item = catalog.get(node)
+        if (node in blocked or item is None or item.retired is not False
+                or type(version) is not int or type(item.version) is not int
+                or version != item.version):
+            return False
+        if node not in expanded:
+            expanded.add(node)
+            graph.add(node, *(dep for dep, _ in item.dependencies))
+            pending.extend(item.dependencies)
+    try:
+        graph.prepare()
+    except CycleError:
         return False
-    if item.retired or item.version != expected or name in trail:
-        return False
-    return all(
-        reusable(catalog, dep, version, trail + (name,))
-        for dep, version in item.dependencies
-    )
+    return True
 
 
 def group(words: list[str], *, flip: bool) -> dict[str, list[str]]:

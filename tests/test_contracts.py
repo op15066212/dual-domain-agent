@@ -1,0 +1,76 @@
+"""Adversarial tests for the offline examples. No network or workspace edits."""
+from itertools import product
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+import unittest
+
+from examples.audit import audit_release
+from examples.explore import Tool, reusable
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Reuse(unittest.TestCase):
+    def test_all_three_node_graphs(self):
+        # Independent oracle: three steps in three vertices imply a repeated vertex.
+        nodes = 'abc'
+        edges = list(product(nodes, repeat=2))
+        for mask in range(1 << len(edges)):
+            links = {edge for i, edge in enumerate(edges) if mask & (1 << i)}
+            catalog = {n: Tool(1, tuple((b, 1) for a, b in links if a == n)) for n in nodes}
+            for start in nodes:
+                frontier = {start}
+                for _ in nodes:
+                    frontier = {b for a, b in links if a in frontier}
+                self.assertEqual(reusable(catalog, start, 1), not frontier, (links, start))
+
+    def test_shared_upstream_checks_each_requirement(self):
+        catalog = {'a': Tool(1), 'b': Tool(1, (('a', 1),))}
+        for bad in (2, True):
+            for edges in [(('a', bad), ('b', 1)), (('b', 1), ('a', bad))]:
+                catalog['c'] = Tool(1, edges)
+                self.assertFalse(reusable(catalog, 'c', 1))
+        self.assertTrue(reusable(catalog, 'b', 1))
+        self.assertFalse(reusable(catalog, 'b', 1, ('a',)))
+
+    def test_deep_chain_then_cycle(self):
+        catalog = {str(i): Tool(1, ((str(i - 1), 1),)) for i in range(1, 1200)}
+        catalog['0'] = Tool(1)
+        self.assertTrue(reusable(catalog, '1199', 1))
+        catalog['0'] = Tool(1, (('1199', 1),))
+        self.assertFalse(reusable(catalog, '1199', 1))
+
+
+class Release(unittest.TestCase):
+    def test_mutations_are_not_releases(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ('README.md', 'PROMPT.md', 'FLOW.md', 'guide.md', 'creator.svg',
+                         'formal/README.md', 'formal/DualDomain.lean', 'formal/lakefile.toml',
+                         'atlas/v1-8.svg'):
+                (root / name).parent.mkdir(exist_ok=True)
+                shutil.copyfile(ROOT / name, root / name)
+            for page in (ROOT / 'atlas').glob('*.html'):
+                shutil.copyfile(page, root / 'atlas' / page.name)
+            audit_release(root)
+            fence = chr(96) * 3
+            for name, old, new in (
+                ('FLOW.md', '05 → 07', '07 → 05'),
+                ('FLOW.md', '06 ⇢ 01', '06 ⇢ 02'),
+                ('atlas/v1-8.html', None, ''),
+                ('PROMPT.md', fence + '\n\n##', fence + 'broken\n\n##'),
+                ('README.md', '](PROMPT.md)', '](FLOW.md)'),
+                ('creator.svg', '双域协同', '旧图'),
+            ):
+                with self.subTest(name=name, old=old):
+                    path = root / name
+                    original = path.read_text('utf8')
+                    mutant = original.replace(old, new) if old else new
+                    self.assertNotEqual(original, mutant)
+                    path.write_text(mutant, encoding='utf8')
+                    try:
+                        with self.assertRaises(ValueError):
+                            audit_release(root)
+                    finally:
+                        path.write_text(original, encoding='utf8')

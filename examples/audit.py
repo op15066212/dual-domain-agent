@@ -132,29 +132,31 @@ def audit_release(root: Path) -> None:
     def read(name: str) -> str:
         return (root / name).read_text(encoding='utf-8')
 
-    def prompt(doc: str) -> str:
-        parts = doc.split('```text\n')
-        require(len(parts) == 2, '提示词代码块缺失或重复')
-        block, end, _ = parts[1].partition('\n```')
-        require(bool(end and block.strip()), '提示词为空或未闭合')
-        return block
-
     home, guide = read('README.md'), read('guide.md')
+    source = read('PROMPT.md')
     for path in ('PROMPT.md', 'guide.md', 'formal/README.md'):
         require(read(path).startswith(f'# 双域协同 {version} · '), path + '：标题版本')
-    require(prompt(home) == prompt(read('PROMPT.md')), '首页和独立提示词不同')
+    fences = [line for line in source.splitlines() if line.lstrip().startswith('```')]
+    require(fences == ['```text', '```'], '提示词必须只有一个闭合的 text 块')
+    words = source.split('```text\n')[1].split('\n```')[0].strip()
+    require(bool(words) and words not in home and '](PROMPT.md)' in home,
+            '提示词为空、首页重复正文或缺少入口')
     require(f'**{version} ｜' in home, '首页版本')
     for doc in (home, guide):
         require(f'/{slug}.html)' in doc, '在线入口版本')
     _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
-    require(bool(heading) and plan.lstrip().startswith(f'实验组使用 [{version} 提示词](PROMPT.md)'),
-            '对照试验未指定当前提示词为实验组')
+    require(bool(heading) and plan.startswith('\n实验组使用 ') and
+            '/51092489296e0b250aca25914c708364c0a45215/PROMPT.md)' in plan.splitlines()[1],
+            '旧对照试验必须指向冻结版本')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
     require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
     diagram = read('creator.svg')
     require(f'<title>双域协同 {version} · ' in diagram and diagram == read(f'atlas/{slug}.svg'),
             '当前图和图谱不一致')
-    require((root / f'atlas/{slug}.html').is_file(), '离线图谱缺失')
+    for v in VERSIONS:
+        page = read('atlas/v' + v.replace('.', '-') + '.html')
+        require('<title>双域协同' in page and 'location.pathname' in page and
+                page.rstrip().endswith('</script></html>'), '图谱外壳不完整：' + v)
     flow = read('FLOW.md')
     digest = sha256(diagram.encode('utf-8')).hexdigest()
     require(flow.startswith(f'### 造物者 · 双域协同 {version} ｜') and
@@ -162,6 +164,9 @@ def audit_release(root: Path) -> None:
             '流程图文字版与主图版本或指纹不同，请先核对转写')
     for i in range(1, 10):
         require(f'{i:02d} ' in flow, f'流程图文字版缺少节点 {i:02d}')
+    for edge in ('02 求解 → 05', '04 构造 → 05', '05 → 06', '05 → 07', '05 → 08',
+                 '02 ⇢ 03', '06 ⇢ 01', '06 ⇢ 02', '06 ⇢ 05', '09 ⇢ 03'):
+        require(flow.count(edge) == 1, '工作流连线缺失或重复：' + edge)
 
 
 if __name__ == "__main__":

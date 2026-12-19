@@ -1,7 +1,10 @@
 """Finite transfer and regression check for the 1.8 guide."""
 from itertools import product
 
-from rotation import key, same
+if __package__:
+    from .rotation import key, same
+else:  # direct invocation documented in README.md
+    from rotation import key, same
 
 
 def evaluate(always: bool, scoped: bool, flip: bool) -> int:
