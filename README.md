@@ -128,15 +128,13 @@ S_{t+1}=\mathrm{Update}(S_t,X_t,Y_t,E_t)
 
 ## 复验与证据边界
 
-在仓库根目录运行：
+在仓库根目录运行一次（Python 3.10+，只需标准库）：
 
 ```sh
 python -B -m unittest discover -s tests
-python examples/rotation.py
-python examples/explore.py
-python examples/growth.py
-python examples/audit.py
 ```
+
+这条命令同时检查反例和下面四个示例的实际脚本入口。需要查看某个示例的完整输出时，可单独运行它，例如 `python examples/audit.py`。[自动检查](.github/workflows/contracts.yml)在面向 main 的拉取请求和 main 推送时复用同一个测试入口，不部署网页。它不运行 Lean 构建，也不证明页面可交互；Lean 需按[独立说明](formal/README.md)复验。
 
 [轮转判同](examples/rotation.py)检查短串与反例；[探索调度](examples/explore.py)演示预算、去重、撤权和依赖检查；[成长对照](examples/growth.py)分别检验必交条件和三种取名策略。[离线复核](examples/audit.py)检查当前入口、提示词唯一入口、对照组设置、图谱和 Lean 版本，并复算榜单名次、分项及加权分，不判定主观评分是否合理。[Lean 源码](formal/DualDomain.lean)检查局部规则和反例。这些证据不证明智能体能在真实任务中持续自主成长。
 
