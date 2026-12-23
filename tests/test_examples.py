@@ -29,6 +29,31 @@ class Examples(unittest.TestCase):
                     with patch.object(Path, 'read_bytes', changed):
                         with self.assertRaisesRegex(ValueError, '在线入口'):
                             audit_release(ROOT)
+    def test_only_the_live_navigation_can_satisfy_the_release_entry(self):
+        version = VERSIONS[-1]
+        live = f'https://op15066212.github.io/dual-domain-agent/v{version.replace(".", "-")}.html'
+        wrong = 'https://example.invalid/stale.html'
+        originals = Path.read_bytes
+        for name, caption in (('README.md', f'在线体验 {version}'), ('guide.md', '体验成长检验')):
+            link = f'[{caption}]({live})'
+            for variant in ('html comment', 'code block', 'lower on page'):
+                with self.subTest(name=name, variant=variant):
+                    def changed(file: Path) -> bytes:
+                        data = originals(file)
+                        if file != ROOT / name:
+                            return data
+                        doc = data.decode('utf8')
+                        self.assertIn(link, doc)
+                        doc = doc.replace(live, wrong)
+                        fence = chr(96) * 3
+                        tail = {'html comment': f'<!-- {link} -->',
+                                'code block': f'{fence}md\\n{link}\\n{fence}',
+                                'lower on page': link}[variant]
+                        return (doc.rstrip() + '\\n\\n' + tail + '\\n').encode('utf8')
+                    with patch.object(Path, 'read_bytes', changed):
+                        with self.assertRaisesRegex(ValueError, '在线入口'):
+                            audit_release(ROOT)
+
     def test_entry_points(self):
         for name in ('rotation', 'explore', 'growth', 'audit'):
             with self.subTest(script=name):

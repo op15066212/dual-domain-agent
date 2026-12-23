@@ -123,6 +123,23 @@ def audit(doc: str, summary: str) -> None:
         require(name in main and total == main[name][-1] and decimal(score) == weighted(name) == target, name + "：加权分")
 
 
+def require_front_link(doc: str, name: str, caption: str, url: str, version: str) -> None:
+    """The first link group is a public entry point, not any matching text in the document."""
+    blocks = doc.split('\n\n', 3)
+    title, *rest = blocks
+    valid_title = title.startswith('# ') and '\n' not in title and '<' not in title
+    if name == 'README.md':
+        lead = rest[0] if rest else ''
+        valid_title = (valid_title and lead.startswith(f'**{version} ｜') and
+                       lead.endswith('**') and '\n' not in lead and '<' not in lead)
+        rest = rest[1:]
+    nav = rest[0] if rest else ''
+    link = f'[{caption}]({url})'
+    require(valid_title and '\n' not in nav and '<' not in nav and chr(96) not in nav
+            and nav.startswith('[') and link in nav.split(' · '),
+            f'{name} 在线入口必须位于开头导航，并指向本项目的当前版本')
+
+
 def audit_release(root: Path) -> None:
     """Check live entry points only. Historical snapshots keep their original versions."""
     version = VERSIONS[-1]
@@ -136,8 +153,8 @@ def audit_release(root: Path) -> None:
     require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
     home, guide = read('README.md'), read('guide.md')
     live_page = f'https://op15066212.github.io/dual-domain-agent/{slug}.html'
-    for name, doc in (('README.md', home), ('guide.md', guide)):
-        require(f']({live_page})' in doc, f'{name} 在线入口未指向本项目的当前版本')
+    require_front_link(home, 'README.md', f'在线体验 {version}', live_page, version)
+    require_front_link(guide, 'guide.md', '体验成长检验', live_page, version)
     _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
     require(bool(heading) and plan.startswith('\n实验组使用 ') and
             '/51092489296e0b250aca25914c708364c0a45215/PROMPT.md)' in plan.splitlines()[1],
