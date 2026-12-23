@@ -135,8 +135,9 @@ def audit_release(root: Path) -> None:
     require(actual == version, '提示词版本与图谱不一致')
     require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
     home, guide = read('README.md'), read('guide.md')
-    for doc in (home, guide):
-        require(f'/{slug}.html)' in doc, '在线入口版本')
+    live_page = f'https://op15066212.github.io/dual-domain-agent/{slug}.html'
+    for name, doc in (('README.md', home), ('guide.md', guide)):
+        require(f']({live_page})' in doc, f'{name} 在线入口未指向本项目的当前版本')
     _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
     require(bool(heading) and plan.startswith('\n实验组使用 ') and
             '/51092489296e0b250aca25914c708364c0a45215/PROMPT.md)' in plan.splitlines()[1],
