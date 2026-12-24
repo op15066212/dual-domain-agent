@@ -1,11 +1,13 @@
 """从命令行运行发布示例，覆盖直接执行与导入模块不同的路径。"""
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from examples.audit import VERSIONS, audit_release
+from examples.audit import VERSIONS, audit_release, write_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,6 +55,39 @@ class Examples(unittest.TestCase):
                     with patch.object(Path, 'read_bytes', changed):
                         with self.assertRaisesRegex(ValueError, '在线入口'):
                             audit_release(ROOT)
+
+    def test_atlas_rejects_drift_in_a_standalone_page(self):
+        target = ROOT / 'atlas' / 'v1-7.html'
+        read = Path.read_bytes
+        for value in (b'data-atlas-default="8"', b'data-atlas-default="7" data-stale="true"'):
+            with self.subTest(value=value):
+                def changed(file: Path) -> bytes:
+                    data = read(file)
+                    if file == target:
+                        self.assertIn(b'data-atlas-default="7"', data)
+                        return data.replace(b'data-atlas-default="7"', value)
+                    return data
+
+                with patch.object(Path, 'read_bytes', changed):
+                    with self.assertRaisesRegex(ValueError, '图谱投影过时.*v1-7.html'):
+                        audit_release(ROOT)
+
+    def test_atlas_writer_checks_all_paths_before_writing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            atlas = root / 'atlas'
+            atlas.mkdir()
+            last = VERSIONS[-1].replace('.', '-')
+            source = atlas / f'v{last}.html'
+            source.write_bytes((ROOT / 'atlas' / source.name).read_bytes())
+            victim = root / 'retain.html'
+            victim.write_bytes(b'independent user contents')
+            unsafe = atlas / 'v1-3.html'
+            os.link(victim, unsafe)
+            with self.assertRaisesRegex(ValueError, '不是独立的图谱文件.*v1-3.html'):
+                write_atlas(root)
+            self.assertEqual(set(atlas.iterdir()), {source, unsafe})
+            self.assertEqual(victim.read_bytes(), b'independent user contents')
 
     def test_entry_points(self):
         for name in ('rotation', 'explore', 'growth', 'audit'):

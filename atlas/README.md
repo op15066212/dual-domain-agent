@@ -12,6 +12,8 @@
 
 每个 HTML 都能单独离线使用；要在版本间切换，请将九个文件保留在同一目录。GitHub 的文件页展示源码，点击 **Download raw file** 也可单独下载。默认打开 1.8 正式版。
 
+维护只改 [v1-8.html](v1-8.html)。从仓库根目录运行 `python examples/audit.py --write-atlas` 更新其他版本的独立 HTML，再运行 `python examples/audit.py` 核对。发布门禁拒绝过时副本；同一文件改名后仍会使用其内置的默认版本。
+
 [发布工作流](../.github/workflows/contracts.yml)在 main 推送且离线测试通过后，按 [版本序列](../examples/audit.py) 取出对应 HTML，用最后一版生成首页，不再维护独立的发布分支。拉取请求仅测试，不发布。
 
 ## 各版案例索引

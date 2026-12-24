@@ -1,4 +1,5 @@
 """Offline consistency checks for live entry points and design tables (Python 3.10+)."""
+import sys
 from pathlib import Path
 
 if __package__:
@@ -140,6 +141,38 @@ def require_front_link(doc: str, name: str, caption: str, url: str, version: str
             f'{name} 在线入口必须位于开头导航，并指向本项目的当前版本')
 
 
+def atlas_pages(source: bytes) -> dict[str, bytes]:
+    """Keep standalone copies; only their default version may differ."""
+    def tag(version: str) -> bytes:
+        minor = version.split('.')[1]
+        return f'<html lang="zh-CN" data-atlas-default="{minor}">'.encode('ascii')
+
+    marker = tag(VERSIONS[-1])
+    require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
+            '图谱源页须有唯一的默认版本声明')
+    return {f'atlas/v{v.replace(".", "-")}.html': source.replace(marker, tag(v), 1)
+            for v in VERSIONS}
+
+
+def write_atlas(root: Path) -> None:
+    source = root / f'atlas/v{VERSIONS[-1].replace(".", "-")}.html'
+    require(source.resolve() == source.absolute() and source.is_file() and not source.is_symlink(),
+            '不是独立的图谱源页：' + source.name)
+    pages = atlas_pages(source.read_bytes())
+    pending = []
+    for name, expected in pages.items():
+        path = root / name
+        # Regeneration owns only ordinary projection files, never a linked target.
+        require(path.resolve() == path.absolute() and not path.is_symlink()
+                and (not path.exists() or (path.is_file() and path.stat().st_nlink == 1)),
+                '不是独立的图谱文件：' + name)
+        if not path.exists() or path.read_bytes().replace(b'\r\n', b'\n') != expected.replace(b'\r\n', b'\n'):
+            pending.append((path, expected))
+    for path, expected in pending:
+        path.write_bytes(expected)
+    print(f'更新 {len(pending)} 个图谱投影')
+
+
 def audit_release(root: Path) -> None:
     """Check live entry points only. Historical snapshots keep their original versions."""
     version = VERSIONS[-1]
@@ -162,14 +195,20 @@ def audit_release(root: Path) -> None:
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
     require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
     require(read('creator.svg') == read(f'atlas/{slug}.svg'), '当前图和图谱不一致')
-    for v in VERSIONS:
-        page = read('atlas/v' + v.replace('.', '-') + '.html')
+    for name, expected in atlas_pages((root / f'atlas/{slug}.html').read_bytes()).items():
+        page = read(name)
         require('<title>双域协同' in page and 'location.pathname' in page and
-                page.rstrip().endswith('</script></html>'), '图谱外壳不完整：' + v)
+                page.rstrip().endswith('</script></html>'), '图谱外壳不完整：' + name)
+        require(page == expected.decode('utf8').replace('\r\n', '\n'),
+                '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
 
 
 if __name__ == "__main__":
     try:
+        if sys.argv[1:] == ['--write-atlas']:
+            write_atlas(ROOT)
+            raise SystemExit(0)
+        require(len(sys.argv) == 1, '用法：python examples/audit.py [--write-atlas]')
         audit_release(ROOT)
         audit(
             (ROOT / "双域协同架构设计评估.md").read_text(encoding="utf-8"),
