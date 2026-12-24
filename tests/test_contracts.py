@@ -72,6 +72,10 @@ class Release(unittest.TestCase):
                 ('PROMPT.md', fence + 'text', fence + 'text\n' + chr(0x200b)),
                 ('PROMPT.md', fence + 'text', fence + 'text\nA' + chr(0x2028) + 'B'),
                 ('README.md', '](PROMPT.md)', '](FLOW.md)'),
+                ('README.md', '[可直接使用的提示词](PROMPT.md)', '[可直接使用的提示词](FLOW.md)'),
+                ('README.md', ' · [可直接使用的提示词](PROMPT.md)', ' · <!-- [可直接使用的提示词](PROMPT.md) -->'),
+                ('README.md', ' · [可直接使用的提示词](PROMPT.md)',
+                 ' · ' + chr(96) + '[可直接使用的提示词](PROMPT.md)' + chr(96)),
                 ('creator.svg', '双域协同', '旧图'),
             ):
                 with self.subTest(name=name, old=old):

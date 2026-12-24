@@ -18,6 +18,23 @@ def text_block(doc: str, label: str) -> str:
     return '\n'.join(lines[marks[0][0] + 1:marks[1][0]])
 
 
+def has_front_link(doc: str, name: str, caption: str, url: str, version: str) -> bool:
+    """Only the opening link group is a live entry point."""
+    title, *rest = doc.split('\n\n', 3)
+    if not title.startswith('# ') or '\n' in title or '<' in title:
+        return False
+    if name == 'README.md':
+        lead = rest[0] if rest else ''
+        if not (lead.startswith(f'**{version} ｜') and lead.endswith('**')
+                and '\n' not in lead and '<' not in lead):
+            return False
+        rest = rest[1:]
+    links = rest[0].split(' · ') if rest else []
+    return (f'[{caption}]({url})' in links
+            and all(re.fullmatch(r'\[[^\[\]\r\n\x60<>]+\]\([^()\s<>\x60]+\)', link)
+                    for link in links))
+
+
 def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     """read 只提供同一版本的 UTF-8 文本，CRLF 先转 LF。返回版本和正文。"""
     prompt = read('PROMPT.md')
@@ -30,9 +47,9 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
             '通用正文中不得嵌入部署标记或控制字符')
     words = raw.strip()
     home = read('README.md')
-    require(bool(words) and words not in home and '](PROMPT.md)' in home,
-            '提示词为空、首页重复正文或缺少入口')
-    require(f'**{version} ｜' in home, '首页版本')
+    require(bool(words) and words not in home, '提示词为空或首页重复正文')
+    require(has_front_link(home, 'README.md', '可直接使用的提示词', 'PROMPT.md', version),
+            '首页提示词入口必须在开头导航，且指向 PROMPT.md')
     require(read('guide.md').startswith(f'# 双域协同 {version} · '), '指南版本')
     diagram = read('creator.svg')
     require(f'<title>双域协同 {version} · ' in diagram, '主图版本')

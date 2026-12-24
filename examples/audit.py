@@ -3,9 +3,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .release_input import release_input, require
+    from .release_input import has_front_link, release_input, require
 else:
-    from release_input import release_input, require
+    from release_input import has_front_link, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = [f"1.{i}" for i in range(9)]
@@ -125,19 +125,7 @@ def audit(doc: str, summary: str) -> None:
 
 
 def require_front_link(doc: str, name: str, caption: str, url: str, version: str) -> None:
-    """The first link group is a public entry point, not any matching text in the document."""
-    blocks = doc.split('\n\n', 3)
-    title, *rest = blocks
-    valid_title = title.startswith('# ') and '\n' not in title and '<' not in title
-    if name == 'README.md':
-        lead = rest[0] if rest else ''
-        valid_title = (valid_title and lead.startswith(f'**{version} ｜') and
-                       lead.endswith('**') and '\n' not in lead and '<' not in lead)
-        rest = rest[1:]
-    nav = rest[0] if rest else ''
-    link = f'[{caption}]({url})'
-    require(valid_title and '\n' not in nav and '<' not in nav and chr(96) not in nav
-            and nav.startswith('[') and link in nav.split(' · '),
+    require(has_front_link(doc, name, caption, url, version),
             f'{name} 在线入口必须位于开头导航，并指向本项目的当前版本')
 
 
