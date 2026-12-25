@@ -2,6 +2,7 @@
 import re
 from collections.abc import Callable
 from hashlib import sha256
+from html import unescape
 
 
 def require(ok: bool, label: str) -> None:
@@ -30,9 +31,15 @@ def has_front_link(doc: str, name: str, caption: str, url: str, version: str) ->
             return False
         rest = rest[1:]
     links = rest[0].split(' · ') if rest else []
-    return (f'[{caption}]({url})' in links
-            and all(re.fullmatch(r'\[[^\[\]\r\n\x60<>]+\]\([^()\s<>\x60]+\)', link)
-                    for link in links))
+    matching = []
+    for link in links:
+        parsed = re.fullmatch(r'\[([^\[\]\r\n\x60<>]+)\]\(([^()\s<>\x60]+)\)', link)
+        if parsed is None:
+            return False
+        label, _ = parsed.groups()
+        if ' '.join(unescape(label).split()) == caption:
+            matching.append(link)
+    return matching == [f'[{caption}]({url})']
 
 
 def release_input(read: Callable[[str], str]) -> tuple[str, str]:
