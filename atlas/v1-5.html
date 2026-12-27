@@ -16,10 +16,11 @@
 </div>
 <button id="art" aria-label="放大图版"><span id="graph"></span></button></div>
 <article><div id="tag"></div><h1></h1>
-<p id="intro"></p><section><div id="tip"></div><div id="rows"></div><div id="task"></div><div class="opts"><button id="first"></button><button id="second"></button></div><div aria-live="polite"><h2 id="story"></h2><p id="result"></p><div id="proof"></div></div></section><div id="extra" hidden><details><summary>亲手试一试 · 三个对照实验</summary><div id="labs"><div id="labTabs" class="tools" role="group" aria-label="选择实验">
+<p id="intro"></p><section><div id="tip"></div><div id="rows"></div><div id="task"></div><div class="opts"><button id="first"></button><button id="second"></button></div><div aria-live="polite"><h2 id="story"></h2><p id="result"></p><div id="proof"></div></div></section><div id="extra" hidden><details><summary>亲手试一试 · 四个对照实验</summary><div id="labs"><div id="labTabs" class="tools" role="group" aria-label="选择实验">
 <button aria-pressed="true" aria-controls="wish">01　发现愿望</button>
 <button aria-pressed="false" aria-controls="handoff">02　同题检验</button>
 <button aria-pressed="false" aria-controls="scope">03　复核交付</button>
+<button aria-pressed="false" aria-controls="proposal">04　创造与取舍</button>
 </div>
 
 <section class="panel" id="wish" aria-label="发现愿望">
@@ -57,9 +58,29 @@
 <div class="tools" id="evidence" role="group" aria-label="旧窗口实测结果"><button aria-pressed="true">旧窗口未测</button><button aria-pressed="false">实测通过</button><button aria-pressed="false">实测失败</button><button aria-pressed="false">仅旧版通过</button></div>
 <div class="demo"><p class="read" id="report"></p><p class="latest" id="actual"></p></div>
 <div class="tools" id="permit"><button aria-pressed="true">不许发布</button><button aria-pressed="false">允许发布</button></div>
-<div class="result" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div></div></section></div></details></div><div class="foot"><a target="_blank" rel="noopener" id="ref">版本原文 ↗</a><a id="save">下载流程图 SVG ↓</a><span id="zoomTip">点图放大</span></div></article></main><footer><button id="back">← 上一版</button><span id="legend">双域协同：可说域把判断说清，显形域把想法做出来。可废止推理允许新证据改变判断。</span><button id="next">下一版 →</button></footer><dialog aria-label="双域协同流程图"><button id="close">关闭 ×</button><div></div></dialog>
+<div class="result" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div></div></section>
+<section class="panel" id="proposal" hidden aria-label="创造第四种方案">
+<h3>三种都不满意，你会怎么改？</h3>
+<p>读者怕错过急事，也不愿旁人看见消息。先试着兼得，再让读者决定是否值得取舍。</p>
+<label for="idea">你的第四种办法</label>
+<textarea id="idea" rows="2" maxlength="320" autocomplete="off" placeholder="例如：只用一枚会变色的书签提示紧急程度"></textarea>
+<label for="cost">它可能牺牲什么？谁会反对？</label>
+<input id="cost" maxlength="160" autocomplete="off" placeholder="例如：分不清颜色的读者仍会错过急事">
+<fieldset><legend>读者对这项取舍的反馈（模拟）</legend>
+<div class="tools" id="preference"><button aria-pressed="true">尚未选择</button><button aria-pressed="false">明确接受</button><button aria-pressed="false">全部拒绝</button></div></fieldset>
+<fieldset><legend>谁验证了新办法？（模拟）</legend>
+<div class="tools" id="witness"><button aria-pressed="true">还没测</button><button aria-pressed="false">同一报告抄两份</button><button aria-pressed="false">独立复测符合</button><button aria-pressed="false">独立复测失败</button></div></fieldset>
+<div class="visual"><div class="result" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div></div>
+<small>改写方案或代价会重置反馈和证据。仅在本页模拟，不上传、不代替真实授权。</small>
+</section>
+</div></details></div><div class="foot"><a target="_blank" rel="noopener" id="ref">版本原文 ↗</a><a id="save">下载流程图 SVG ↓</a><span id="zoomTip">点图放大</span></div></article></main><footer><button id="back">← 上一版</button><span id="legend">双域协同：可说域把判断说清，显形域把想法做出来。可废止推理允许新证据改变判断。</span><button id="next">下一版 →</button></footer><dialog aria-label="双域协同流程图"><button id="close">关闭 ×</button><div></div></dialog>
 <style>#tag{color:#a63b1c;font-weight:700}#tip{margin:0 0 14px;color:#435c58}#task{margin-top:15px;font-weight:600}#intro{color:#203938}#proof{color:#00605d;font-weight:600}#result{min-height:0}.row strong{font:600 14px/1.4 sans-serif;width:86px}.opts{margin-top:10px}article{font-size:16px}#art{max-width:100%}.foot{margin-top:14px}#graph text{user-select:none}footer span{max-width:70%}h1{font-size:clamp(24px,2vw,35px)}@media(max-width:830px){main{display:flex;flex-direction:column}article{width:100%}footer span{max-width:100%}.row{gap:6px}.row strong{width:72px}}</style>
 <style>
+#proposal label,#proposal legend{display:block;color:#005b57;font-weight:650;margin-top:12px}
+#proposal fieldset{border:0;min-width:0;padding:0;margin:12px 0}
+#proposal input,#proposal textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid #54746e;background:#fffef8;color:#17363b;border-radius:6px}
+#proposal :is(input,textarea):focus-visible{outline:3px solid #b64323;outline-offset:2px}
+#proposal textarea{resize:vertical}
 nav{max-width:930px}nav button{min-width:0}button[aria-pressed=true] small{border-bottom:2px solid currentColor}
 #extra{margin-top:14px}summary{color:#00645f;font-weight:650;cursor:pointer;padding:10px 0}summary:focus-visible{outline:3px solid #b64323}
 #labs{--line:#b6c7be;--soft:#daf0e6;--sea:#006d70;--clay:#ad4220;font-size:15px}
@@ -146,7 +167,16 @@ function review(need, plan, evidence, permission) {
   if (permission) action = ok ? '验收和许可都具备。此处仅演示，不实际发布。' : '有发布许可，但不能宣告验收完成。';
   return {report, actual, verdict, action};
 }
-globalThis.dualAtlas={hashes,workflow,review};</script><script>
+// The text is a proposal, not proof of novelty, real consent or a test result.
+function assessIdea(idea, cost, preference, witness) {
+  if (!idea.trim()) return ['先写下预设之外的办法', '不用先给出完美的需求书。'];
+  if (!cost.trim()) return ['再找一个可能的反例', '怎样改动，能同时保住两种需要？'];
+  const decision = ['尚未选择，先比较可逆小样', '读者接受了这项代价', '全部拒绝，保留原选择'][preference];
+  const fact = ['尚未实测。', '同源转述不算独立复测。', '复测符合预期。', '复测失败，接受代价不能推翻反例。'][witness];
+  const adopted = preference === 1 && witness === 2;
+  return [decision, fact + (adopted ? '可按这次取舍交付，须记明损失；不是无损增长，也不等于准许发布。' : '不能据此采用。')];
+}
+globalThis.dualAtlas={hashes,workflow,review,assessIdea};</script><script>
 const $=q=>document.querySelector(q);let version=0,saveURL;
 const cases=[
 ['独立核验','助手说“已交付”，就算完成了吗？','你要一份能打开的 PDF 报告。助手回复“已生成并发送”，但实际附件是一个空文件。','只看助手回复','已完成','没有打开附件，空文件也会被当作报告交出去。','打开交付附件','退回修订','检查收到的 PDF，发现文件大小为 0 字节。重新导出后，还要打开新附件复验。','生成者可以提出完成，核验者要打开用户收到的那份文件，才能判断是否满足要求。','交付原题','独立核验'],
@@ -328,4 +358,21 @@ choices('#plan', i => { plan = i; check(); });
 choices('#permit', i => { permission = i; check(); });
 choices('#evidence', i => { evidence = ['unknown', 'pass', 'fail', 'stale'][i]; check(); });
 check();
+
+let preference = 0, witness = 0;
+function showIdea() {
+  const result = globalThis.dualAtlas.assessIdea($('#idea').value, $('#cost').value, preference, witness);
+  explain('#proposal', ...result);
+}
+function invalidateIdea() {
+  preference = witness = 0;
+  for (const selector of ['#preference', '#witness']) {
+    $(selector).querySelectorAll('button').forEach((item, i) => item.setAttribute('aria-pressed', String(i === 0)));
+  }
+  showIdea();
+}
+choices('#preference', i => { preference = i; showIdea(); });
+choices('#witness', i => { witness = i; showIdea(); });
+for (const id of ['#idea', '#cost']) $(id).addEventListener('input', invalidateIdea);
+invalidateIdea();
 </script></html>

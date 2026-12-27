@@ -6,7 +6,7 @@ import {runInNewContext} from 'node:vm';
 const root = new URL('../atlas/', import.meta.url);
 const text = name => readFileSync(new URL(name, root), 'utf8').replaceAll('\r\n', '\n');
 const source = text('v1-9.html').split('<script>')[1].split('</script>')[0];
-const {workflow, review} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+const {workflow, review, assessIdea} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
 
 // An incomplete checklist and permission to publish are not test results.
 const satisfied = '用户要求已满足';
@@ -29,6 +29,17 @@ for (const [evidence, both] of outcomes) {
   }
 }
 console.log('PASS review: %d combinations of scope, checklist, evidence and permission', cases);
+assert.match(assessIdea(' ', 'cost', 1, 2)[0], /先写下/);
+assert.match(assessIdea('proposal', ' ', 1, 2)[0], /反例/);
+for (const choice of [0, 1, 2]) {
+  for (const witness of [0, 1, 2, 3]) {
+    const [decision, fact] = assessIdea('触觉提示', '设备不支持', choice, witness);
+    assert.ok(decision.includes(['尚未选择', '接受', '拒绝'][choice]));
+    assert.ok(fact.includes(['尚未实测', '同源', '符合预期', '复测失败'][witness]));
+    assert.equal(fact.includes('可按这次取舍交付'), choice === 1 && witness === 2);
+  }
+}
+console.log('PASS proposal: 12 combinations, blank proposal and missing trade-off');
 const labels = svg => Array.from(svg.matchAll(/data-node="([^"]+)"/g), m => m[1]);
 const prior = labels(text('v1-8.svg'));
 const svg = workflow(9) + '\n';

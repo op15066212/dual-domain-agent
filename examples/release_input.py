@@ -49,6 +49,7 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     if title is None:
         raise ValueError('提示词缺少版本')
     version = title[1]
+    require(version == '1.9', '本读取器只核准本批 1.9 材料')
     raw = text_block(prompt, '提示词')
     require('<!--' not in raw and all(c.isprintable() or c in '\n\t' for c in raw),
             '通用正文中不得嵌入部署标记或控制字符')
@@ -87,4 +88,15 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
                                  ('FLOW.md', flow, 1)]:
             parts = doc.split('\n\n', index + 1)
             require(len(parts) > index and parts[index] == quote, name + '：开头六句不一致')
+    # Pin the payload, not the filename or the self-reported version.
+    # A reviewed change can replace a method; it must get a new, reviewed pin.
+    for name, data, pin in (
+        ('PROMPT.md', raw, 'a6b85afaf435b93d04916535c2746150e7b5d0873ac458801f94655fed823092'),
+        ('README.md', home, '86dba0617c1a3971c8b9a5b6b4e12ae21df3519b32bb872e2e2829a8cb39010a'),
+        ('guide.md', guide, 'd3baec7684527629dbcf43519eff8de5bc169ca79b0d8c3cb7b693909823dcb9'),
+        ('FLOW.md', flow, '21407e8f9ece87cfbdcf50f9735700f0222a72ea6fe33c952824a07b26cebe88'),
+        ('creator.svg', diagram, '6febf869ae9654db9f081d77f0156ebe42d58225af522bc126b4db867212906d'),
+    ):
+        require(sha256(data.encode('utf8')).hexdigest() == pin,
+                name + '：内容与已核准的本批次不一致，检查截断、旧版和混用')
     return version, words

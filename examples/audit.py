@@ -1,4 +1,5 @@
 """Offline consistency checks for live entry points and design tables (Python 3.10+)."""
+from hashlib import sha256
 import sys
 from pathlib import Path
 
@@ -140,7 +141,7 @@ def atlas_pages(source: bytes) -> dict[str, bytes]:
     require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
             '图谱源页须有唯一的默认版本声明')
     require('<title>双域协同 1.9 · '.encode() in source and
-            all(f'id="{key}"'.encode() in source for key in ('wish', 'handoff', 'scope')),
+            all(f'id="{key}"'.encode() in source for key in ('wish', 'handoff', 'scope', 'proposal')),
             '1.9 标题或实验缺失')
     require(b'location.pathname' in source and b'location.hash' in source and
             b"addEventListener('hashchange'" in source, '同页导航缺失')
@@ -184,13 +185,13 @@ def audit_release(root: Path) -> None:
     def read(name: str) -> str:
         return (root / name).read_bytes().decode('utf8').replace('\r\n', '\n')
 
-    actual, body = release_input(read)
-    require(actual == version, '提示词版本与图谱不一致')
-    require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
     home, guide = read('README.md'), read('guide.md')
     live_page = f'https://op15066212.github.io/dual-domain-agent/{slug}.html'
     require_front_link(home, 'README.md', f'在线体验 {version}', live_page, version)
     require_front_link(guide, 'guide.md', '体验同题检验', live_page, version)
+    actual, body = release_input(read)
+    require(actual == version, '提示词版本与图谱不一致')
+    require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
     _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
     require(bool(heading) and plan.startswith(f'\n实验组使用本次 {version}') and
             '/1767ca26f856125ccefbe101a9787ac2233d48af/PROMPT.md)' in plan.splitlines()[1],
@@ -210,6 +211,8 @@ def audit_release(root: Path) -> None:
                     '图谱外壳不完整：' + name)
         require(page == expected.decode('utf8').replace('\r\n', '\n'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
+    require(sha256(read(f'atlas/{slug}.html').encode()).hexdigest() ==
+            '8bdfcce91860be48bb3c142a03e86641a068690531d68323939e1880f0b5f796', '图谱与已核准的本批次不一致')
 
 
 if __name__ == "__main__":

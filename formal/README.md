@@ -52,6 +52,8 @@ lake env lean -DwarningAsError=true DualDomain.lean
 ## 成长判据
 
 成长判据包含 4 项，连同前面的 18 项，共 22 项（另有下列 3 项同题检验）。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
+
+这是无损增长的一种充分检查，不是用户价值的排序。明确接受的取舍可以另行交付，但不能拿它当这个定理的实例；同源性和真实授权也没有在此形式化。
 ## 同题检验：交接能否保留决定？
 
 [离线案例](../examples/handoff.py) · [设计与反例](../guide.md)。合计 25 项局部定理与反例。

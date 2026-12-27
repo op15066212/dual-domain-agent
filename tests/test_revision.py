@@ -1,0 +1,58 @@
+"""A shared 1.9 label is not a revision or evidence of a live host."""
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from examples.audit import audit_release
+from examples.check_copy import compare_copy
+from examples.release_input import release_input
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding='utf8')
+
+
+class Revision(unittest.TestCase):
+    def test_six_sentences_are_necessary_not_sufficient(self):
+        _, body = release_input(read)
+        core, _, methods = body.partition('\n\n')
+        self.assertTrue(methods)
+        for replacement in (core, body[:-1], body + '\n未经复核的旧方法'):
+            with self.subTest(length=len(replacement)):
+                damaged = read('PROMPT.md').replace(body, replacement)
+                with self.assertRaisesRegex(ValueError, '本批次'):
+                    release_input(lambda n: damaged if n == 'PROMPT.md' else read(n))
+
+    def test_agreeing_versions_do_not_excuse_mixed_files(self):
+        for name in ('README.md', 'FLOW.md', 'guide.md'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                def mixed(n):
+                    doc = read(n)
+                    if n != name:
+                        return doc
+                    return doc.replace('交接', '旧交接')
+                release_input(mixed)
+
+    def test_consistent_old_web_projection_is_not_this_release(self):
+        original = Path.read_bytes
+
+        def wrong(page):
+            data = original(page)
+            if page.suffix == '.html':
+                return data + b'\n'
+            return data
+
+        with patch.object(Path, 'read_bytes', wrong):
+            with self.assertRaisesRegex(ValueError, '图谱与已核准'):
+                audit_release(ROOT)
+
+    def test_compare_body_not_the_title_or_an_arbitrary_substring(self):
+        _, body = release_input(read)
+        for eol in ('\n', '\r\n'):
+            text = body.replace('\n', eol)
+            for end in ('', eol):
+                self.assertTrue(compare_copy(body, (text + end).encode()))
+        for wrong in (body.partition('\n\n')[0], 'prefix' + body, body + '\n\n', read('PROMPT.md')):
+            self.assertFalse(compare_copy(body, wrong.encode()))
