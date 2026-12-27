@@ -9,7 +9,7 @@ const source = text('v1-9.html').split('<script>')[1].split('</script>')[0];
 const {workflow, review, assessIdea, replay, relay} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
 
 // Only the user can remove an obligation. Neither scope nor authority changes facts.
-for (const [index, fact] of ['本版旧窗口未验', '本版旧窗口失败', '本版两个窗口均通过'].entries()) {
+for (const [index, fact] of ['本版旧窗口未验', '本版旧窗口失败', '本版两个窗口均通过', '本版按钮可点，返回位置未验'].entries()) {
   for (const revision of [0, 1, 2]) {
     const [noted, note] = relay(false, index, revision);
     const [observed, step] = relay(true, index, revision);
@@ -20,12 +20,12 @@ for (const [index, fact] of ['本版旧窗口未验', '本版旧窗口失败', '
     }
     assert.match(note, /仅交接，不执行。/);
     assert.doesNotMatch(step, /仅交接/);
-    assert.ok(note.includes(['旧版和复现入口','错行反例','两份本版结果'][index]));
+    assert.ok(note.includes(['旧版和复现入口','错行反例','两份本版结果','只验了按钮'][index]));
     assert.equal(step.includes('不把它列作本次欠项'), revision === 2);
-    assert.equal(step.includes(['先不改代码','定位并修复','停止改这个问题'][index]), revision !== 2);
+    assert.equal(step.includes(['先不改代码','定位并修复','停止改这个问题','两句相邻'][index]), revision !== 2);
   }
 }
-console.log('PASS handoff: 2 commissions × 3 evidence states × 3 revisions');
+console.log('PASS handoff: 2 commissions × 4 evidence states × 3 revisions');
 
 // Independent expectations: never follow, follow by position, respect refusal.
 const matrix = [[true,false,true], [true,true,false], [true,true,true]];
