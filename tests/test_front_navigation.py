@@ -22,6 +22,9 @@ class FrontNavigation(unittest.TestCase):
 让任何中间结构，包括我们对愿望的理解，都拥有被推翻的可能。
 用户不必事先知道最完美的世界是什么，才有资格要求 AI 去创造它。'''
         self.assertEqual(body.partition('\n\n')[0], core)
+        # GitHub renders the copyable text as a non-wrapping preformatted block.
+        for line in body.splitlines():
+            self.assertLessEqual(len(line), 34, line)
         for path in ('README.md', 'FLOW.md', 'guide.md', 'atlas/README.md'):
             with self.subTest(path=path):
                 self.assertIn('> ' + core.replace('\n', '\n>\n> '), read(path))
