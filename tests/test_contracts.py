@@ -48,10 +48,10 @@ class Reuse(unittest.TestCase):
 class Release(unittest.TestCase):
     def test_mutations_are_not_releases(self):
         with TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             for name in ('README.md', 'PROMPT.md', 'FLOW.md', 'guide.md', 'creator.svg',
                          'formal/README.md', 'formal/DualDomain.lean', 'formal/lakefile.toml',
-                         'atlas/v1-8.svg'):
+                         'atlas/v1-9.svg'):
                 (root / name).parent.mkdir(exist_ok=True)
                 shutil.copyfile(ROOT / name, root / name)
             for page in (ROOT / 'atlas').glob('*.html'):
@@ -63,10 +63,15 @@ class Release(unittest.TestCase):
                 ('FLOW.md', '05 → 07', '05 → 070'),
                 ('FLOW.md', '05 → 07', '105 → 07'),
                 ('FLOW.md', '05 → 07', '07 → 05\n' + fence + '\n05 → 07'),
-                ('README.md', '**1.8 ｜', '**1.7 ｜'),
+                ('README.md', '**1.9 ｜', '**1.7 ｜'),
                 ('PROMPT.md', fence + 'text\n', fence + 'text\n' + chr(0x2028)),
                 ('FLOW.md', '06 ⇢ 01', '06 ⇢ 02'),
                 ('atlas/v1-8.html', None, ''),
+                ('atlas/v1-9.html', None, ''),
+                ('atlas/v1-9.html', 'id="scope"', 'id="removed"'),
+                ('atlas/v1-9.html', 'href="v1-8.html"', 'href="elsewhere"'),
+                ('atlas/v1-9.html', 'chartDesc', 'stale'),
+                ('FLOW.md', '01 愿望 → 05', '01 愿望 → 07'),
                 ('PROMPT.md', fence + '\n\n##', fence + 'broken\n\n##'),
                 ('PROMPT.md', fence + 'text', fence + 'text\n<!-- wish-mechanism:end -->'),
                 ('PROMPT.md', fence + 'text', fence + 'text\n' + chr(0x200b)),

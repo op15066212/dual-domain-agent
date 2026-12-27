@@ -16,7 +16,7 @@ class FrontNavigation(unittest.TestCase):
         def read(name):
             return (ROOT / name).read_text(encoding='utf8')
 
-        self.assertEqual(release_input(read)[0], '1.8')
+        self.assertEqual(release_input(read)[0], '1.9')
         for conflict in ('[可直接使用的提示词](FLOW.md)', PROMPT,
                          '[&#21487;直接使用的提示词](FLOW.md)'):
             for group in (conflict + ' · ' + PROMPT, PROMPT + ' · ' + conflict):
@@ -27,11 +27,11 @@ class FrontNavigation(unittest.TestCase):
                         release_input(lambda name: changed if name == 'README.md' else read(name))
 
     def test_guide_uses_same_caption_contract(self):
-        title = '# 双域协同 1.8 · 读图与复验指南\n\n'
-        caption = '体验成长检验'
-        live = 'https://op15066212.github.io/dual-domain-agent/v1-8.html'
+        title = '# 双域协同 1.9 · 读图与复验指南\n\n'
+        caption = '体验同题检验'
+        live = 'https://op15066212.github.io/dual-domain-agent/v1-9.html'
         link = f'[{caption}]({live})'
         self.assertTrue(has_front_link(title + link + ' · [历史版本](atlas/v1-7.html)',
-                                       'guide.md', caption, live, '1.8'))
+                                       'guide.md', caption, live, '1.9'))
         self.assertFalse(has_front_link(title + link + f' · [{caption}](atlas/v1-7.html)',
-                                        'guide.md', caption, live, '1.8'))
+                                        'guide.md', caption, live, '1.9'))

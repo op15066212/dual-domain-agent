@@ -1,20 +1,12 @@
-# 双域协同 · 交互图谱
+# 双域协同 1.9 · 发现愿望的造物者
 
-[在线打开图谱](https://op15066212.github.io/dual-domain-agent/) · [复制配套提示词](../PROMPT.md) · [查看设计规范](../README.md)
+[打开 1.9 实验室](https://op15066212.github.io/dual-domain-agent/v1-9.html) · [提示词](../PROMPT.md) · [操作指南](../guide.md) · [工作图](../creator.svg)
 
-[返回当前设计](../README.md) · [按版本查看静态图与原始出处](../双域协同架构演化历史.md)
+从「发现愿望」试两种阅读方式；到「同题检验」转动或翻转珠环；最后在「复核交付」只改变委托、检查清单或发布许可，看哪些决定必须随之改变。交互只在本地发生，没有真实外发。Tab 移动焦点，空格或 Enter 选择。
 
-[查看当前流程图](../creator.svg)
+当前页 [v1-9.html](v1-9.html) 自带工作图，可单独离线使用。下载仓库后保留同目录十份 HTML 即可互跳。旧案例是独立历史记录，不作为当前规则或实测结论。
 
-从“成长检验”案例开始，点击“下一步”查看证据如何改变判断。图中绿点跟随当前步骤，橙色加号标明该版重点。案例是情境演示，不是性能测试。
-
-离线使用时，在仓库首页选择 **Code → Download ZIP**，解压后打开 `atlas/v1-8.html`。
-
-每个 HTML 都能单独离线使用；要在版本间切换，请将九个文件保留在同一目录。GitHub 的文件页展示源码，点击 **Download raw file** 也可单独下载。默认打开 1.8 正式版。
-
-维护只改 [v1-8.html](v1-8.html)。从仓库根目录运行 `python examples/audit.py --write-atlas` 更新其他版本的独立 HTML，再运行 `python examples/audit.py` 核对。发布门禁拒绝过时副本；同一文件改名后仍会使用其内置的默认版本。
-
-[发布工作流](../.github/workflows/contracts.yml)在 main 推送且离线测试通过后，按 [版本序列](../examples/audit.py) 取出对应 HTML，用最后一版生成首页，不再维护独立的发布分支。拉取请求仅测试，不发布。
+维护时以 v1-9.html 中的内嵌工作图为源；历史 1.0–1.8 共享独立的 v1-8.html 模板。从仓根运行 python examples/audit.py --write-atlas 同步两份当前 SVG 与历史独立页。对照文字图后更新 FLOW.md 中的 LF SHA-256，再运行 python examples/audit.py。main 上的离线契约通过后，发布流程将版本序列最后一页复制为首页；拉取请求不发布。
 
 ## 各版案例索引
 
@@ -29,3 +21,4 @@
 | 1.6 | [查看 SVG](v1-6.svg) | [自主创造](https://op15066212.github.io/dual-domain-agent/v1-6.html) | [源码](v1-6.html) |
 | 1.7 | [查看 SVG](v1-7.svg) | [共享预算](https://op15066212.github.io/dual-domain-agent/v1-7.html) | [源码](v1-7.html) |
 | 1.8 | [查看 SVG](v1-8.svg) | [成长检验](https://op15066212.github.io/dual-domain-agent/v1-8.html) | [源码](v1-8.html) |
+| 1.9 | [查看 SVG](v1-9.svg) | [发现愿望与同题检验](https://op15066212.github.io/dual-domain-agent/v1-9.html) | [源码](v1-9.html) |

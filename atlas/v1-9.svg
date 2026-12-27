@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1200" width="1120" height="1200" role="img" aria-label="双域协同 1.9 工作图" aria-describedby="chartDesc">
+<title>双域协同 1.9 · 发现愿望的造物者</title>
+<desc id="chartDesc">愿望直接提交独立核验。求解与按预算试作都要回到原话和实物。修订可以回查理解与证据，原题和额外创造分别验收，复用后检验成长。</desc>
+<defs><marker id="tip19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#45645d"/></marker></defs>
+<rect width="1120" height="1200" fill="#f9f7ef"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" fill="#173833">
+<text x="55" y="53" font-size="25" font-weight="700" fill="#006e60" text-anchor="start">双域协同   /   1.9</text>
+<text x="1060" y="53" font-size="19" font-weight="500" fill="#465b59" text-anchor="end">实线：依据与成果　　虚线：按需回访</text>
+<rect x="297" y="85" width="526" height="86" rx="18" fill="#fffefa" stroke="#006e60" stroke-width="2"/>
+<text x="560" y="120" font-size="25" font-weight="700" fill="#006e60" text-anchor="middle">01  愿望</text>
+<text x="560" y="151" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">保留原话与授权  ·  区分猜测和有效更正</text>
+<path d="M392 171 V216" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<path d="M728 171 V216" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<ellipse cx="300" cy="318" rx="149" ry="74" transform="rotate(-12 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="152" ry="75.6" transform="rotate(-10 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="155" ry="77.2" transform="rotate(-8 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="158" ry="78.8" transform="rotate(-6 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="161" ry="80.4" transform="rotate(-4 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="164" ry="82" transform="rotate(-2 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="167" ry="83.6" transform="rotate(0 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="170" ry="85.2" transform="rotate(2 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="173" ry="86.8" transform="rotate(4 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="176" ry="88.4" transform="rotate(6 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="179" ry="90" transform="rotate(8 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="182" ry="91.6" transform="rotate(10 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="300" cy="318" rx="185" ry="93.2" transform="rotate(12 300 318)" fill="none" stroke="#006e60" stroke-width="1.2" opacity=".58"/>
+<text x="300" y="314" font-size="32" font-weight="700" fill="#006e60" text-anchor="middle">可说域</text>
+<text x="300" y="348" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">提出条件，预见差别</text>
+<ellipse cx="820" cy="318" rx="149" ry="74" transform="rotate(12 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="152" ry="75.6" transform="rotate(10 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="155" ry="77.2" transform="rotate(8 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="158" ry="78.8" transform="rotate(6 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="161" ry="80.4" transform="rotate(4 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="164" ry="82" transform="rotate(2 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="167" ry="83.6" transform="rotate(0 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="170" ry="85.2" transform="rotate(-2 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="173" ry="86.8" transform="rotate(-4 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="176" ry="88.4" transform="rotate(-6 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="179" ry="90" transform="rotate(-8 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="182" ry="91.6" transform="rotate(-10 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<ellipse cx="820" cy="318" rx="185" ry="93.2" transform="rotate(-12 820 318)" fill="none" stroke="#ad4624" stroke-width="1.2" opacity=".58"/>
+<text x="820" y="314" font-size="32" font-weight="700" fill="#ad4624" text-anchor="middle">显形域</text>
+<text x="820" y="348" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">试做一件，让遗漏显形</text>
+<path d="M495 318H625" fill="none" stroke="#45645d" stroke-width="2.5" marker-start="url(#tip19)" marker-end="url(#tip19)"/>
+<text x="560" y="292" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">预测</text>
+<text x="560" y="356" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">修正</text>
+<path d="M300 420V466" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<path d="M820 420V466" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<rect x="131" y="468" width="338" height="86" rx="18" fill="#fffefa" stroke="#006e60" stroke-width="2"/>
+<text x="300" y="503" font-size="25" font-weight="700" fill="#006e60" text-anchor="middle">02  求解</text>
+<text x="300" y="534" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">照做了，问题还在吗？</text>
+<rect x="651" y="468" width="338" height="86" rx="18" fill="#fffefa" stroke="#ad4624" stroke-width="2"/>
+<text x="820" y="503" font-size="25" font-weight="700" fill="#ad4624" text-anchor="middle">03  发现</text>
+<text x="820" y="534" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">有更好的选择吗？先留交付预算</text>
+<path d="M470 509H650" fill="none" stroke="#45645d" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#tip19)"/>
+<path d="M820 555V588" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<rect x="651" y="590" width="338" height="86" rx="18" fill="#fffefa" stroke="#ad4624" stroke-width="2"/>
+<text x="820" y="625" font-size="25" font-weight="700" fill="#ad4624" text-anchor="middle">04  构造</text>
+<text x="820" y="656" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">可逆小样  ·  找到拒绝它的理由</text>
+<path d="M300 555V650H495V713" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<path d="M820 677V695H683V713" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<path d="M298 128H60V758H265" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<text x="162" y="740" font-size="18" font-weight="700" fill="#006e60" text-anchor="middle">不只看计划</text>
+<rect x="267" y="715" width="586" height="86" rx="18" fill="#d9eee4" stroke="#006e60" stroke-width="2"/>
+<text x="560" y="750" font-size="25" font-weight="700" fill="#006e60" text-anchor="middle">05  独立核验</text>
+<text x="560" y="781" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">对照原话、实物与反例  ·  查漏项，也查擅加的条件</text>
+<path d="M430 801V844H226V882" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<path d="M560 801V882" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<path d="M690 801V844H894V882" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<rect x="83" y="884" width="286" height="86" rx="18" fill="#fffefa" stroke="#006e60" stroke-width="2"/>
+<text x="226" y="919" font-size="25" font-weight="700" fill="#006e60" text-anchor="middle">06  修订</text>
+<text x="226" y="950" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">改解释、做法或判据</text>
+<rect x="417" y="884" width="286" height="86" rx="18" fill="#fffefa" stroke="#006e60" stroke-width="2"/>
+<text x="560" y="919" font-size="25" font-weight="700" fill="#006e60" text-anchor="middle">07  交付原题</text>
+<text x="560" y="950" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">已证范围  ·  剩余缺口</text>
+<rect x="751" y="884" width="286" height="86" rx="18" fill="#fffefa" stroke="#ad4624" stroke-width="2"/>
+<text x="894" y="919" font-size="25" font-weight="700" fill="#ad4624" text-anchor="middle">08  留下创造</text>
+<text x="894" y="950" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">额外成果另验</text>
+<path d="M135 884V816H24V101H295" fill="none" stroke="#45645d" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#tip19)"/>
+<path d="M235 884V850H115V534H130" fill="none" stroke="#45645d" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#tip19)"/>
+<path d="M332 884V804" fill="none" stroke="#45645d" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#tip19)"/>
+<path d="M894 971V1008" fill="none" stroke="#45645d" stroke-width="2.5" marker-end="url(#tip19)"/>
+<rect x="751" y="1010" width="286" height="86" rx="18" fill="#fffefa" stroke="#ad4624" stroke-width="2"/>
+<text x="894" y="1045" font-size="25" font-weight="700" fill="#ad4624" text-anchor="middle">09  复用与再问</text>
+<text x="894" y="1076" font-size="19" font-weight="500" fill="#173833" text-anchor="middle">版本、依赖、适用范围</text>
+<path d="M1038 1054H1080V510H990" fill="none" stroke="#45645d" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#tip19)"/>
+<text x="85" y="1038" font-size="23" font-weight="700" fill="#006e60" text-anchor="start">成长检验</text>
+<text x="85" y="1079" font-size="21" font-weight="500" fill="#173833" text-anchor="start">可比预算下新题改善，旧题不退化，依据仍有效。</text>
+<text x="560" y="1160" font-size="25" font-weight="700" fill="#173833" text-anchor="middle">交接时问：记录看起来一样，实际却要作不同决定吗？</text>
+</g>
+</svg>

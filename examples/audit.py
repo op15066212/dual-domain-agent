@@ -8,7 +8,8 @@ else:
     from release_input import has_front_link, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = [f"1.{i}" for i in range(9)]
+ARCHIVE = [f"1.{i}" for i in range(9)]
+VERSIONS = [*ARCHIVE, "1.9"]
 MAIN = ["理解", "求解", "核验", "创造", "控制"]
 FULL = ["A 理解", "B 核验", "C 修订与追溯", "D 创造", "E 交接与停止"]
 
@@ -71,7 +72,7 @@ def audit(doc: str, summary: str) -> None:
     top = ranking(summary, MAIN, 10)
     for name, row in full.items():
         require(name in main and row[:2] == main[name][:2], name + "：两表来源或理念不一致")
-    series = ["双域协同 " + v for v in VERSIONS]
+    series = ["双域协同 " + v for v in ARCHIVE]
     shortlist = [k for k in main if k not in series[:-1]][:10]
     require(list(top) == shortlist and all(top[k] == main[k] for k in top), "去重前十")
 
@@ -98,18 +99,18 @@ def audit(doc: str, summary: str) -> None:
             detail[name].extend(values)
 
     header, *items = table(doc, "项目 | 1.0")
-    require(header[1:-1] == VERSIONS and len(items) == 20, "逐版判读范围")
+    require(header[1:-1] == ARCHIVE and len(items) == 20, "逐版判读范围")
     for i, row in enumerate(items):
         code = "ABCDE"[i // 4] + str(i % 4 + 1)
         require(row[0].startswith(code + " "), code + "：题目顺序")
         require(list(map(number, row[1:-1])) == [detail[k][i] for k in series], code + "：纵横表不符")
     versions, *comparison = table(doc, "版本 | 1.0")
-    require(versions[1:] == VERSIONS and len(comparison) == 2, "版本范围")
+    require(versions[1:] == ARCHIVE and len(comparison) == 2, "版本范围")
     for row, board in zip(comparison, (main, full), strict=True):
         require(row[1:] == [board[k][-1] for k in series], row[0] + "：版本总分")
     _, *trends = table(doc, "版本 | A 理解")
     for i, (row, key) in enumerate(zip(trends, series, strict=True)):
-        require(row[0] == VERSIONS[i] and row[1:-1] == full[key][2:], key + "：版本分项")
+        require(row[0] == ARCHIVE[i] and row[1:-1] == full[key][2:], key + "：版本分项")
         if i:
             require(number(row[-1]) == number(row[-2]) - number(trends[i - 1][-2]), key + "：增量")
 
@@ -129,24 +130,48 @@ def require_front_link(doc: str, name: str, caption: str, url: str, version: str
             f'{name} 在线入口必须位于开头导航，并指向本项目的当前版本')
 
 
-def atlas_pages(source: bytes) -> dict[str, bytes]:
-    """Keep standalone copies; only their default version may differ."""
+def historical_pages(source: bytes) -> dict[str, bytes]:
+    """The archived walk-through has its own source and navigation."""
     def tag(version: str) -> bytes:
         minor = version.split('.')[1]
         return f'<html lang="zh-CN" data-atlas-default="{minor}">'.encode('ascii')
 
-    marker = tag(VERSIONS[-1])
+    marker = tag(ARCHIVE[-1])
     require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
-            '图谱源页须有唯一的默认版本声明')
+            '历史图谱源页须有唯一的默认版本声明')
     return {f'atlas/v{v.replace(".", "-")}.html': source.replace(marker, tag(v), 1)
-            for v in VERSIONS}
+            for v in ARCHIVE}
+
+
+def projections(root: Path) -> dict[str, bytes]:
+    def source(name: str) -> bytes:
+        path = root / name
+        require(path.resolve() == path.absolute() and path.is_file() and not path.is_symlink(),
+                '不是独立的图谱源页：' + name)
+        return path.read_bytes().replace(b'\r\n', b'\n')
+
+    old = source('atlas/v1-8.html')
+    pages = historical_pages(old)
+    live = source('atlas/v1-9.html')
+    require(b'data-atlas-default="9"' in live and live.count(b'data-atlas-default=') == 1,
+            '当前图谱默认版本')
+    require(b'href="v1-9.html"' in old, '历史页缺少当前入口')
+    for name in pages:
+        require(f'href="{Path(name).name}"'.encode() in live, '历史链接缺失：' + name)
+    before, marker, body = live.partition(b'<div id="map">\n')
+    diagram, closing, _ = body.partition(b'\n</div>')
+    require(bool(marker and closing) and diagram.startswith(b'<svg ') and diagram.endswith(b'</svg>'),
+            '未找到独立的 1.9 工作图')
+    require('<title>双域协同 1.9 · '.encode() in before and
+            all(f'id="{key}"'.encode() in before for key in ('wish', 'ring', 'scope')),
+            '1.9 标题或实验缺失')
+    pages['atlas/v1-9.html'] = live
+    pages['atlas/v1-9.svg'] = pages['creator.svg'] = diagram + b'\n'
+    return pages
 
 
 def write_atlas(root: Path) -> None:
-    source = root / f'atlas/v{VERSIONS[-1].replace(".", "-")}.html'
-    require(source.resolve() == source.absolute() and source.is_file() and not source.is_symlink(),
-            '不是独立的图谱源页：' + source.name)
-    pages = atlas_pages(source.read_bytes())
+    pages = projections(root)
     pending = []
     for name, expected in pages.items():
         path = root / name
@@ -175,18 +200,21 @@ def audit_release(root: Path) -> None:
     home, guide = read('README.md'), read('guide.md')
     live_page = f'https://op15066212.github.io/dual-domain-agent/{slug}.html'
     require_front_link(home, 'README.md', f'在线体验 {version}', live_page, version)
-    require_front_link(guide, 'guide.md', '体验成长检验', live_page, version)
+    require_front_link(guide, 'guide.md', '体验同题检验', live_page, version)
     _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
-    require(bool(heading) and plan.startswith('\n实验组使用 ') and
-            '/51092489296e0b250aca25914c708364c0a45215/PROMPT.md)' in plan.splitlines()[1],
-            '旧对照试验必须指向冻结版本')
+    require(bool(heading) and plan.startswith(f'\n实验组使用本次 {version}') and
+            '/1767ca26f856125ccefbe101a9787ac2233d48af/PROMPT.md)' in plan.splitlines()[1],
+            '对照组必须指向冻结的基线')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
     require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
     require(read('creator.svg') == read(f'atlas/{slug}.svg'), '当前图和图谱不一致')
-    for name, expected in atlas_pages((root / f'atlas/{slug}.html').read_bytes()).items():
+    for name, expected in projections(root).items():
         page = read(name)
-        require('<title>双域协同' in page and 'location.pathname' in page and
-                page.rstrip().endswith('</script></html>'), '图谱外壳不完整：' + name)
+        if name.endswith('.html'):
+            require('<title>双域协同' in page and page.rstrip().endswith('</script></html>'),
+                    '图谱外壳不完整：' + name)
+            if name != f'atlas/{slug}.html':
+                require('location.pathname' in page, '历史版本导航缺失：' + name)
         require(page == expected.decode('utf8').replace('\r\n', '\n'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
 
@@ -204,4 +232,4 @@ if __name__ == "__main__":
         )
     except (OSError, ValueError, KeyError) as exc:
         raise SystemExit(f"版本或榜单复算失败：{exc}") from exc
-    print(f"PASS {VERSIONS[-1]} release, 33 main, 29 completeness, 580 items, 9 versions, weighted top 5, distinct top 10")
+    print(f"PASS {VERSIONS[-1]} release, 33 main, 29 completeness, 580 historical items, 10 editions, weighted top 5, distinct top 10")

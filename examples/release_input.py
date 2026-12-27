@@ -68,8 +68,11 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     chart = text_block(flow, '文字图')
     for i in range(1, 10):
         require(bool(re.search(rf'(?<![0-9]){i:02d} ', chart)), f'流程图文字版缺少节点 {i:02d}')
-    for edge in ('02 求解 → 05', '04 构造 → 05', '05 → 06', '05 → 07', '05 → 08',
-                 '02 ⇢ 03', '06 ⇢ 01', '06 ⇢ 02', '06 ⇢ 05', '09 ⇢ 03'):
+    edges = ('02 求解 → 05', '04 构造 → 05', '05 → 06', '05 → 07', '05 → 08',
+                 '02 ⇢ 03', '06 ⇢ 01', '06 ⇢ 02', '06 ⇢ 05', '09 ⇢ 03')
+    if tuple(map(int, version.split('.'))) >= (1, 9):
+        edges += ('01 愿望 → 05',)
+    for edge in edges:
         matches = re.findall(r'(?<![0-9])' + re.escape(edge) + r'(?![0-9])', chart)
         require(len(matches) == 1, '工作流连线缺失或重复：' + edge)
     return version, words

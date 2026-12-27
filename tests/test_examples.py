@@ -36,7 +36,7 @@ class Examples(unittest.TestCase):
         live = f'https://op15066212.github.io/dual-domain-agent/v{version.replace(".", "-")}.html'
         wrong = 'https://example.invalid/stale.html'
         originals = Path.read_bytes
-        for name, caption in (('README.md', f'在线体验 {version}'), ('guide.md', '体验成长检验')):
+        for name, caption in (('README.md', f'在线体验 {version}'), ('guide.md', '体验同题检验')):
             link = f'[{caption}]({live})'
             for variant in ('html comment', 'code block', 'lower on page'):
                 with self.subTest(name=name, variant=variant):
@@ -80,17 +80,19 @@ class Examples(unittest.TestCase):
             last = VERSIONS[-1].replace('.', '-')
             source = atlas / f'v{last}.html'
             source.write_bytes((ROOT / 'atlas' / source.name).read_bytes())
+            archive = atlas / 'v1-8.html'
+            archive.write_bytes((ROOT / 'atlas' / archive.name).read_bytes())
             victim = root / 'retain.html'
             victim.write_bytes(b'independent user contents')
             unsafe = atlas / 'v1-3.html'
             os.link(victim, unsafe)
             with self.assertRaisesRegex(ValueError, '不是独立的图谱文件.*v1-3.html'):
                 write_atlas(root)
-            self.assertEqual(set(atlas.iterdir()), {source, unsafe})
+            self.assertEqual(set(atlas.iterdir()), {source, archive, unsafe})
             self.assertEqual(victim.read_bytes(), b'independent user contents')
 
     def test_entry_points(self):
-        for name in ('rotation', 'explore', 'growth', 'audit'):
+        for name in ('rotation', 'explore', 'growth', 'handoff', 'audit'):
             with self.subTest(script=name):
                 result = subprocess.run(
                     [sys.executable, '-B', f'examples/{name}.py'], cwd=ROOT,

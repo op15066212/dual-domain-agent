@@ -1,6 +1,6 @@
 import Std
 
-/- 双域协同 1.8 · 可废止判断、交付、预算与成长判据。外界输入由调用者提供。 -/
+/- 双域协同 1.9 · 愿望、交接保真、核验与成长。外界输入由调用者提供。 -/
 namespace DualDomain
 
 -- 一条证据可以仍为真，但它与当前主张的联系已经失效。
@@ -204,3 +204,38 @@ theorem scoped_witness : accepted ⟨0, 1⟩ ⟨0, 0⟩ True := by
 #print axioms regression_blocks
 #print axioms scoped_witness
 end Growth
+
+namespace Handoff
+
+variable {H S D A : Type}
+
+/-- 相同的交接表示对指定的一组决定，必须产生相同判断。 -/
+def faithful (note : H → S) (judge : H → D → A) : Prop :=
+  ∀ x y, note x = note y → judge x = judge y
+
+/-- 只要一对同摘要、不同决定的历史，就能推翻保真声明。 -/
+theorem collision {note : H → S} {judge : H → D → A} {x y : H} {d : D}
+    (same : note x = note y) (diff : judge x d ≠ judge y d) : ¬ faithful note judge :=
+  fun h ↦ diff (congrFun (h x y same) d)
+
+/-- 可在摘要的像上恢复判断；不要求为空间中从未出现的摘要给出答案。 -/
+theorem recover_iff (note : H → S) (judge : H → D → A) :
+    faithful note judge ↔
+    ∃ read : {s : S // ∃ x, note x = s} → D → A,
+      ∀ x, read ⟨note x, x, rfl⟩ = judge x := by
+  constructor
+  · intro h
+    exact ⟨fun s ↦ judge (Classical.choose s.property),
+      fun x ↦ h _ x (Classical.choose_spec (show ∃ y, note y = note x from ⟨x, rfl⟩))⟩
+  · rintro ⟨read, eq⟩ x y same
+    exact (eq x).symm.trans ((congrArg read (Subtype.ext same)).trans (eq y))
+
+/-- 同样的「已通过」不能回答证据撤回后是否仍然通过。 -/
+theorem verdict_only_fails :
+    ¬ faithful (fun _ : Bool ↦ true) (fun backup withdrawn ↦ !withdrawn || backup) :=
+  collision (x := true) (y := false) (d := true) rfl (by decide)
+
+#print axioms collision
+#print axioms recover_iff
+#print axioms verdict_only_fails
+end Handoff

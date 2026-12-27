@@ -1,6 +1,6 @@
-# 双域协同 1.8 · Lean 证明与边界
+# 双域协同 1.9 · Lean 证明与边界
 
-[返回 1.8 设计](../README.md) · [对照 Python 案例](../examples/growth.py) · [Lean 4 源码](DualDomain.lean) · [历史反查](../review.md)
+[返回 1.9 设计](../README.md) · [对照 Python 案例](../examples/growth.py) · [Lean 4 源码](DualDomain.lean) · [历史反查](../review.md)
 
 在仓库的 `formal/` 目录使用 Lean 4.35.0 与随附的 Std。以下命令分别构建项目、把警告视为错误并输出公理依赖。检查对象是规则模型；证据真实性、预算记账和用户体验不由类型检查保证。
 
@@ -51,4 +51,15 @@ lake env lean -DwarningAsError=true DualDomain.lean
 基础规则共 18 条定理及反例。证明依赖输入真实、按同一预算准确记账等假设。Python 例程与 Lean 模型分别检查，未证明源码等价、真实超时控制或审美价值。
 ## 成长判据
 
-成长判据包含 4 项，连同前面的 18 项，共 22 项。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
+成长判据包含 4 项，连同前面的 18 项，共 22 项（另有下列 3 项同题检验）。Growth.accepted 只比较固定测试集的两项自然数误差，证据有效性由外部提供。storage_only 排除分数不变时的成长声明；stale_evidence 排除失效依据；regression_blocks 排除旧任务退化；scoped_witness 给出满足条件的实例。未证明输入真实、样本独立或 Python 与 Lean 等价。
+## 同题检验：交接能否保留决定？
+
+[离线案例](../examples/handoff.py) · [设计与反例](../guide.md)。合计 25 项局部定理与反例。
+
+把一次委托及可用依据当作 H 中的元素；摘要属于 S，D 列出要作的决定，A 包括“未知”等答案。Handoff.faithful 表示同摘要必有相同的整组判断。
+
+- collision：只要有一对同摘要、某个判断却不同的历史，保真声明就不成立。
+- recover_iff：保真当且仅当能在摘要的像上恢复所有指定判断。反向恢复使用 Classical.choice，不给出可执行的自然语言解析器。
+- verdict_only_fails：两次验收眼下都通过，唯一支持失效时，有独立备份和没有备份的结论不同。只存“通过”不足以应付这种变化。
+
+这些结论假设判断与观察条件已给定，不证明猜中了用户心意，也不证明任务已完成。
