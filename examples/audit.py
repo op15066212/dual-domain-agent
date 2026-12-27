@@ -140,7 +140,7 @@ def atlas_pages(source: bytes) -> dict[str, bytes]:
     require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
             '图谱源页须有唯一的默认版本声明')
     require('<title>双域协同 1.9 · '.encode() in source and
-            all(f'id="{key}"'.encode() in source for key in ('wish', 'ring', 'scope')),
+            all(f'id="{key}"'.encode() in source for key in ('wish', 'handoff', 'scope')),
             '1.9 标题或实验缺失')
     require(b'location.pathname' in source and b'location.hash' in source and
             b"addEventListener('hashchange'" in source, '同页导航缺失')
