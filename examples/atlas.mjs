@@ -6,7 +6,19 @@ import {runInNewContext} from 'node:vm';
 const root = new URL('../atlas/', import.meta.url);
 const text = name => readFileSync(new URL(name, root), 'utf8').replaceAll('\r\n', '\n');
 const source = text('v1-9.html').split('<script>')[1].split('</script>')[0];
-const {workflow, review, assessIdea, replay} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+const {workflow, review, assessIdea, replay, relay} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+
+// Same evidence, different commission. Neither a handoff nor a local pass is a release.
+for (const [index, fact] of ['本版旧窗口未验', '本版旧窗口失败', '本版两个窗口均通过'].entries()) {
+  const [noted, note] = relay(false, index);
+  const [observed, step] = relay(true, index);
+  assert.equal(noted, fact);
+  assert.equal(observed, fact);
+  assert.match(note, /^仅交接，不执行。/);
+  assert.ok(note.includes(['旧版和复现入口','错行反例','两份本版结果'][index]));
+  assert.ok(step.includes(['先不改代码','定位并修复','停止改这个问题'][index]));
+}
+console.log('PASS handoff: 2 commissions × 3 evidence states');
 
 // Independent expectations: never follow, follow by position, respect refusal.
 const matrix = [[true,false,true], [true,true,false], [true,true,true]];

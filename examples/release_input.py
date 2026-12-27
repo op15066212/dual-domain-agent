@@ -97,10 +97,10 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     # Pin the payload, not the filename or the self-reported version.
     # A reviewed change can replace a method; it must get a new, reviewed pin.
     for name, data, pin in (
-        ('PROMPT.md', raw, 'd14e749806665849188998724f4eda5e039fa9ce69db1b2340f9cdaab9c50bf0'),
-        ('README.md', home, '1d2d596dd59fa40d3938e36d9e3215866085d8834ee1bde6352ae1de6e731f71'),
-        ('guide.md', guide, '4980b939a2e0cce8ba4788b69e38533b81d01db62f36fc4afab862c11e9d768c'),
-        ('FLOW.md', flow, '5f7e38d55b96252cdd241fccafb34bb442f73ffef9a485eefa01315b5c739c5f'),
+        ('PROMPT.md', raw, 'f53d12153fcc134afa947b9ff3036c27f9566255522993513d65d9e60f76741b'),
+        ('README.md', home, '99fde0a3a39de1b5c920557e063bd8f28f1c1a6e0045bc8da463e296b1b903cf'),
+        ('guide.md', guide, 'df9153053a751f7997bd31486949ae63116e8c178ade325373a9d46910e77f0f'),
+        ('FLOW.md', flow, 'efeac7d98ea112e80e8a12daaca394cf4e5550ff4e693dce912587d7519e029a'),
         ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):
         require(sha256(data.encode('utf8')).hexdigest() == pin,
