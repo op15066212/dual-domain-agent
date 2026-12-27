@@ -25,6 +25,17 @@ class Revision(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, '本批次'):
                     release_input(lambda n: damaged if n == 'PROMPT.md' else read(n))
 
+    def test_each_open_method_is_checked_even_when_core_survives(self):
+        _, body = release_input(read)
+        methods = body.split('\n\n')[1].splitlines()
+        self.assertEqual(len(methods), 5)
+        for file in ('PROMPT.md', 'README.md', 'FLOW.md', 'guide.md'):
+            for sentence in methods:
+                with self.subTest(file=file, sentence=sentence):
+                    damaged = read(file).replace(sentence, '只沿用旧办法。')
+                    with self.assertRaisesRegex(ValueError, '五句'):
+                        release_input(lambda n: damaged if n == file else read(n))
+
     def test_agreeing_versions_do_not_excuse_mixed_files(self):
         for name in ('README.md', 'FLOW.md', 'guide.md'):
             with self.subTest(name=name), self.assertRaises(ValueError):
@@ -34,6 +45,24 @@ class Revision(unittest.TestCase):
                         return doc
                     return doc.replace('交接', '旧交接')
                 release_input(mixed)
+
+    def test_atlas_instructions_match_both_prompt_passages(self):
+        _, body = release_input(read)
+        notes = read('atlas/README.md').split('\n\n')
+        for passage in body.split('\n\n')[:2]:
+            self.assertEqual(notes.count('> ' + passage.replace('\n', '\n>\n> ')), 1)
+
+    def test_same_omission_in_every_web_copy_does_not_pass(self):
+        original = Path.read_bytes
+        sentence = '让判断不被现有证据体系束缚。'.encode()
+
+        def wrong(page):
+            data = original(page)
+            return data.replace(sentence, b'') if page.suffix == '.html' else data
+
+        with patch.object(Path, 'read_bytes', wrong):
+            with self.assertRaisesRegex(ValueError, '图谱正文五句'):
+                audit_release(ROOT)
 
     def test_consistent_old_web_projection_is_not_this_release(self):
         original = Path.read_bytes

@@ -83,19 +83,25 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
         require(sha256(core.encode()).hexdigest() ==
                 'fe2b31d81223e0a629e8a4630175035dae7e98bdd35b60f06a92bdeb7b2a4f48',
                 'PROMPT.md：六句原文缺失或变更')
+        methods = raw.partition('\n\n')[2].partition('\n\n')[0]
+        require(sha256(methods.encode()).hexdigest() ==
+                'a0793cfbfb03e7e4063b0f8c009e16423a7591c465c6e6c84daff783837c8b26',
+                'PROMPT.md：本批次五句解释缺失或变更')
+        methods_quote = '> ' + methods.replace('\n', '\n>\n> ')
         quote = '> ' + core.replace('\n', '\n>\n> ')
         for name, doc, index in [('README.md', home, 3), ('guide.md', guide, 2),
                                  ('FLOW.md', flow, 1)]:
             parts = doc.split('\n\n', index + 1)
             require(len(parts) > index and parts[index] == quote, name + '：开头六句不一致')
+            require(doc.split('\n\n').count(methods_quote) == 1, name + '：五句解释不一致')
     # Pin the payload, not the filename or the self-reported version.
     # A reviewed change can replace a method; it must get a new, reviewed pin.
     for name, data, pin in (
-        ('PROMPT.md', raw, 'e81a382d869c9acd9a83e5f10025564bdeb94ea820392cf39ad6b9503ed28b0c'),
-        ('README.md', home, 'bb02c48214e4a80affaec7a9ee630bac9bf84bb9799320645b765e113380e5a4'),
-        ('guide.md', guide, '788840c2002f2ad8bcfba2a3eb265cff91b06b57516f13c37b9555d43e3ee6d2'),
-        ('FLOW.md', flow, '1fd77bf582bc0cc3b74ea2efca52fe89075ed48cf1b9cb2fdc6b017f04b46594'),
-        ('creator.svg', diagram, 'e89a34a93e239d45464c6e9b7439be5de182fb745ec5487414be895965721935'),
+        ('PROMPT.md', raw, 'd14e749806665849188998724f4eda5e039fa9ce69db1b2340f9cdaab9c50bf0'),
+        ('README.md', home, '1d2d596dd59fa40d3938e36d9e3215866085d8834ee1bde6352ae1de6e731f71'),
+        ('guide.md', guide, '4980b939a2e0cce8ba4788b69e38533b81d01db62f36fc4afab862c11e9d768c'),
+        ('FLOW.md', flow, '5f7e38d55b96252cdd241fccafb34bb442f73ffef9a485eefa01315b5c739c5f'),
+        ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):
         require(sha256(data.encode('utf8')).hexdigest() == pin,
                 name + '：内容与已核准的本批次不一致，检查截断、旧版和混用')

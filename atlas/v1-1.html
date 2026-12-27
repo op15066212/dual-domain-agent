@@ -11,7 +11,14 @@
 让证据拥有独立裁决权。
 让任何中间结构，包括我们对愿望的理解，都拥有被推翻的可能。
 用户不必事先知道最完美的世界是什么，才有资格要求 AI 去创造它。</p>
-<a href="https://github.com/op15066212/dual-domain-agent/blob/main/PROMPT.md">取用这六句话和提示词 ↗</a>
+<a href="https://github.com/op15066212/dual-domain-agent/blob/main/PROMPT.md">取用六句、五句与提示词 ↗</a>
+<details id="openMethods" open><summary>哪些办法可以换？</summary>
+<p id="five">让创造不被现有方法束缚。
+让愿望不被现有理解束缚。
+让判断不被现有证据体系束缚。
+让成长不被现有成长方式束缚。
+让一切能够被改进的东西，都有机会参与改进自己。包括改进本身。</p>
+<small>可以另造观察办法，不能替用户改掉承诺。提议怎样检验，不等于能自行判定成功。</small></details>
 <details id="implementation"><summary>一种可替换的实现 · 23 个节点（点图放大）</summary></details>
 </div>
 <button id="art" aria-label="放大图版"><span id="graph"></span></button></div>
@@ -87,6 +94,17 @@
 <ol id="replays"></ol>
 <div class="result" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div>
 <small>这里明确要求：回看不动，等回复跟随，明确拒绝优先。公开例子只检验这三项，不证明换题成长。</small></div>
+<div id="windowTest">
+<small>换个观察办法　/　浏览器实测</small>
+<h3>没有滚动，原句就一定没动吗？</h3>
+<p>同一块内容在原句上方出现。这三个方案都不发滚动命令。先看原句，再选择怎样为内容留位。</p>
+<small>出现前</small><div id="beforeWindow"><div id="space"></div><span id="beforeLine">我刚才读到这一行。</span></div>
+<small>出现后</small><div id="sampleWindow"><div id="lateBlock"></div><span id="targetLine">我刚才读到这一行。</span></div>
+<div class="tools" id="reserve" role="group" aria-label="内容出现前的留位策略">
+<button>不留位</button><button>预先留位</button><button>只留一半</button></div>
+<output id="placement" aria-live="polite" aria-atomic="true">选择一种方案，比较内容出现前后的行位置。</output>
+<small>测量原句相对窗口上沿的位置，单位为 CSS 像素。留位不准会怎样？位置没变，读者就一定没被打扰吗？</small>
+</div>
 </section>
 </div></details></div><div class="foot"><a target="_blank" rel="noopener" id="ref">版本原文 ↗</a><a id="save">下载流程图 SVG ↓</a><span id="zoomTip">点图放大</span></div></article></main><footer><button id="back">← 上一版</button><span id="legend">双域协同：可说域把判断说清，显形域把想法做出来。可废止推理允许新证据改变判断。</span><button id="next">下一版 →</button></footer><dialog aria-label="双域协同流程图"><button id="close">关闭 ×</button><div></div></dialog>
 <style>#tag{color:#a63b1c;font-weight:700}#tip{margin:0 0 14px;color:#435c58}#task{margin-top:15px;font-weight:600}#intro{color:#203938}#proof{color:#00605d;font-weight:600}#result{min-height:0}.row strong{font:600 14px/1.4 sans-serif;width:86px}.opts{margin-top:10px}article{font-size:16px}#art{max-width:100%}.foot{margin-top:14px}#graph text{user-select:none}footer span{max-width:70%}h1{font-size:clamp(24px,2vw,35px)}@media(max-width:830px){main{display:flex;flex-direction:column}article{width:100%}footer span{max-width:100%}.row{gap:6px}.row strong{width:72px}}</style>
@@ -114,6 +132,14 @@ main.current{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:st
 .edition{color:#a63b1c;letter-spacing:.06em}
 #principles{white-space:pre-line;text-wrap:pretty;font:600 clamp(19px,1.6vw,25px)/1.88 'Songti SC',SimSun,serif;color:#005b57;margin:1em 0}
 #charter a{font-size:15px;text-underline-offset:4px}
+#five{white-space:pre-line;line-height:1.85;margin:.5rem 0}
+#openMethods{margin-top:1em}
+#openMethods summary{color:#005b57;font-weight:700;cursor:pointer}
+#windowTest{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
+#beforeWindow,#sampleWindow{overflow:clip;height:8rem;padding:.5rem;background:#fffef8;border:1px solid #54746e;border-radius:.5rem}
+#beforeLine,#targetLine{display:block;color:#005b57;font-weight:700}
+#lateBlock{background:repeating-linear-gradient(135deg,#bbdfd2 0 6px,#dbefe5 6px 12px)}
+#placement{min-height:3em;display:block;margin:.6em 0;font-weight:600}
 #implementation{border-top:1px solid #bdc8bf;margin-top:22px}
 #implementation summary{font-size:15px}
 @media(max-width:830px){main.current{display:block;padding-top:14px}.current article{padding:16px 0 0}#principles{font-size:18px;line-height:1.7}#lead{margin:auto}}
@@ -165,7 +191,7 @@ function workflow(i,active=''){
  if(i>=3){node(148,b+115,166,'改做法',3);node(343,b+115,166,'改判据',3);node(538,b+115,166,'补证据',3);arrow('M156 '+(b+70)+'V'+(b+110),3);arrow('M304 '+(b+70)+'V'+(b+110),3);arrow('M360 '+(b+71)+'V'+(b+89)+'H538V'+(b+110),3);}
  if(i>=1)arrow('M97 '+(b+53)+(discover?'H28V-97H446V-79':'H28V151H446V169'),1,true,false,purple);
  arrow('M97 '+(b+21)+'H63V'+(discover?694:i>=7?810:683)+'H'+(later?138:124),-1,true,false,sea);arrow('M355 '+(b-3)+'V'+(y+149),-1,true,false,purple);
- if(later){node(918,b+107,368,'复用与再问',6,i===6?'换题检查适用范围':i===9?'RSI · 重放、换题、反查判据':'查版本、依赖与退役状态',fire);arrow('M960 '+(b+71)+'V'+(b+102),6);arrow('M1102 '+(b+157)+(discover?'H1168V568H1067':i>=7?'H1168V684H1067':'H1168V616H746V639'),6,true,false,fire);if(pre){node(600,b+236,352,'成长检验',8);arrow('M918 '+(b+201)+'V'+(b+268)+'H782',8)}}else if(i<3)g+=label(600,b+147,'通过才交付；出现新反例时，重开相关判断。',24,ink,600);
+ if(later){node(918,b+107,368,'复用与再问',6,i===6?'换题检查适用范围':i===9?'RSI · 换观察，复验改进方法':'查版本、依赖与退役状态',fire);arrow('M960 '+(b+71)+'V'+(b+102),6);arrow('M1102 '+(b+157)+(discover?'H1168V568H1067':i>=7?'H1168V684H1067':'H1168V616H746V639'),6,true,false,fire);if(pre){node(600,b+236,352,'成长检验',8);arrow('M918 '+(b+201)+'V'+(b+268)+'H782',8)}}else if(i<3)g+=label(600,b+147,'通过才交付；出现新反例时，重开相关判断。',24,ink,600);
  if(discover)g+='</g></g>';
  const f=H-74;g+=label(220,f,'强模型',24,sea,700)+label(600,f,'动态证据图',24,ink,700)+label(980,f,'独立框架',24,fire,700);arrow('M330 '+(f-9)+'H469',-1,false,true);arrow('M731 '+(f-9)+'H870',-1,false,true);g+=label(600,H-22,discover?'实线：工作与证据　虚线：按需回访　｜　创造自由 · 发现愿望 · 保护所珍视 · 独立裁决 · 理解可推翻':'实线：工作与证据流向　　虚线：按需回访　　唯一元理论：可废止推理',21,faint);return g+'</g></svg>'}
 
@@ -426,6 +452,16 @@ function showReplay() {
 choices('#repair', i => {rule = i; showReplay();});
 choices('#coverage', i => {scope = i; showReplay();});
 showReplay();
+// Measure layout rather than inferring it from the selected policy.
+choices('#reserve', i => {
+  const offset = (line, frame) => $(line).getBoundingClientRect().top - $(frame).getBoundingClientRect().top;
+  $('#space').style.height = ['0', '3rem', '1.5rem'][i];
+  $('#lateBlock').style.height = '3rem';
+  const before = offset('#beforeLine', '#beforeWindow');
+  const after = offset('#targetLine', '#sampleWindow');
+  $('#placement').textContent = '原句距上沿：' + before.toFixed(1) + ' → ' + after.toFixed(1)
+    + ' 像素。位移：' + (after - before).toFixed(1) + ' 像素。';
+});
 function openReplay() {
   if (location.hash !== '#rsi') return;
   $('#extra details').open = true;
