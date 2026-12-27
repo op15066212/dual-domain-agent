@@ -130,17 +130,22 @@ def require_front_link(doc: str, name: str, caption: str, url: str, version: str
             f'{name} 在线入口必须位于开头导航，并指向本项目的当前版本')
 
 
-def historical_pages(source: bytes) -> dict[str, bytes]:
-    """The archived walk-through has its own source and navigation."""
+def atlas_pages(source: bytes) -> dict[str, bytes]:
+    """One atlas and one navigation model. URLs differ only by initial selection."""
     def tag(version: str) -> bytes:
         minor = version.split('.')[1]
         return f'<html lang="zh-CN" data-atlas-default="{minor}">'.encode('ascii')
 
-    marker = tag(ARCHIVE[-1])
+    marker = tag(VERSIONS[-1])
     require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
-            '历史图谱源页须有唯一的默认版本声明')
+            '图谱源页须有唯一的默认版本声明')
+    require('<title>双域协同 1.9 · '.encode() in source and
+            all(f'id="{key}"'.encode() in source for key in ('wish', 'ring', 'scope')),
+            '1.9 标题或实验缺失')
+    require(b'location.pathname' in source and b'location.hash' in source and
+            b"addEventListener('hashchange'" in source, '同页导航缺失')
     return {f'atlas/v{v.replace(".", "-")}.html': source.replace(marker, tag(v), 1)
-            for v in ARCHIVE}
+            for v in VERSIONS}
 
 
 def projections(root: Path) -> dict[str, bytes]:
@@ -150,23 +155,8 @@ def projections(root: Path) -> dict[str, bytes]:
                 '不是独立的图谱源页：' + name)
         return path.read_bytes().replace(b'\r\n', b'\n')
 
-    old = source('atlas/v1-8.html')
-    pages = historical_pages(old)
-    live = source('atlas/v1-9.html')
-    require(b'data-atlas-default="9"' in live and live.count(b'data-atlas-default=') == 1,
-            '当前图谱默认版本')
-    require(b'href="v1-9.html"' in old, '历史页缺少当前入口')
-    for name in pages:
-        require(f'href="{Path(name).name}"'.encode() in live, '历史链接缺失：' + name)
-    before, marker, body = live.partition(b'<div id="map">\n')
-    diagram, closing, _ = body.partition(b'\n</div>')
-    require(bool(marker and closing) and diagram.startswith(b'<svg ') and diagram.endswith(b'</svg>'),
-            '未找到独立的 1.9 工作图')
-    require('<title>双域协同 1.9 · '.encode() in before and
-            all(f'id="{key}"'.encode() in before for key in ('wish', 'ring', 'scope')),
-            '1.9 标题或实验缺失')
-    pages['atlas/v1-9.html'] = live
-    pages['atlas/v1-9.svg'] = pages['creator.svg'] = diagram + b'\n'
+    pages = atlas_pages(source('atlas/v1-9.html'))
+    pages['creator.svg'] = source('atlas/v1-9.svg')
     return pages
 
 
@@ -213,8 +203,6 @@ def audit_release(root: Path) -> None:
         if name.endswith('.html'):
             require('<title>双域协同' in page and page.rstrip().endswith('</script></html>'),
                     '图谱外壳不完整：' + name)
-            if name != f'atlas/{slug}.html':
-                require('location.pathname' in page, '历史版本导航缺失：' + name)
         require(page == expected.decode('utf8').replace('\r\n', '\n'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
 

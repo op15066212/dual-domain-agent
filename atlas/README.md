@@ -2,11 +2,20 @@
 
 [打开 1.9 实验室](https://op15066212.github.io/dual-domain-agent/v1-9.html) · [提示词](../PROMPT.md) · [操作指南](../guide.md) · [工作图](../creator.svg)
 
-从「发现愿望」试两种阅读方式；到「同题检验」转动或翻转珠环；最后在「复核交付」只改变委托、检查清单或发布许可，看哪些决定必须随之改变。交互只在本地发生，没有真实外发。Tab 移动焦点，空格或 Enter 选择。
+从版本栏选 **1.8 成长 → 1.9 愿望**，或使用左右方向键。切换只改变同一份图谱的版本与地址片段，不重新加载页面。可以直接把 [1.8 入口的 1.9 位置](https://op15066212.github.io/dual-domain-agent/v1-8.html#1.9) 发给别人。无片段时，各版原网址仍打开对应版本，首页默认显示 1.9。
 
-当前页 [v1-9.html](v1-9.html) 自带工作图，可单独离线使用。下载仓库后保留同目录十份 HTML 即可互跳。旧案例是独立历史记录，不作为当前规则或实测结论。
+1.9 保留 1.8 的 19 个图中节点，另加「照做反例、愿望发现、代决反例、同题检验」。橙色加号表示本版新增；绿色圆点跟随右侧案例的当前步骤。点图放大，下载保留当前选中的步骤。右侧「亲手试一试」可展开三个交互实验。Tab 移动焦点，空格或 Enter 选择，Esc 关闭放大图。
 
-维护时以 v1-9.html 中的内嵌工作图为源；历史 1.0–1.8 共享独立的 v1-8.html 模板。从仓根运行 python examples/audit.py --write-atlas 同步两份当前 SVG 与历史独立页。对照文字图后更新 FLOW.md 中的 LF SHA-256，再运行 python examples/audit.py。main 上的离线契约通过后，发布流程将版本序列最后一页复制为首页；拉取请求不发布。
+## 离线与维护
+
+任一份 HTML 均包含十版。只维护 [v1-9.html](v1-9.html)，历史地址由同一源页生成，各文件仅初始选择不同。以 Node.js 26.15.1 LTS、Python 3.15.3 在可信仓库根执行：
+
+```sh
+node examples/atlas.mjs --write
+python -B examples/audit.py --write-atlas
+```
+
+先更新当前版 SVG，再同步主图与各版本入口。对照 [文字图](../FLOW.md)，核准后更新其 LF SHA-256。运行 `node examples/atlas.mjs` 和 `python -B -m unittest discover -s tests`。main 检查通过后自动发布，拉取请求只检查。历史榜单不含 1.9。
 
 ## 各版案例索引
 

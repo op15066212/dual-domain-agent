@@ -33,7 +33,9 @@
 
 [文字图](FLOW.md) · [操作指南](guide.md) · [结构选择与反例](REVIEW-RELATIONS.md) · [演化历史](双域协同架构演化历史.md)
 
-九项工作按需采用。**01 愿望直接连到 05 独立核验**：不要只看执行者留下的计划。06 修订可以推翻解释、方法和检查办法，但不能把还欠的事删掉。07 交付不必等 08 的额外创造。09 复用要重新核对条件与依赖。
+九项职责按需采用。图中保留上一版 19 个节点，新增「照做反例、愿望发现、代决反例、同题检验」四个节点。[从 1.8 接着看 1.9](https://op15066212.github.io/dual-domain-agent/v1-8.html#1.9)，不用切换页面。
+
+**01 愿望直接连到 05 独立核验**：不要只看执行者留下的计划。06 修订可以推翻解释、方法和检查办法，但不能把还欠的事删掉。07 交付不必等 08 的额外创造。09 复用要重新核对条件与依赖。
 
 ## 从一次回答到一件工具
 
@@ -127,13 +129,14 @@ S_{t+1}=\mathrm{Update}(S_t,X_t,Y_t,E_t)
 
 ## 复验与证据边界
 
-在仓库根目录运行一次（Python 3.10+，只需标准库）：
+推荐使用 CPython 3.15.3 和 Node.js 26.15.1 LTS（只用标准库）。Lean 证明使用 elan 4.5.0、Lean 4.37.1 与配套 Lake 5.0.0，无需 Mathlib。仓库根目录执行：
 
 ```sh
+node examples/atlas.mjs
 python -B -m unittest discover -s tests
 ```
 
-这条命令同时检查反例和下面五个示例的实际脚本入口。需要查看某个示例的完整输出时，可单独运行它，例如 `python examples/audit.py`。[自动检查](.github/workflows/contracts.yml)在面向 main 的拉取请求和 main 推送时复用同一个测试入口，只有 main 推送通过检查后才发布[图谱](atlas/README.md)。它不运行 Lean 构建，也不证明页面可交互；Lean 需按[独立说明](formal/README.md)复验。
+第一条检查图谱继承与当前 SVG，第二条同时检查反例和下面五个示例的实际脚本入口。需要查看某个示例的完整输出时，可单独运行它，例如 `python examples/audit.py`。[自动检查](.github/workflows/contracts.yml)在面向 main 的拉取请求和 main 推送时复用同一个测试入口，只有 main 推送通过检查后才发布[图谱](atlas/README.md)。它不运行 Lean 构建，也不证明页面可交互；Lean 需按[独立说明](formal/README.md)复验。
 
 [发布材料检查](examples/release_input.py)只读同一版的首页、提示词、指南、主图和文字图，返回版本与正文。关键导航标签必须唯一且指向约定目标；同一名称下藏一条正确链接仍不通过。图内只检查约定的关键连线，不证明图文语义等价。离线使用方应固定已审核的检查代码，只把待同步的文件当作数据；通过检查不等于批准部署。图谱、Lean 版本和历史对照另由 [audit.py](examples/audit.py) 检查。
 

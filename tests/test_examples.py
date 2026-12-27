@@ -80,7 +80,7 @@ class Examples(unittest.TestCase):
             last = VERSIONS[-1].replace('.', '-')
             source = atlas / f'v{last}.html'
             source.write_bytes((ROOT / 'atlas' / source.name).read_bytes())
-            archive = atlas / 'v1-8.html'
+            archive = atlas / 'v1-9.svg'
             archive.write_bytes((ROOT / 'atlas' / archive.name).read_bytes())
             victim = root / 'retain.html'
             victim.write_bytes(b'independent user contents')
