@@ -184,7 +184,7 @@ def audit_release(root: Path) -> None:
     def read(name: str) -> str:
         return (root / name).read_bytes().decode('utf8').replace('\r\n', '\n')
 
-    actual, _ = release_input(read)
+    actual, body = release_input(read)
     require(actual == version, '提示词版本与图谱不一致')
     require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
     home, guide = read('README.md'), read('guide.md')
@@ -197,6 +197,11 @@ def audit_release(root: Path) -> None:
             '对照组必须指向冻结的基线')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
     require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
+    if version == '1.9':
+        core = body.partition('\n\n')[0]
+        page = read(f'atlas/{slug}.html')
+        require(page.count('id="principles"') == 1 and
+                '<p id="principles">' + core + '</p>' in page, '图谱正文六句不一致')
     require(read('creator.svg') == read(f'atlas/{slug}.svg'), '当前图和图谱不一致')
     for name, expected in projections(root).items():
         page = read(name)

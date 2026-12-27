@@ -57,7 +57,8 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     require(bool(words) and words not in home, '提示词为空或首页重复正文')
     require(has_front_link(home, 'README.md', '可直接使用的提示词', 'PROMPT.md', version),
             '首页提示词入口必须在开头导航，且指向 PROMPT.md')
-    require(read('guide.md').startswith(f'# 双域协同 {version} · '), '指南版本')
+    guide = read('guide.md')
+    require(guide.startswith(f'# 双域协同 {version} · '), '指南版本')
     diagram = read('creator.svg')
     require(f'<title>双域协同 {version} · ' in diagram, '主图版本')
     flow = read('FLOW.md')
@@ -75,4 +76,15 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     for edge in edges:
         matches = re.findall(r'(?<![0-9])' + re.escape(edge) + r'(?![0-9])', chart)
         require(len(matches) == 1, '工作流连线缺失或重复：' + edge)
+    if version == '1.9':
+        # Pin the reviewed six lines independently of the supplied documents.
+        core = raw.partition('\n\n')[0]
+        require(sha256(core.encode()).hexdigest() ==
+                'fe2b31d81223e0a629e8a4630175035dae7e98bdd35b60f06a92bdeb7b2a4f48',
+                'PROMPT.md：六句原文缺失或变更')
+        quote = '> ' + core.replace('\n', '\n>\n> ')
+        for name, doc, index in [('README.md', home, 3), ('guide.md', guide, 2),
+                                 ('FLOW.md', flow, 1)]:
+            parts = doc.split('\n\n', index + 1)
+            require(len(parts) > index and parts[index] == quote, name + '：开头六句不一致')
     return version, words

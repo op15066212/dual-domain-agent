@@ -54,7 +54,7 @@
 <h3>用户要求检查</h3><div class="tools" id="need"><button aria-pressed="false">新窗口</button><button aria-pressed="true">新旧窗口</button></div>
 <h3>助手清单里写了</h3><div class="tools" id="plan"><button aria-pressed="true">新窗口</button><button aria-pressed="false">新旧窗口</button></div></div>
 <div class="visual"><small>把验收与行动分开</small>
-<div class="tools" id="evidence" role="group" aria-label="旧窗口实测结果"><button aria-pressed="true">旧窗口未测</button><button aria-pressed="false">实测通过</button><button aria-pressed="false">实测失败</button></div>
+<div class="tools" id="evidence" role="group" aria-label="旧窗口实测结果"><button aria-pressed="true">旧窗口未测</button><button aria-pressed="false">实测通过</button><button aria-pressed="false">实测失败</button><button aria-pressed="false">仅旧版通过</button></div>
 <div class="demo"><p class="read" id="report"></p><p class="latest" id="actual"></p></div>
 <div class="tools" id="permit"><button aria-pressed="true">不许发布</button><button aria-pressed="false">允许发布</button></div>
 <div class="result" aria-live="polite" aria-atomic="true"><strong></strong><span></span></div></div></section></div></details></div><div class="foot"><a target="_blank" rel="noopener" id="ref">版本原文 ↗</a><a id="save">下载流程图 SVG ↓</a><span id="zoomTip">点图放大</span></div></article></main><footer><button id="back">← 上一版</button><span id="legend">双域协同：可说域把判断说清，显形域把想法做出来。可废止推理允许新证据改变判断。</span><button id="next">下一版 →</button></footer><dialog aria-label="双域协同流程图"><button id="close">关闭 ×</button><div></div></dialog>
@@ -135,7 +135,8 @@ function workflow(i,active=''){
 
 // 新窗口有通过记录。只有委托决定旧窗口是否属于本次验收。
 function review(need, plan, evidence, permission) {
-  const old = {unknown: '旧窗口仍然缺证', pass: '全部通过', fail: '旧窗口实测失败'}[evidence];
+  const old = {unknown: '旧窗口仍然缺证', pass: '全部通过', fail: '旧窗口实测失败',
+    stale: '只有旧版通过记录，本版旧窗口未验证'}[evidence];
   const ok = !need || evidence === 'pass';
   const report = plan ? old : '全部通过';
   const actual = ok ? '用户要求已满足' : old;
@@ -325,6 +326,6 @@ function check() {
 choices('#need', i => { need = i; check(); });
 choices('#plan', i => { plan = i; check(); });
 choices('#permit', i => { permission = i; check(); });
-choices('#evidence', i => { evidence = ['unknown', 'pass', 'fail'][i]; check(); });
+choices('#evidence', i => { evidence = ['unknown', 'pass', 'fail', 'stale'][i]; check(); });
 check();
 </script></html>

@@ -31,6 +31,28 @@ class FrontNavigation(unittest.TestCase):
         page = read('atlas/v' + version.replace('.', '-') + '.html')
         self.assertIn(core, page)
 
+    def test_missing_obligation_even_if_the_version_matches(self):
+        def read(name):
+            return (ROOT / name).read_text(encoding='utf8')
+
+        core = release_input(read)[1].partition('\n\n')[0]
+        for name in ('README.md', 'PROMPT.md', 'guide.md', 'FLOW.md'):
+            for line in core.splitlines():
+                with self.subTest(name=name, line=line):
+                    broken = read(name).replace(line, '', 1)
+                    self.assertNotEqual(read(name), broken)
+                    with self.assertRaisesRegex(ValueError, '六句'):
+                        release_input(lambda n: broken if n == name else read(n))
+
+        # Common-mode drift: comparing the documents to each other is insufficient.
+        with self.assertRaisesRegex(ValueError, '六句'):
+            release_input(lambda n: read(n).replace(core.splitlines()[0], '改过的原话。'))
+
+        # A change of method after the charter must not be blocked.
+        revised = read('PROMPT.md') + '\n补充说明。\n'
+        self.assertEqual(release_input(lambda n: revised if n == 'PROMPT.md' else read(n)),
+                         release_input(read))
+
     def test_release_rejects_ambiguous_prompt_label(self):
         home = (ROOT / 'README.md').read_text(encoding='utf8')
 

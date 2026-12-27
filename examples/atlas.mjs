@@ -14,6 +14,7 @@ const outcomes = [
   ['unknown', '旧窗口仍然缺证'],
   ['pass', satisfied],
   ['fail', '旧窗口实测失败'],
+  ['stale', '只有旧版通过记录，本版旧窗口未验证'],
 ];
 let cases = 0;
 for (const [evidence, both] of outcomes) {
