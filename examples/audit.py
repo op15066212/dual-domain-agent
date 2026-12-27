@@ -212,12 +212,15 @@ if __name__ == "__main__":
         if sys.argv[1:] == ['--write-atlas']:
             write_atlas(ROOT)
             raise SystemExit(0)
-        require(len(sys.argv) == 1, '用法：python examples/audit.py [--write-atlas]')
-        audit_release(ROOT)
-        audit(
-            (ROOT / "双域协同架构设计评估.md").read_text(encoding="utf-8"),
-            (ROOT / "主榜前十名架构分析.md").read_text(encoding="utf-8"),
-        )
+        if sys.argv[1:] == ['--history']:
+            audit(
+                (ROOT / '双域协同架构设计评估.md').read_text(encoding='utf-8'),
+                (ROOT / '主榜前十名架构分析.md').read_text(encoding='utf-8'),
+            )
+            print('PASS history: 33 main, 29 completeness, 580 historical items, weighted top 5, distinct top 10')
+        else:
+            require(len(sys.argv) == 1, '用法：python examples/audit.py [--write-atlas | --history]')
+            audit_release(ROOT)
+            print(f'PASS {VERSIONS[-1]} release, {len(VERSIONS)} editions')
     except (OSError, ValueError, KeyError) as exc:
-        raise SystemExit(f"版本或榜单复算失败：{exc}") from exc
-    print(f"PASS {VERSIONS[-1]} release, 33 main, 29 completeness, 580 historical items, 10 editions, weighted top 5, distinct top 10")
+        raise SystemExit(f'复核失败：{exc}') from exc

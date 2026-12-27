@@ -15,10 +15,16 @@ class FrontNavigation(unittest.TestCase):
             return (ROOT / name).read_text(encoding='utf8')
 
         version, body = release_input(read)
-        core = body.splitlines()[0]
-        self.assertEqual(core, '让创造拥有最大的自由，让目标拥有最大的稳定性，让证据拥有独立裁决权，让任何中间结构都拥有被推翻的可能。')
-        self.assertIn(core, read('README.md').split('\n\n')[1])
-        self.assertIn(core, read('FLOW.md'))
+        core = '''让创造拥有最大的自由。
+让愿望拥有被发现、被理解、被补全和被超越的可能。
+让用户真正珍视的东西，在一切重构与演化中得到保护。
+让证据拥有独立裁决权。
+让任何中间结构，包括我们对愿望的理解，都拥有被推翻的可能。
+用户不必事先知道最完美的世界是什么，才有资格要求 AI 去创造它。'''
+        self.assertEqual(body.partition('\n\n')[0], core)
+        for path in ('README.md', 'FLOW.md', 'guide.md', 'atlas/README.md'):
+            with self.subTest(path=path):
+                self.assertIn('> ' + core.replace('\n', '\n>\n> '), read(path))
         page = read('atlas/v' + version.replace('.', '-') + '.html')
         self.assertIn(core, page)
 
