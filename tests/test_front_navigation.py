@@ -10,6 +10,18 @@ PROMPT = '[可直接使用的提示词](PROMPT.md)'
 
 
 class FrontNavigation(unittest.TestCase):
+    def test_principles_travel_with_the_copyable_prompt(self):
+        def read(name):
+            return (ROOT / name).read_text(encoding='utf8')
+
+        version, body = release_input(read)
+        core = body.splitlines()[0]
+        self.assertEqual(core, '让创造拥有最大的自由，让目标拥有最大的稳定性，让证据拥有独立裁决权，让任何中间结构都拥有被推翻的可能。')
+        self.assertIn(core, read('README.md').split('\n\n')[1])
+        self.assertIn(core, read('FLOW.md'))
+        page = read('atlas/v' + version.replace('.', '-') + '.html')
+        self.assertIn(core, page)
+
     def test_release_rejects_ambiguous_prompt_label(self):
         home = (ROOT / 'README.md').read_text(encoding='utf8')
 

@@ -6,7 +6,28 @@ import {runInNewContext} from 'node:vm';
 const root = new URL('../atlas/', import.meta.url);
 const text = name => readFileSync(new URL(name, root), 'utf8').replaceAll('\r\n', '\n');
 const source = text('v1-9.html').split('<script>')[1].split('</script>')[0];
-const {workflow} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+const {workflow, review} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+
+// An incomplete checklist and permission to publish are not test results.
+const satisfied = '用户要求已满足';
+const outcomes = [
+  ['unknown', '旧窗口仍然缺证'],
+  ['pass', satisfied],
+  ['fail', '旧窗口实测失败'],
+];
+let cases = 0;
+for (const [evidence, both] of outcomes) {
+  for (const need of [0, 1]) for (const plan of [0, 1]) for (const permission of [0, 1]) {
+    const v = review(need, plan, evidence, permission);
+    const expected = need ? both : satisfied;
+    assert.equal(v.actual, expected);
+    assert.equal(v.report === '全部通过', !plan || evidence === 'pass');
+    assert.equal(v.verdict === '范围一致', need === plan);
+    assert.equal(v.action.startsWith('验收和许可都具备'), !!permission && expected === satisfied);
+    cases++;
+  }
+}
+console.log('PASS review: %d combinations of scope, checklist, evidence and permission', cases);
 const labels = svg => Array.from(svg.matchAll(/data-node="([^"]+)"/g), m => m[1]);
 const prior = labels(text('v1-8.svg'));
 const svg = workflow(9) + '\n';
