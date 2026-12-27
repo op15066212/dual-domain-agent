@@ -91,11 +91,11 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     # Pin the payload, not the filename or the self-reported version.
     # A reviewed change can replace a method; it must get a new, reviewed pin.
     for name, data, pin in (
-        ('PROMPT.md', raw, 'a6b85afaf435b93d04916535c2746150e7b5d0873ac458801f94655fed823092'),
-        ('README.md', home, '86dba0617c1a3971c8b9a5b6b4e12ae21df3519b32bb872e2e2829a8cb39010a'),
-        ('guide.md', guide, 'd3baec7684527629dbcf43519eff8de5bc169ca79b0d8c3cb7b693909823dcb9'),
-        ('FLOW.md', flow, '21407e8f9ece87cfbdcf50f9735700f0222a72ea6fe33c952824a07b26cebe88'),
-        ('creator.svg', diagram, '6febf869ae9654db9f081d77f0156ebe42d58225af522bc126b4db867212906d'),
+        ('PROMPT.md', raw, 'e81a382d869c9acd9a83e5f10025564bdeb94ea820392cf39ad6b9503ed28b0c'),
+        ('README.md', home, 'bb02c48214e4a80affaec7a9ee630bac9bf84bb9799320645b765e113380e5a4'),
+        ('guide.md', guide, '788840c2002f2ad8bcfba2a3eb265cff91b06b57516f13c37b9555d43e3ee6d2'),
+        ('FLOW.md', flow, '1fd77bf582bc0cc3b74ea2efca52fe89075ed48cf1b9cb2fdc6b017f04b46594'),
+        ('creator.svg', diagram, 'e89a34a93e239d45464c6e9b7439be5de182fb745ec5487414be895965721935'),
     ):
         require(sha256(data.encode('utf8')).hexdigest() == pin,
                 name + '：内容与已核准的本批次不一致，检查截断、旧版和混用')

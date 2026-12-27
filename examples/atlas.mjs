@@ -6,7 +6,22 @@ import {runInNewContext} from 'node:vm';
 const root = new URL('../atlas/', import.meta.url);
 const text = name => readFileSync(new URL(name, root), 'utf8').replaceAll('\r\n', '\n');
 const source = text('v1-9.html').split('<script>')[1].split('</script>')[0];
-const {workflow, review, assessIdea} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+const {workflow, review, assessIdea, replay} = runInNewContext(source + '\nglobalThis.dualAtlas', {}, {timeout: 2000});
+
+// Independent expectations: never follow, follow by position, respect refusal.
+const matrix = [[true,false,true], [true,true,false], [true,true,true]];
+for (const [rule, expected] of matrix.entries()) {
+  for (const scope of [0,1,2,3]) {
+    const [rows, title] = replay(rule, scope);
+    const seen = [1,2,3,2][scope];
+    const verdicts = expected.map((ok, i) => i < seen ? ok : null);
+    assert.deepEqual(Array.from(rows, row => row.ok), verdicts);
+    assert.equal(title.includes('撤回这条'), verdicts.includes(false));
+    assert.equal(title.includes('三例符合'), rule === 2 && scope === 2);
+    if (scope === 3 && rule !== 0) assert.equal(title, '前两例仍成立');
+  }
+}
+console.log('PASS RSI: 3 rules × 4 evidence states');
 
 // An incomplete checklist and permission to publish are not test results.
 const satisfied = '用户要求已满足';
