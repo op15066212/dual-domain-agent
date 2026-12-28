@@ -106,7 +106,16 @@ class Revision(unittest.TestCase):
         page = read('atlas/v1-9.html')
         self.assertIn('多会话遇到一条无关支线时，默认指定一位负责人', page)
         self.assertIn('持续提高原目标行动占比与完成效率', page)
+        self.assertIn('每轮先做直接产生产物或缩小关键缺口的行动', page)
+        self.assertIn('审计和调度不得挡主线', page)
         self.assertIn('持续提高原目标占比与完成效率', read('guide.md'))
         self.assertIn('为原始目标不择手段扫除障碍', page)
         self.assertIn('共享资源不可破坏。', page)
         self.assertIn('如何扫除阻碍并提高目标占比', read('guide.md'))
+        for doc in ('README.md', 'FLOW.md', 'MODELS.md', 'formal/README.md', 'review.md', 'atlas/README.md'):
+            with self.subTest(doc=doc):
+                text = read(doc)
+                self.assertIn('为原始目标不择手段扫除障碍', text)
+                self.assertIn('占比', text)
+        self.assertIn('真实安全、权限、隐私、数据完整性和共享资源边界必须保留', read('README.md'))
+        self.assertIn('十一项压力测试', read('review.md'))

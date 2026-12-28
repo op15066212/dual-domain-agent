@@ -65,6 +65,7 @@ class Release(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             for name in ('README.md', 'PROMPT.md', 'FLOW.md', 'guide.md', 'creator.svg',
+                         'MODELS.md', 'review.md', 'atlas/README.md',
                          'formal/README.md', 'formal/DualDomain.lean', 'formal/lakefile.toml',
                          'atlas/v1-9.svg'):
                 (root / name).parent.mkdir(exist_ok=True)

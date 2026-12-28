@@ -98,9 +98,9 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     # A reviewed change can replace a method; it must get a new, reviewed pin.
     for name, data, pin in (
         ('PROMPT.md', raw, 'a76deeb49b111b1c0614acc9583be5e51391e2ae579a9f9bc330aae8250e184c'),
-        ('README.md', home, '22b1f91a9487ba4ea74662c29ac74479c3f4e00c1241bf91d178e7c9941bc291'),
-        ('guide.md', guide, '3c7411b42f0692762c5306ccbb9e53bffb46bb6f225a6baa8509e3fc5a00d6cc'),
-        ('FLOW.md', flow, '3eb3fe625bd170624fb905b95f59715823eab28cede12dba7d1fa28a1ac3cfd3'),
+        ('README.md', home, '69c70bd0ff5ecc8dc8c5faed6dda1dc9aa3eef6361b5a35bed96d2d8bd9ca0fa'),
+        ('guide.md', guide, 'cf43f02027acb9f24420c1c454c8c4b4f13537b71b87788d6c717968a151aee4'),
+        ('FLOW.md', flow, '9d6c3d7872de98bb2ab08acfd7f3af0cb2801250886056968606242e2fa780a6'),
         ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):
         require(sha256(data.encode('utf8')).hexdigest() == pin,

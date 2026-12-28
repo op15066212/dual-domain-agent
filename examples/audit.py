@@ -206,6 +206,17 @@ def audit_release(root: Path) -> None:
         methods = body.split('\n\n')[1]
         require(page.count('id="five"') == 1 and '<p id="five">' + methods + '</p>' in page,
                 '图谱正文五句不一致')
+        goal_rule = '为原始目标不择手段扫除障碍'
+        for name, text in (
+                ('PROMPT.md', body), ('README.md', home), ('guide.md', guide),
+                ('FLOW.md', read('FLOW.md')), ('MODELS.md', read('MODELS.md')),
+                ('formal/README.md', read('formal/README.md')),
+                ('review.md', read('review.md')), ('atlas/README.md', read('atlas/README.md')),
+                (f'atlas/{slug}.html', page)):
+            require(goal_rule in text and '占比' in text,
+                    '原目标优先原则未同步：' + name)
+        require('授权内' in body and '安全、权限、隐私' in body,
+                '提示词缺少授权和边界限制')
     require(read('creator.svg') == read(f'atlas/{slug}.svg'), '当前图和图谱不一致')
     for name, expected in projections(root).items():
         page = read(name)
@@ -215,7 +226,7 @@ def audit_release(root: Path) -> None:
         require(page == expected.decode('utf8').replace('\r\n', '\n'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
     require(sha256(read(f'atlas/{slug}.html').encode()).hexdigest() ==
-            'e43ebbf5c1cd85227e7e35ac384f5ddbcfd8ced94aec5332238b26844e563b38', '图谱与已核准的本批次不一致')
+            '7724ba6250b5ddb5f6f37c587d8095b9b9077ef634415e48fe1291e16ed546ae', '图谱与已核准的本批次不一致')
 
 
 if __name__ == "__main__":
