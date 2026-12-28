@@ -1,7 +1,7 @@
 """Bounded exploration and reuse, with the existing rotation example. Python 3.10+."""
 
 from dataclasses import dataclass, replace
-from graphlib import CycleError, TopologicalSorter
+from collections.abc import Iterator
 from itertools import product
 
 if __package__:
@@ -60,25 +60,32 @@ def reusable(
     catalog: dict[str, Tool], name: str, expected: int, trail: tuple[str, ...] = ()
 ) -> bool:
     """Check every reachable edge, expanding each tool at most once."""
-    pending = [(name, expected)]
-    expanded: set[str] = set()
     blocked = set(trail)
-    graph: TopologicalSorter[str] = TopologicalSorter()
-    while pending:
-        node, version = pending.pop()
+    active: set[str] = set()
+    done: set[str] = set()
+    # Each frame owns one unfinished node and the remaining edges from it.
+    # The initial frame has no node: it supplies the root requirement.
+    frames: list[tuple[str | None, Iterator[tuple[str, int]]]] = [
+        (None, iter(((name, expected),)))
+    ]
+    while frames:
+        parent, edges = frames[-1]
+        edge = next(edges, None)
+        if edge is None:
+            frames.pop()
+            if parent is not None:
+                active.remove(parent)
+                done.add(parent)
+            continue
+        node, version = edge
         item = catalog.get(node)
-        if (node in blocked or item is None or item.retired is not False
+        if (node in blocked or node in active or item is None or item.retired is not False
                 or type(version) is not int or type(item.version) is not int
                 or version != item.version):
             return False
-        if node not in expanded:
-            expanded.add(node)
-            graph.add(node, *(dep for dep, _ in item.dependencies))
-            pending.extend(item.dependencies)
-    try:
-        graph.prepare()
-    except CycleError:
-        return False
+        if node not in done:
+            active.add(node)
+            frames.append((node, iter(item.dependencies)))
     return True
 
 

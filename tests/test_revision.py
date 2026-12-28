@@ -88,7 +88,9 @@ class Revision(unittest.TestCase):
 
 
     def test_optional_dispatch_note_has_one_owner_and_preserves_other_goals(self):
-        note = '支线优先指定一位负责人；除非用户明确要求并行，不把它广播给仍在推进不同原目标的会话。其他会话继续原目标。'
-        self.assertIn(note, read('PROMPT.md'))
+        notes = ('多会话支线默认只交给一位负责人。', '用户未要求并行时，其他会话继续原目标。')
+        _, prompt_body = release_input(read)
+        for note in notes:
+            self.assertIn(note, prompt_body)
         self.assertIn('同一条支线默认只指定一位负责人', read('guide.md'))
         self.assertIn('多会话遇到一条无关支线时，默认指定一位负责人', read('atlas/v1-9.html'))

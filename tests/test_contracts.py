@@ -37,6 +37,21 @@ class Reuse(unittest.TestCase):
         self.assertTrue(reusable(catalog, 'b', 1))
         self.assertFalse(reusable(catalog, 'b', 1, ('a',)))
 
+    def test_unrelated_faults_do_not_block_a_valid_root(self):
+        catalog = {
+            'root': Tool(1, (('left', 1), ('right', 1))),
+            'left': Tool(1, (('shared', 1),)),
+            'right': Tool(1, (('shared', 1),)),
+            'shared': Tool(1),
+            'unrelated-cycle': Tool(1, (('unrelated-cycle', 1),)),
+            'unrelated-missing': Tool(1, (('absent', 1),)),
+            'unrelated-retired': Tool(1, retired=True),
+        }
+        self.assertTrue(reusable(catalog, 'root', 1))
+        for name in ('unrelated-cycle', 'unrelated-missing', 'unrelated-retired'):
+            with self.subTest(name=name):
+                self.assertFalse(reusable(catalog, name, 1))
+
     def test_deep_chain_then_cycle(self):
         catalog = {str(i): Tool(1, ((str(i - 1), 1),)) for i in range(1, 1200)}
         catalog['0'] = Tool(1)
