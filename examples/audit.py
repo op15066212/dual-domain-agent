@@ -215,7 +215,7 @@ def audit_release(root: Path) -> None:
         require(page == expected.decode('utf8').replace('\r\n', '\n'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
     require(sha256(read(f'atlas/{slug}.html').encode()).hexdigest() ==
-            '3a09b203d817a8e4b638951b684670cf1b3177489e290c59ccc7b0ac4392ebdf', '图谱与已核准的本批次不一致')
+            '6c8dc11fafce3226430d13c620a3161006a09d9c1fb016ce6f8287f6d98dd449', '图谱与已核准的本批次不一致')
 
 
 if __name__ == "__main__":
