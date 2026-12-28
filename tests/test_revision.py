@@ -88,9 +88,18 @@ class Revision(unittest.TestCase):
 
 
     def test_optional_dispatch_note_has_one_owner_and_preserves_other_goals(self):
-        notes = ('多会话支线默认只交给一位负责人。', '用户未要求并行时，其他会话继续原目标。')
+        notes = (
+            '多会话支线默认只交给一位负责人。',
+            '用户未要求并行时，其他会话继续原目标。',
+            '门槛服务原目标，不得替代它。',
+            '在授权内移除无关门槛或改走可验路径。',
+            '安全、权限、隐私和数据边界不可绕过。',
+            '同一门槛拒绝后，不再盲目重试。',
+        )
         _, prompt_body = release_input(read)
         for note in notes:
             self.assertIn(note, prompt_body)
         self.assertIn('同一条支线默认只指定一位负责人', read('guide.md'))
         self.assertIn('多会话遇到一条无关支线时，默认指定一位负责人', read('atlas/v1-9.html'))
+        self.assertIn('门禁是否服务原目标', read('guide.md'))
+        self.assertIn('安全、权限、隐私和数据边界不可绕过。', read('atlas/v1-9.html'))
