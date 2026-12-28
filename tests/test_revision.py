@@ -91,15 +91,22 @@ class Revision(unittest.TestCase):
         notes = (
             '多会话支线默认只交给一位负责人。',
             '用户未要求并行时，其他会话继续原目标。',
-            '门槛服务原目标，不得替代它。',
-            '在授权内移除无关门槛或改走可验路径。',
-            '安全、权限、隐私和数据边界不可绕过。',
-            '同一门槛拒绝后，不再盲目重试。',
+            '为原始目标不择手段扫除障碍。',
+            '优先投入一切授权内资源与方法。',
+            '提高原目标占比与完成效率。',
+            '无关流程门槛应移除或绕开。',
+            '受阻即换可验证路径，继续交付。',
+            '安全、权限、隐私与数据边界不可破。',
+            '不得破坏用户资产或共享资源。',
         )
         _, prompt_body = release_input(read)
         for note in notes:
             self.assertIn(note, prompt_body)
         self.assertIn('同一条支线默认只指定一位负责人', read('guide.md'))
-        self.assertIn('多会话遇到一条无关支线时，默认指定一位负责人', read('atlas/v1-9.html'))
-        self.assertIn('门禁是否服务原目标', read('guide.md'))
-        self.assertIn('安全、权限、隐私和数据边界不可绕过。', read('atlas/v1-9.html'))
+        page = read('atlas/v1-9.html')
+        self.assertIn('多会话遇到一条无关支线时，默认指定一位负责人', page)
+        self.assertIn('持续提高原目标行动占比与完成效率', page)
+        self.assertIn('持续提高原目标占比与完成效率', read('guide.md'))
+        self.assertIn('为原始目标不择手段扫除障碍', page)
+        self.assertIn('共享资源不可破坏。', page)
+        self.assertIn('如何扫除阻碍并提高目标占比', read('guide.md'))

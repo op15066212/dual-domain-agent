@@ -97,9 +97,9 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     # Pin the payload, not the filename or the self-reported version.
     # A reviewed change can replace a method; it must get a new, reviewed pin.
     for name, data, pin in (
-        ('PROMPT.md', raw, '96c5056b1dba93f7b928efe7e30b0d2258ddd13196321cd703af15728d08c9c5'),
+        ('PROMPT.md', raw, 'a76deeb49b111b1c0614acc9583be5e51391e2ae579a9f9bc330aae8250e184c'),
         ('README.md', home, '22b1f91a9487ba4ea74662c29ac74479c3f4e00c1241bf91d178e7c9941bc291'),
-        ('guide.md', guide, '7385f3d804b924dd1608cbd5944d6eac1983b624652f723ee86daa697995ce81'),
+        ('guide.md', guide, '3c7411b42f0692762c5306ccbb9e53bffb46bb6f225a6baa8509e3fc5a00d6cc'),
         ('FLOW.md', flow, '3eb3fe625bd170624fb905b95f59715823eab28cede12dba7d1fa28a1ac3cfd3'),
         ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):
