@@ -85,3 +85,10 @@ class Revision(unittest.TestCase):
                 self.assertTrue(compare_copy(body, (text + end).encode()))
         for wrong in (body.partition('\n\n')[0], 'prefix' + body, body + '\n\n', read('PROMPT.md')):
             self.assertFalse(compare_copy(body, wrong.encode()))
+
+
+    def test_optional_dispatch_note_has_one_owner_and_preserves_other_goals(self):
+        note = '支线优先指定一位负责人；除非用户明确要求并行，不把它广播给仍在推进不同原目标的会话。其他会话继续原目标。'
+        self.assertIn(note, read('PROMPT.md'))
+        self.assertIn('同一条支线默认只指定一位负责人', read('guide.md'))
+        self.assertIn('多会话遇到一条无关支线时，默认指定一位负责人', read('atlas/v1-9.html'))

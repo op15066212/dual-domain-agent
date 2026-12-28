@@ -99,7 +99,7 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     for name, data, pin in (
         ('PROMPT.md', raw, '5b4079683e8d8a3df2a0371ac3dabd78ba40eb69ce55a26fc6d6ae000d69027d'),
         ('README.md', home, '22b1f91a9487ba4ea74662c29ac74479c3f4e00c1241bf91d178e7c9941bc291'),
-        ('guide.md', guide, '589c7312abd885cc3ba89f5269c4774f8424c98b74a0e14812382de18bf12a04'),
+        ('guide.md', guide, '0c66fd61a76dfde77bbc849e279c5858bc04417235182ab9ff2b54e30b82c40a'),
         ('FLOW.md', flow, '3eb3fe625bd170624fb905b95f59715823eab28cede12dba7d1fa28a1ac3cfd3'),
         ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):
