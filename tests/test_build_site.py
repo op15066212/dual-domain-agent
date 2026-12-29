@@ -24,6 +24,26 @@ class BuildSite(unittest.TestCase):
             self.assertIn(f'prompt-{edition}.txt', (site / 'index.html').read_text('utf8'))
             self.assertTrue(compare_copy(body, (site / f'prompt-{edition}.txt').read_bytes()))
 
+    def test_rebuild_replaces_generated_files_without_cleanup(self):
+        with TemporaryDirectory() as directory:
+            site = Path(directory) / 'site'
+            build_site(ROOT, site)
+            baseline = {p.name: p.read_bytes() for p in site.iterdir()}
+            (site / 'index.html').write_bytes(b'old generated file')
+            build_site(ROOT, site)
+            self.assertEqual({p.name: p.read_bytes() for p in site.iterdir()}, baseline)
+
+    def test_rebuild_refuses_to_publish_or_overwrite_unrelated_files(self):
+        with TemporaryDirectory() as directory:
+            site = Path(directory) / 'site'
+            build_site(ROOT, site)
+            (site / 'index.html').write_bytes(b'old generated file')
+            (site / 'personal.txt').write_bytes(b'keep')
+            with self.assertRaisesRegex(ValueError, '非本次发布'):
+                build_site(ROOT, site)
+            self.assertEqual((site / 'personal.txt').read_bytes(), b'keep')
+            self.assertEqual((site / 'index.html').read_bytes(), b'old generated file')
+
     def test_unapproved_prompt_does_not_create_the_site(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

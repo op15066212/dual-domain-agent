@@ -61,7 +61,7 @@ def approved_prompt(prompt: str) -> tuple[str, str]:
             'a0793cfbfb03e7e4063b0f8c009e16423a7591c465c6e6c84daff783837c8b26',
             'PROMPT.md：本批次五句解释缺失或变更')
     require(sha256(raw.encode()).hexdigest() ==
-            'a171f9a964ce1609d7aaaff04867342337e708e12a5916c958538e2966c97320',
+            'b1e58f0831dbd01f1297ee8e8953c0171b38f9faf3b71124bb5bb50dc876dc75',
             'PROMPT.md：内容与已核准的本批次不一致，检查截断、旧版和混用')
     return version, raw
 
