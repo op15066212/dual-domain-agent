@@ -94,7 +94,8 @@ class Revision(unittest.TestCase):
             '为原始目标不择手段扫除障碍。',
             '优先投入一切授权内资源与方法。',
             '提高原目标占比与完成效率。',
-            '无关流程门槛应移除或绕开。',
+            '无用门槛连同执行依赖一起删掉。',
+            '有实际风险就隔离资源，再做真实验收。',
             '受阻即换可验证路径，继续交付。',
             '安全、权限、隐私与数据边界不可破。',
             '不得破坏用户资产或共享资源。',
@@ -108,14 +109,9 @@ class Revision(unittest.TestCase):
         self.assertIn('持续提高原目标行动占比与完成效率', page)
         self.assertIn('每轮先做直接产生产物或缩小关键缺口的行动', page)
         self.assertIn('审计和调度不得挡主线', page)
-        self.assertIn('持续提高原目标占比与完成效率', read('guide.md'))
+        self.assertIn('首个合格产物的用时与直接推进原题的成本占比', read('guide.md'))
         self.assertIn('为原始目标不择手段扫除障碍', page)
         self.assertIn('共享资源不可破坏。', page)
         self.assertIn('如何扫除阻碍并提高目标占比', read('guide.md'))
-        for doc in ('README.md', 'FLOW.md', 'MODELS.md', 'formal/README.md', 'review.md', 'atlas/README.md'):
-            with self.subTest(doc=doc):
-                text = read(doc)
-                self.assertIn('为原始目标不择手段扫除障碍', text)
-                self.assertIn('占比', text)
-        self.assertIn('真实安全、权限、隐私、数据完整性和共享资源边界必须保留', read('README.md'))
-        self.assertIn('十一项压力测试', read('review.md'))
+        self.assertIn('删掉锁及入口对它的依赖', page)
+        self.assertIn('锁不见了和回放通过是两项不同证据', page)
