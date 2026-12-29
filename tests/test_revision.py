@@ -57,15 +57,25 @@ class Revision(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, '五句'):
                         release_input(lambda n: damaged if n == file else read(n))
 
-    def test_agreeing_versions_do_not_excuse_mixed_files(self):
+    def test_guide_prose_does_not_block_the_same_release(self):
+        expected = release_input(read)
         for name in ('README.md', 'FLOW.md', 'guide.md'):
-            with self.subTest(name=name), self.assertRaises(ValueError):
-                def mixed(n):
-                    doc = read(n)
-                    if n != name:
-                        return doc
-                    return doc.replace('交接', '旧交接')
-                release_input(mixed)
+            with self.subTest(name=name):
+                note = read(name)
+                if name == 'FLOW.md':
+                    edited = note.replace('这张图可以换。', '这张图只是示意。', 1)
+                else:
+                    edited = note + '\n\n普通说明：这段文字不改变发布内容。\n'
+                self.assertNotEqual(note, edited)
+                self.assertEqual(release_input(
+                    lambda n: edited if n == name else read(n)), expected)
+
+    def test_same_version_cannot_change_the_executable_workflow_diagram(self):
+        chart = read('FLOW.md')
+        changed = chart.replace('去重、预扣、失败计费', '去重、预扣、失败免费', 1)
+        self.assertNotEqual(chart, changed)
+        with self.assertRaisesRegex(ValueError, 'FLOW.md 文字图'):
+            release_input(lambda n: changed if n == 'FLOW.md' else read(n))
 
     def test_atlas_instructions_match_both_prompt_passages(self):
         _, body = release_input(read)

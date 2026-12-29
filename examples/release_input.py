@@ -102,12 +102,9 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
         parts = doc.split('\n\n', index + 1)
         require(len(parts) > index and parts[index] == quote, name + '：开头六句不一致')
         require(doc.split('\n\n').count(methods_quote) == 1, name + '：五句解释不一致')
-    # Pin the payload, not the filename or the self-reported version.
-    # A reviewed change can replace a method; it must get a new, reviewed pin.
+    # Pin release payloads, not unrelated surrounding prose.
     for name, data, pin in (
-        ('README.md', home, '5941f41218f3bc5cea4f1aac3fd5faa990aaab58de73fbec6d3004f8471ee2e4'),
-        ('guide.md', guide, '04805dacbcb658a150d9a925866e257f39614c09c8548c1d39cfe17136825bc1'),
-        ('FLOW.md', flow, '5e005808897cc076be4427dd53fff95e267255426124a4a2431e237c745d45a8'),
+        ('FLOW.md 文字图', chart, '9e042a2880b20b393a44e14c72a52f29cd9dcd4cc23546fdd9c0ccf380999368'),
         ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):
         require(sha256(data.encode('utf8')).hexdigest() == pin,
