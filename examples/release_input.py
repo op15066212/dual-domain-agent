@@ -42,9 +42,8 @@ def has_front_link(doc: str, name: str, caption: str, url: str, version: str) ->
     return matching == [f'[{caption}]({url})']
 
 
-def release_input(read: Callable[[str], str]) -> tuple[str, str]:
-    """read 只提供同一版本的 UTF-8 文本，CRLF 先转 LF。返回版本和正文。"""
-    prompt = read('PROMPT.md')
+def approved_prompt(prompt: str) -> tuple[str, str]:
+    """核准单份 LF 格式的提示词；不依赖仓库其他文档。"""
     title = re.match(r'# 双域协同 ([0-9]+\.[0-9]+) · ', prompt)
     if title is None:
         raise ValueError('提示词缺少版本')
@@ -53,6 +52,23 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     raw = text_block(prompt, '提示词')
     require('<!--' not in raw and all(c.isprintable() or c in '\n\t' for c in raw),
             '通用正文中不得嵌入部署标记或控制字符')
+    core = raw.partition('\n\n')[0]
+    require(sha256(core.encode()).hexdigest() ==
+            'fe2b31d81223e0a629e8a4630175035dae7e98bdd35b60f06a92bdeb7b2a4f48',
+            'PROMPT.md：六句原文缺失或变更')
+    methods = raw.partition('\n\n')[2].partition('\n\n')[0]
+    require(sha256(methods.encode()).hexdigest() ==
+            'a0793cfbfb03e7e4063b0f8c009e16423a7591c465c6e6c84daff783837c8b26',
+            'PROMPT.md：本批次五句解释缺失或变更')
+    require(sha256(raw.encode()).hexdigest() ==
+            'a171f9a964ce1609d7aaaff04867342337e708e12a5916c958538e2966c97320',
+            'PROMPT.md：内容与已核准的本批次不一致，检查截断、旧版和混用')
+    return version, raw
+
+
+def release_input(read: Callable[[str], str]) -> tuple[str, str]:
+    """核对同一批 LF 格式的发布材料，返回版本和正文。"""
+    version, raw = approved_prompt(read('PROMPT.md'))
     words = raw.strip()
     home = read('README.md')
     require(bool(words) and words not in home, '提示词为空或首页重复正文')
@@ -77,29 +93,20 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     for edge in edges:
         matches = re.findall(r'(?<![0-9])' + re.escape(edge) + r'(?![0-9])', chart)
         require(len(matches) == 1, '工作流连线缺失或重复：' + edge)
-    if version == '1.9':
-        # Pin the reviewed six lines independently of the supplied documents.
-        core = raw.partition('\n\n')[0]
-        require(sha256(core.encode()).hexdigest() ==
-                'fe2b31d81223e0a629e8a4630175035dae7e98bdd35b60f06a92bdeb7b2a4f48',
-                'PROMPT.md：六句原文缺失或变更')
-        methods = raw.partition('\n\n')[2].partition('\n\n')[0]
-        require(sha256(methods.encode()).hexdigest() ==
-                'a0793cfbfb03e7e4063b0f8c009e16423a7591c465c6e6c84daff783837c8b26',
-                'PROMPT.md：本批次五句解释缺失或变更')
-        methods_quote = '> ' + methods.replace('\n', '\n>\n> ')
-        quote = '> ' + core.replace('\n', '\n>\n> ')
-        for name, doc, index in [('README.md', home, 3), ('guide.md', guide, 2),
-                                 ('FLOW.md', flow, 1)]:
-            parts = doc.split('\n\n', index + 1)
-            require(len(parts) > index and parts[index] == quote, name + '：开头六句不一致')
-            require(doc.split('\n\n').count(methods_quote) == 1, name + '：五句解释不一致')
+    core, _, rest = raw.partition('\n\n')
+    methods = rest.partition('\n\n')[0]
+    methods_quote = '> ' + methods.replace('\n', '\n>\n> ')
+    quote = '> ' + core.replace('\n', '\n>\n> ')
+    for name, doc, index in [('README.md', home, 3), ('guide.md', guide, 2),
+                             ('FLOW.md', flow, 1)]:
+        parts = doc.split('\n\n', index + 1)
+        require(len(parts) > index and parts[index] == quote, name + '：开头六句不一致')
+        require(doc.split('\n\n').count(methods_quote) == 1, name + '：五句解释不一致')
     # Pin the payload, not the filename or the self-reported version.
     # A reviewed change can replace a method; it must get a new, reviewed pin.
     for name, data, pin in (
-        ('PROMPT.md', raw, 'a171f9a964ce1609d7aaaff04867342337e708e12a5916c958538e2966c97320'),
-        ('README.md', home, '4454dc2fcb7872857275ff4b7f21542cbc485e38bcf729b8324ef6bfc3461e44'),
-        ('guide.md', guide, 'cea2eef02c7bfed962ca12fea03ecaadd37d687c2a24ac46581c5e8822ddb061'),
+        ('README.md', home, '38355465c709d15f3db1c122c9615885586b1dec4d45be446e76ccf3e6e15e34'),
+        ('guide.md', guide, '458899d85999fcd7395ded5c5607ef915451dd1d91eeed567b06c98a35067cca'),
         ('FLOW.md', flow, '5e005808897cc076be4427dd53fff95e267255426124a4a2431e237c745d45a8'),
         ('creator.svg', diagram, '4f32594e3e5cba0e39a25c12263c1597d021cd43acc5e954fa04f6650d4e6f74'),
     ):

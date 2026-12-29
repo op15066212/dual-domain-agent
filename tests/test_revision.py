@@ -1,9 +1,13 @@
 """A shared 1.9 label is not a revision or evidence of a live host."""
+import io
 import unittest
+from contextlib import redirect_stdout
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 
 from examples.audit import audit_release
+from examples import check_copy
 from examples.check_copy import compare_copy
 from examples.release_input import release_input
 
@@ -15,6 +19,23 @@ def read(name):
 
 
 class Revision(unittest.TestCase):
+    def test_copy_checker_needs_only_prompt_and_export(self):
+        prompt = read('PROMPT.md')
+        _, body = release_input(read)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            export = root / 'export.txt'
+            source = root / 'PROMPT.md'
+            with (patch.object(check_copy, 'ROOT', root),
+                  patch('sys.argv', ['check_copy.py', '--copy', str(export)]),
+                  redirect_stdout(io.StringIO())):
+                source.write_text(prompt, encoding='utf8')
+                export.write_text(body, encoding='utf8')
+                self.assertEqual(check_copy.main(), 0)
+                export.write_text(body[:-1], encoding='utf8')
+                self.assertEqual(check_copy.main(), 1)
+                source.write_text(prompt.replace(body, body[:-1], 1), encoding='utf8')
+                self.assertEqual(check_copy.main(), 2)
     def test_six_sentences_are_necessary_not_sufficient(self):
         _, body = release_input(read)
         core, _, methods = body.partition('\n\n')

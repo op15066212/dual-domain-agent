@@ -4,9 +4,9 @@ from hashlib import sha256
 from pathlib import Path
 
 if __package__:
-    from .release_input import release_input
+    from .release_input import approved_prompt
 else:
-    from release_input import release_input
+    from release_input import approved_prompt
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +22,8 @@ def main() -> int:
     parser.add_argument('--copy', type=Path, help='仅用户授权导出的 UTF-8 正文')
     args = parser.parse_args()
     try:
-        version, body = release_input(lambda name: (ROOT / name).read_bytes()
-                                      .decode('utf8').replace('\r\n', '\n'))
+        version, raw = approved_prompt((ROOT / 'PROMPT.md').read_text(encoding='utf8'))
+        body = raw.strip()
         print(f'材料 {version}  正文 SHA-256 {sha256(body.encode()).hexdigest()}')
         if args.copy is None:
             print('未提供副本：未核对实载。')
