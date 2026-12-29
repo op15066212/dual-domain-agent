@@ -54,6 +54,8 @@ python -B examples/audit.py --write-atlas
 
 先更新当前版 SVG，再同步主图与各版本入口。对照 [文字图](../FLOW.md)，核准后更新其 LF SHA-256。运行 `node examples/atlas.mjs` 和 `python -B -m unittest discover -s tests`。main 检查通过后自动发布，拉取请求只检查。历史榜单不含 1.9。
 
+`python -B examples/build_site.py` 组装 `_site`。线上「取用 1.9 提示词」与页面一同发布；纯文本从核准的 `PROMPT.md` 自动抽取，不手工维护第二份。
+
 ## 各版案例索引
 
 | 版本 | 流程图 | 在线案例 | 网页源码 |
