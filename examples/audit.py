@@ -153,8 +153,10 @@ def audit_release(root: Path) -> None:
     require(page.count('<!doctype html>') == 1 and page.rstrip().endswith('</html>') and
             f'<h1>{QUESTION}</h1>' in page and PROGRAMME in page and CRITERIA in page and
             '可说域' in page and '显形域' in page and
-            '<figure>' in page and '<article>' in page and page.index('<figure>') < page.index('<article>') and
-            'href="prompt-2-0.txt"' in page and "from './graph.mjs'" in page and
+            '<figure id="2.0">' in page and '<article>' in page and
+            page.index('<figure id="2.0">') < page.index('<article>') and
+            'href="prompt-2-0.txt"' in page and "from './case-walkthrough.mjs'" in page and
+            '<!-- atlas-diagram:start -->' in page and '<!-- atlas-protocol:start -->' in page and
             'id="history"' in page and 'id="evolution-frame"' in page, '当前图谱缺少纲领、双域图或演化记录')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml') and
             'theorem transfer_invariant' in read('formal/AWMBridge.lean'), 'Lean 版本或双域入口不一致')

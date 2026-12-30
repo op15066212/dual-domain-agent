@@ -22,7 +22,7 @@ class FrontNavigation(unittest.TestCase):
         self.assertEqual(files['index.html'], files['v2-0.html'])
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
         self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
-                                     'graph.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt',
+                                     'graph.mjs', 'case-walkthrough.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt',
                                      'awm-certificate.json', 'awm-protocol.json', 'proof-demo.mjs'})
         page = files['index.html'].decode()
         self.assertIn(f'<h1>{QUESTION}</h1>', page)
@@ -35,11 +35,16 @@ class FrontNavigation(unittest.TestCase):
         self.assertIn('id="protocol-details"', page)
         self.assertIn('awm-protocol.json', page)
         self.assertIn('data-edge="directDelivery"', files['v2-0.svg'].decode())
+        svg = files['v2-0.svg'].decode().strip()
+        self.assertIn('<!-- atlas-diagram:start -->' + svg + '<!-- atlas-diagram:end -->', page)
+        section = page.split('<!-- atlas-protocol:start -->', 1)[1].split('<!-- atlas-protocol:end -->', 1)[0]
+        self.assertEqual(section.count('<li>'), 27)
+        self.assertIn('当版同题符合，另有原题验收回执', section)
         self.assertIn(PROGRAMME, page)
         self.assertIn(CRITERIA, page)
         self.assertIn('可说域', page)
         self.assertIn('显形域', page)
-        self.assertLess(page.index('<figure>'), page.index('<article>'))
+        self.assertLess(page.index('<figure id="2.0">'), page.index('<article>'))
         self.assertEqual(page.count('<!doctype html>'), 1)
         self.assertIn('HISTORY.md', page)
         for minor in range(10):

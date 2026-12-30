@@ -205,6 +205,46 @@ theorem step_cannot_replenish_budget {e s c t} (h : step e s c t)
   · have target : e.view.target ≠ .trial := fun ht => trial ((step_respects_endpoints h).2.trans ht)
     rw [show t = next e s c from h.2.2]
     simp [next, target, enough]
+theorem step_revision_nondecreasing {e s c t} (h : step e s c t) :
+    s.work.revision ≤ t.work.revision := by
+  rw [show t = next e s c from h.2.2]
+  by_cases repair : e = .reframe
+  · by_cases counter : CurrentCounter s c
+    · simp [next, repair, AWM.Loop.revise, CurrentCounter] at counter ⊢
+      simp [counter, Nat.le_succ]
+    · simp [next, repair, AWM.Loop.revise, CurrentCounter] at counter ⊢
+      split <;> simp_all
+  · simp [next, repair]
+
+/-- Each record carries the actual edge and its inputs, so the same state
+must end one step and start the next. -/
+inductive Run : State → List (Edge × Inputs) → State → Prop where
+  | nil (s : State) : Run s [] s
+  | cons {s m t e c tail} : step e s c m → Run m tail t → Run s ((e, c) :: tail) t
+
+theorem run_preserves_boundaries {s t trace} (h : Run s trace t)
+    (reserveFits : s.reserve ≤ s.remaining) :
+    t.work.promise = s.work.promise ∧ s.work.revision ≤ t.work.revision ∧
+      t.reserve = s.reserve ∧ t.reserve ≤ t.remaining ∧ t.remaining ≤ s.remaining := by
+  induction h with
+  | nil => exact ⟨rfl, Nat.le_refl _, rfl, reserveFits, Nat.le_refl _⟩
+  | cons first _ ih =>
+      have budget := step_cannot_replenish_budget first reserveFits
+      have later := ih budget.2.1
+      exact ⟨later.1.trans (step_preserves_commission first),
+        Nat.le_trans (step_revision_nondecreasing first) later.2.1,
+        later.2.2.1.trans budget.1, later.2.2.2.1,
+        Nat.le_trans later.2.2.2.2 budget.2.2⟩
+
+theorem run_delivery_receipt_age {s m t trace e c}
+    (h : Run s trace m) (reserveFits : s.reserve ≤ s.remaining)
+    (last : step e m c t) (done : t.focus = .deliver) :
+    s.work.revision ≤ c.receipt.version ∧
+      (s.work.revision < m.work.revision → s.work.revision < c.receipt.version) := by
+  have valid := AWM.Loop.delivery_requires_current_independent_whole
+    (delivery_edges_require_receipt last done)
+  rw [valid.1]
+  exact ⟨(run_preserves_boundaries h reserveFits).2.1, fun changed => changed⟩
 theorem diagram_closed (e : Edge) :
     e ∈ edges ∧ e.view.source ∈ nodes ∧ e.view.target ∈ nodes := by
   cases e <;> decide
@@ -258,6 +298,8 @@ def certificate : Json :=
 #print axioms delivery_edges_require_receipt
 #print axioms trial_edges_keep_reserve
 #print axioms step_cannot_replenish_budget
+#print axioms run_preserves_boundaries
+#print axioms run_delivery_receipt_age
 #print axioms diagram_closed
 #print axioms history_connected
 

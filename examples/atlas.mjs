@@ -27,6 +27,16 @@ assert.deepEqual([...graph().matchAll(/data-node="([^"]+)"/g)].map(m => m[1]), l
 const svgEdges = Array.from(graph().matchAll(/data-edge="([^"]+)" data-from="([^"]+)" data-to="([^"]+)"/g),
   ([, id, from, to]) => ({id, from, to}));
 assert.deepEqual(svgEdges, transitions.map(({id, from, to}) => ({id, from, to})));
+// The right dashed return wraps both horizontal legs of the solid delivery shortcut.
+function rightRoute(id) {
+  const m = graph().match(new RegExp('data-edge="' + id + '"[^>]*><title>[^<]*</title><path d="M(\\d+) (\\d+)H(\\d+)V(\\d+)H(\\d+)"'));
+  assert.ok(m, 'Right-hand route missing: ' + id);
+  const [, startY, outerX, endY] = m.slice(1).map(Number);
+  return {outerX, top: Math.min(startY, endY), bottom: Math.max(startY, endY)};
+}
+const dashed = rightRoute('retestTransfer'), solid = rightRoute('directDelivery');
+assert.ok(dashed.outerX > solid.outerX && dashed.top < solid.top && dashed.bottom > solid.bottom,
+  'Dashed return must run outside the solid delivery route without crossing it');
 assert.deepEqual(inheritance.map(row => row.version), Array.from({length:10}, (_, i) => '1.' + i));
 assert.ok(inheritance.every(row => protocol.nodes.some(n => n.id === row.node)));
 assert.match(transitions.find(edge => edge.id === 'finishViaComparison')?.requires ?? '', /另有原题验收回执/);

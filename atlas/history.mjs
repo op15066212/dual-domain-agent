@@ -21,6 +21,7 @@ function updateEdition() {
    if (frame.getAttribute('src') !== target) frame.src = target;
  } else {
    document.title = '双域协同 2.0 · AWM';
+   if (selection === '2.0') document.getElementById(selection)?.scrollIntoView();
  }
 }
 

@@ -12,7 +12,7 @@ header b,h1{font-family:"Songti SC",SimSun,Georgia,serif}header b{font-size:1.4r
 main{padding-block:1.1rem}.overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:clamp(.5rem,3vw,3rem)}
 figure{margin:0}figure a{display:block}figcaption{max-width:65ch;color:#435c58;font-size:.88rem}
 article{border-left:1px solid var(--line);min-width:0;padding-left:clamp(.8rem,3vw,3rem);padding-top:1rem}
-#art svg,#art img,dialog svg,dialog img{display:block;width:100%;height:auto}#art{cursor:zoom-in}
+#art svg,#art img,dialog svg,dialog img{display:block;width:100%;height:auto}#art{cursor:zoom-in}#art svg [data-case-active] rect,#zoom-graph svg [data-case-active] rect{fill:#cce9df;stroke-width:4}
 a{color:#005e58;text-underline-offset:.2em}summary,button{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--make);outline-offset:4px}
 .case-nav{display:flex;gap:.36rem;flex-wrap:wrap;margin:.7rem 0}.case-nav button,dialog button{border:1px solid var(--line);border-radius:.3em;background:#efefe6;color:var(--ink);padding:.4em .6em;font:inherit}
 .case-nav button[aria-pressed=true]{background:var(--say);border-color:var(--say);color:white}article section{border-top:1px solid var(--line);margin-top:1rem;padding-top:.8rem}
@@ -45,8 +45,8 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
 </nav></header>
 <main id="model">
  <div class="overview">
-  <figure>
-   <a id="art" href="v2-0.svg" aria-label="放大 AWM 双域节点图"><img src="v2-0.svg" width="1200" height="952" alt="可说域把预测送进显形域；显形域把作品和反例送回可说域。之后同题对照、独立交付或按依赖修正。"></a>
+  <figure id="2.0">
+   <a id="art" href="v2-0.svg" aria-label="放大 AWM 双域节点图"><!-- atlas-diagram:start --><img src="v2-0.svg" width="1200" height="952" alt="可说域把预测送进显形域；显形域把作品和反例送回可说域。之后同题对照、独立交付或按依赖修正。"><!-- atlas-diagram:end --></a>
    <figcaption>可说域与显形域都能起步。预测指导试作，作品和反例修正理解。探索和交付是两项职责，不是双域的替代名称。</figcaption>
   </figure>
   <article>
@@ -79,7 +79,7 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
     <summary>查看每条箭头的条件，以及十版演化的继承关系</summary>
     <p>箭头表示在条件满足时可以走，不是必须顺序执行。简单任务有可独立验收的成果即可交付；换了模型也不能拿旧回执当新验收。</p>
     <p><a href="awm-protocol.json">下载 Lean 导出的节点、转移和历史数据</a> · <a href="https://github.com/op15066212/dual-domain-agent/blob/main/formal/AWMProtocol.lean">查看 Lean 4 定义和定理</a></p>
-    <div id="protocol-list"></div>
+    <div id="protocol-list"><!-- atlas-protocol:start --><p>转移与继承清单见 <a href="awm-protocol.json">协议数据</a>。</p><!-- atlas-protocol:end --></div>
    </details>
    <section aria-labelledby="demo-title">
     <h2 id="demo-title">同样的总量，目标就一定可达吗？</h2>
@@ -114,29 +114,9 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
 <footer><a href="https://arxiv.org/abs/2610.40503v2">AWM 论文</a><a href="https://github.com/op15066212/dual-domain-agent">项目源码</a></footer>
 <dialog aria-label="放大的节点图"><form method="dialog"><button type="submit">关闭</button></form><div id="zoom-graph"></div></dialog>
 <script type="module">
- import {graph, nodes, walkthrough, transitions, inheritance} from './graph.mjs';
+ import {walkthrough} from './case-walkthrough.mjs';
  import './history.mjs';
  import './proof-demo.mjs';
-
- const labelOf = new Map(nodes.map(([name,,,,,,id]) => [id,name]));
- const protocolList = document.querySelector('#protocol-list');
- function explainProtocol(title, items) {
-   const heading = document.createElement('h2');
-   heading.textContent = title;
-   const list = document.createElement('ul');
-   list.replaceChildren(...items.map(([title, detail]) => {
-     const row = document.createElement('li');
-     const label = document.createElement('strong');
-     label.textContent = title;
-     row.append(label, '：' + detail);
-     return row;
-   }));
-   protocolList.append(heading, list);
- }
- explainProtocol('节点转移', transitions.map(({from,to,requires,purpose}) =>
-   [labelOf.get(from) + ' → ' + labelOf.get(to), requires + '。用途：' + purpose]));
- explainProtocol('演化史在 2.0 的落点', inheritance.map(({version,label,node}) =>
-   [version + ' ' + label, labelOf.get(node)]));
 
  const art = document.querySelector('#art');
  const steps = document.querySelector('#steps');
@@ -145,9 +125,7 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
  const heading = document.querySelector('#case-heading');
  const detail = document.querySelector('#case-text');
 
- function svgNode(name) {
-   return new DOMParser().parseFromString(graph(name), 'image/svg+xml').documentElement;
- }
+ const markers = [...art.querySelectorAll('[data-node]')];
  const buttons = walkthrough.map(([name], index) => {
    const button = document.createElement('button');
    button.type = 'button';
@@ -157,15 +135,18 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
  });
  function select(index) {
    const [name, title, story] = walkthrough[index];
-   art.replaceChildren(svgNode(name));
+   for (const marker of markers) {
+     marker.toggleAttribute('data-case-active', marker.dataset.node === name);
+   }
    buttons.forEach((button, j) => button.setAttribute('aria-pressed', String(j === index)));
    heading.textContent = title;
    detail.textContent = story;
  }
  art.addEventListener('click', event => {
-   event.preventDefault();
+   if (typeof dialog.showModal !== 'function' || !art.firstElementChild) return;
    zoom.replaceChildren(art.firstElementChild.cloneNode(true));
    dialog.showModal();
+   event.preventDefault();
  });
  steps.append(...buttons);
  select(0);

@@ -4,6 +4,8 @@
 
 [AWMProtocol.lean](AWMProtocol.lean) 定义 12 个节点、17 条转移及 1.0–1.9 的继承落点。模型内的动作只有移动当前节点、在试作入口扣除共享预算、在有当版同题反例时推进模型版本；不会自动执行现实动作或签发回执。`ExportAWM.lean` 生成网页协议和合成案例数据。根目录 `node examples/atlas.mjs --lean` 对照实际 Lean 输出、网页数据与 SVG 箭头。
 
+多步协议 `Run` 要求上一步的终态就是下一步的起态。已证明：整条路径保持原委托和预留，不补回已经花掉的共享预算，版本不会倒退；路径上若已升版，最后一次交付不能使用起始版本的回执。网页构建将同一份 SVG 和 Lean 导出的转移表直接写入 HTML，图和表不依赖浏览器脚本加载。
+
 | 范围 | 形式化入口 | 不在证明之内 |
 |---|---|---|
 | 2.0 双域往返 | `AWM.Loop.trial_distinguishes`、`wrong_frame_is_untested`、`stale_prediction_cannot_revise`、`revision_preserves_promise`、`delivery_requires_current_independent_whole`、`revision_rejects_old_receipt` | 试验框是否标对、独立性和实物验收是否属实 |
