@@ -1,5 +1,5 @@
 const output = document.querySelector('#shortcut-certificate');
-if (output) {
+async function renderCertificate(output) {
   try {
     const response = await fetch(new URL('./awm-certificate.json', import.meta.url));
     if (!response.ok) throw new Error('certificate unavailable');
@@ -20,3 +20,6 @@ if (output) {
     // Keep the static explanation if enhancement fails.
   }
 }
+
+// Loading the independent proof must not postpone the graph's event handlers.
+if (output) void renderCertificate(output);

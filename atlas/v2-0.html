@@ -291,9 +291,9 @@ dialog::backdrop{background:#0c2629a6}
    <div class="case-panel">
     <div class="small-label">案例步骤</div>
     <div class="stepbar">
-     <button type="button" id="prev">← 上一步</button>
+     <button type="button" id="prev" disabled>← 上一步</button>
      <span id="count"></span>
-     <button type="button" class="next" id="next">下一步 →</button>
+     <button type="button" class="next" id="next" disabled>下一步 →</button>
     </div>
     <div id="story" aria-live="polite"><h3 id="case-heading">从问题而非现成办法出发</h3><p id="case-text">用户只问给定动作下能不能到达目标。保留原题，再试作。</p></div>
     <p id="connection"></p>
@@ -463,6 +463,7 @@ dialog::backdrop{background:#0c2629a6}
    center(mapWindow,marker,true);
  }
  steps.append(...buttons);
+ next.disabled=false;
  prev.onclick=()=>select(Math.max(0,selected-1));
  next.onclick=()=>select((selected+1)%buttons.length);
  select(0);

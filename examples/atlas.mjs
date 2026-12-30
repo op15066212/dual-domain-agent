@@ -6,6 +6,19 @@ import {Script, runInNewContext} from 'node:vm';
 import {graph, nodes, walkthrough, transitions, inheritance} from '../atlas/graph.mjs';
 
 const source = path => readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+// The graph imports this module before binding controls. A pending request
+// must not block module evaluation. Node exits with code 13 on unsettled await.
+execFileSync(process.execPath, ['--input-type=module', '--eval', `
+  import assert from 'node:assert/strict';
+  globalThis.document = {querySelector: () => ({})};
+  let requested = false;
+  globalThis.fetch = () => {
+    requested = true;
+    return new Promise(() => {});
+  };
+  await import(${JSON.stringify(new URL('../atlas/proof-demo.mjs', import.meta.url).href)});
+  assert.ok(requested);
+`]);
 const certificate = JSON.parse(source('../atlas/awm-certificate.json'));
 const protocol = JSON.parse(source('../atlas/awm-protocol.json'));
 const lifecycle = JSON.parse(source('../atlas/awm-lifecycle.json'));
