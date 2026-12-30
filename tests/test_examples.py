@@ -59,13 +59,13 @@ class Examples(unittest.TestCase):
     def test_atlas_rejects_drift_in_current_page(self):
         target = ROOT / 'atlas' / 'v2-0.html'
         read = Path.read_bytes
-        for value in (b'data-atlas-default="9"', b'data-atlas-default="10" data-stale="true"'):
+        for value in (b'<!-- lost -->', b'<!-- stale -->'):
             with self.subTest(value=value):
                 def changed(file: Path, *args, **kwargs) -> bytes:
                     data = read(file, *args, **kwargs)
                     if file == target:
-                        self.assertIn(b'data-atlas-default="0"', data)
-                        return data.replace(b'data-atlas-default="0"', value)
+                        self.assertIn(b'<!-- versions -->', data)
+                        return data.replace(b'<!-- versions -->', value)
                     return data
                 with patch.object(Path, 'read_bytes', changed):
                     with self.assertRaisesRegex(ValueError, '当前图谱缺少纲领、导航或提示词'):

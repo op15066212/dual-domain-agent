@@ -181,7 +181,7 @@ def audit_release(root: Path) -> None:
     version, _ = release_input(read)
     require(version == VERSIONS[-1], '提示词版本与图谱不一致')
     page = read('atlas/' + filename(version))
-    require(page.count('<!-- versions -->') == 1 and page.count('data-atlas-default="0"') == 1 and f'<title>双域协同 {version} · AWM</title>' in page and
+    require(page.count('<!-- versions -->') == 1 and f'<title>双域协同 {version} · AWM</title>' in page and
             PROGRAMME.removeprefix('探索纲领：') in page and CRITERIA.removeprefix('判据：') in page and
             f'prompt-{version.replace(".", "-")}.txt' in page, '当前图谱缺少纲领、导航或提示词')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines() and
@@ -189,9 +189,8 @@ def audit_release(root: Path) -> None:
             'theorem unreachable_if_observation_differs' in read('formal/AWM.lean'), 'Lean 版本或 AWM 入口不一致')
     for historical in ('atlas/v1-9.html', 'atlas/v2-0.html'):
         historical_page = read(historical)
-        require(historical_page.index('<button id="art"') < historical_page.index('<div id="charter"'),
-                historical + '：节点图必须先于正文')
-        require('节点图' in historical_page and 'id="implementation" open' in historical_page,
+        require(historical_page.index('<button id="art"') < historical_page.index('<article') and
+                '<span id="graph"></span>' in historical_page,
                 historical + '：节点图未作为主要实现入口')
     for name, expected in projections(root).items():
         require(read(name) == expected.decode('utf8'),
