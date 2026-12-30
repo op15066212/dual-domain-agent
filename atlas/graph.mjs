@@ -1,21 +1,44 @@
+import protocol from './awm-protocol.json' with {type:'json'};
 // 2.0 shares one diagram for the browser, SVG download and release tests.
 const ink = '#172f36', say = '#006d70', make = '#ad421e', violet = '#694495';
 const ns = 'http://www.w3.org/2000/svg';
 
-export const nodes = [
-  ['委托与珍视',600,57,510,'原话、授权、约束与原验收',ink],
-  ['当前理解',280,214,385,'愿望可被发现；先审前提',say],
-  ['显形观察',920,214,385,'原件、困扰、过程与实际后果',make],
-  ['候选模型',280,323,385,'共享规则；照做与代决反例',say],
-  ['试作与构造',920,323,385,'小样／区分试验；保留交付预算',make],
-  ['条件证明',280,432,385,'Lean 核对前提与后果',say],
-  ['独立复验',920,432,385,'留出样本；核版本、对象、整体',make],
-  ['同题对照',600,591,500,'这次观测和预测对的是同一件事吗？',violet],
-  ['诊断与撤回',280,704,385,'改做法、改判据或补证据',say],
-  ['交付与创造',920,704,385,'原题独验；额外成果另验',make],
-  ['追溯与复用',280,816,385,'依赖、适用范围、预算与退役',say],
-  ['跨域成长',920,816,385,'新任务改善，旧任务不退化',make],
-];
+// Names and transitions come from Lean; only positions and colors live here.
+const nodeLayout = {
+ commission:[600,57,510,ink], understand:[280,214,385,say], observe:[920,214,385,make],
+ model:[280,323,385,say], trial:[920,323,385,make], prove:[280,432,385,say],
+ check:[920,432,385,make], compare:[600,591,500,violet], diagnose:[280,704,385,say],
+ deliver:[920,704,385,make], reuse:[280,816,385,say], grow:[920,816,385,make],
+};
+const edgeLayout = {
+ readWish:['M560 130V195H280V211'],
+ startObservation:['M640 130V195H920V211'],
+ hypothesize:['M280 287V320',say], prepareProof:['M280 396V429',say],
+ tryArtifact:['M920 287V320',make], checkArtifact:['M920 396V429',make],
+ testPrediction:['M475 361H724',say],
+ returnCounter:['M725 379H475',make,true],
+ useProof:['M280 505V552H535V587',say], useCheck:['M920 505V552H665V587',make],
+ inspectMismatch:['M530 664V683H280V700',say],
+ finishViaComparison:['M670 664V683H920V700',make],
+ documentReuse:['M280 777V812',say],
+ assessGrowth:['M920 777V812',make],
+ reframe:['M86 741H36V249H84',violet,true],
+ retestTransfer:['M1114 854H1163V249H1117',violet,true],
+ directDelivery:['M1114 275H1185V751H1117',make],
+};
+export const nodes = protocol.nodes.map(({id,label,note}) => {
+ const [x,y,w,c] = nodeLayout[id];
+ return [label,x,y,w,note,c,id];
+});
+export const transitions = protocol.edges;
+export const inheritance = protocol.history;
+export function checkLayout() {
+ for (const [items, layout] of [[protocol.nodes,nodeLayout],[transitions,edgeLayout]]) {
+  const ids = items.map(({id})=>id);
+  if (ids.length !== Object.keys(layout).length || new Set(ids).size !== ids.length ||
+      ids.some(id=>!Object.hasOwn(layout,id))) throw new Error('图谱布局与 Lean 声明不一致');
+ }
+}
 const colors=[ink,say,make,violet];
 
 export const walkthrough = [
@@ -32,8 +55,11 @@ export const walkthrough = [
  ['跨域成长','同一关系换到新模型再验','合成账本的无费划转也守恒，但费用、外部入账会破坏条件。这个对照不是跨域实证或普遍成长。'],
 ];
 
+function escapeText(value) {
+ return value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+}
 function text(x,y,value,style=''){
- return `<text x="${x}" y="${y}" text-anchor="middle" ${style}>${value}</text>`;
+ return `<text x="${x}" y="${y}" text-anchor="middle" ${style}>${escapeText(value)}</text>`;
 }
 function edge(path,c=ink,feedback=false){
  const dash=feedback?' stroke-dasharray="9 7"':'';
@@ -46,19 +72,17 @@ export function graph(active=''){
  svg+=text(600,31,'双域协同 2.0  /  AWM 唯一核心理论','font-size="27" font-weight="750"');
  svg+='<rect x="67" y="143" width="425" height="373" rx="16" fill="#e8f2ec"/><rect x="708" y="143" width="425" height="373" rx="16" fill="#f7eae0"/>';
  svg+=text(280,180,'可说域 · 模型、预测、证明',`font-size="24" fill="${say}" font-weight="750"`)+text(920,180,'显形域 · 作品、试作、体验',`font-size="24" fill="${make}" font-weight="750"`);
- svg+=edge('M560 130V195H280V211')+edge('M640 130V195H920V211');
- for(const x of [280,920]){
-  for(const y of [287,396]) svg+=edge(`M${x} ${y}V${y+33}`,x===280?say:make);
+ checkLayout();
+ for(const t of transitions) {
+  svg+=`<g data-edge="${t.id}" data-from="${t.from}" data-to="${t.to}"><title>${escapeText(t.requires)}：${escapeText(t.purpose)}</title>${edge(...edgeLayout[t.id])}</g>`;
  }
- svg+=edge('M475 361H724',say)+text(600,346,'预测指导试作',`font-size="20" fill="${say}"`);
- svg+=edge('M725 401H475',make,true)+text(600,429,'作品与反例修正理解',`font-size="19" fill="${make}"`);
- svg+=edge('M280 505V552H535V587',say)+edge('M920 505V552H665V587',make);
- svg+=edge('M530 664V683H280V700',say)+edge('M670 664V683H920V700',make);
- svg+=edge('M280 777V812',say)+edge('M920 777V812',make);
- svg+=edge('M86 741H36V249H84',violet,true)+edge('M1114 854H1164V249H1117',violet,true);
- for(const [name,x,y,w,note,c] of nodes){
+ svg+=text(600,346,'预测指导试作',`font-size="20" fill="${say}"`);
+ svg+=text(600,416,'同题反例促成建模',`font-size="19" fill="${make}"`);
+ svg+=text(600,570,'先核同题、版本和独验',`font-size="18" fill="${violet}"`);
+ svg+=text(1070,680,'交付另验',`font-size="17" fill="${make}"`);
+ for(const [name,x,y,w,note,c,id] of nodes){
   const selected=active===name;
-  svg+=`<g data-node="${name}"><rect x="${x-w/2}" y="${y}" width="${w}" height="73" rx="13" fill="${selected?'#cce9df':'#fffdf5'}" stroke="${c}" stroke-width="${selected?4:2}"/>`;
+  svg+=`<g data-node="${name}" data-node-id="${id}"><rect x="${x-w/2}" y="${y}" width="${w}" height="73" rx="13" fill="${selected?'#cce9df':'#fffdf5'}" stroke="${c}" stroke-width="${selected?4:2}"/>`;
   svg+=text(x,y+30,name,`font-size="27" fill="${c}" font-weight="750"`)+text(x,y+56,note,'font-size="19" fill="#435c58"');
   if(selected) svg+=`<circle cx="${x+w/2-15}" cy="${y+13}" r="6" fill="${say}"/>`;
   svg+='</g>';

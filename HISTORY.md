@@ -17,6 +17,8 @@
 
 横向接线：[`AWMLoop.lean`](formal/AWMLoop.lean) 把这些接口使用时最容易混淆的四件事接在一起：同题、独验、当前版本与承诺不变。十项变更各有模型内见证，不表示这些历史功能或使用者体验已由内核逐项验证。
 
+[AWMProtocol.lean](formal/AWMProtocol.lean) 的 `history_connected` 把每项历史义务连到有效的 2.0 节点、原义务清单和模型内见证；网页的十项继承入口使用该映射。原图和案例本身仍是历史记录。
+
 旧版站点已退役；[交互式演化史](https://op15066212.github.io/dual-domain-agent/#1.0) 仍逐版保留原图和案例。同一站点只维护一个历史查看器，历史材料不自动成为现行规则。
 
 `AWM.Dual.evolution_retained` 核验十项已声明历史义务都有 2.0 模型内见证；它不证明历史叙述本身或实际部署已满足全部义务。

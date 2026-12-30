@@ -75,6 +75,12 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
     <p id="shortcut-certificate" aria-live="polite">旧规则下不可达；补入捷径后有一条预算内轨迹。打开 <a href="awm-certificate.json">Lean 计算结果</a>可核对该次对照。</p>
     <p>「该次符合」不是独立的新样本，也不证明修订模型适用所有场景。</p>
    </section>
+   <details id="protocol-details">
+    <summary>查看每条箭头的条件，以及十版演化的继承关系</summary>
+    <p>箭头表示在条件满足时可以走，不是必须顺序执行。简单任务有可独立验收的成果即可交付；换了模型也不能拿旧回执当新验收。</p>
+    <p><a href="awm-protocol.json">下载 Lean 导出的节点、转移和历史数据</a> · <a href="https://github.com/op15066212/dual-domain-agent/blob/main/formal/AWMProtocol.lean">查看 Lean 4 定义和定理</a></p>
+    <div id="protocol-list"></div>
+   </details>
    <section aria-labelledby="demo-title">
     <h2 id="demo-title">同样的总量，目标就一定可达吗？</h2>
     <p>一个三槽的合成案例：跟着节点走，看预测、实物和修订怎样相遇。</p>
@@ -108,9 +114,29 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
 <footer><a href="https://arxiv.org/abs/2610.40503v2">AWM 论文</a><a href="https://github.com/op15066212/dual-domain-agent">项目源码</a></footer>
 <dialog aria-label="放大的节点图"><form method="dialog"><button type="submit">关闭</button></form><div id="zoom-graph"></div></dialog>
 <script type="module">
- import {graph, walkthrough} from './graph.mjs';
+ import {graph, nodes, walkthrough, transitions, inheritance} from './graph.mjs';
  import './history.mjs';
  import './proof-demo.mjs';
+
+ const labelOf = new Map(nodes.map(([name,,,,,,id]) => [id,name]));
+ const protocolList = document.querySelector('#protocol-list');
+ function explainProtocol(title, items) {
+   const heading = document.createElement('h2');
+   heading.textContent = title;
+   const list = document.createElement('ul');
+   list.replaceChildren(...items.map(([title, detail]) => {
+     const row = document.createElement('li');
+     const label = document.createElement('strong');
+     label.textContent = title;
+     row.append(label, '：' + detail);
+     return row;
+   }));
+   protocolList.append(heading, list);
+ }
+ explainProtocol('节点转移', transitions.map(({from,to,requires,purpose}) =>
+   [labelOf.get(from) + ' → ' + labelOf.get(to), requires + '。用途：' + purpose]));
+ explainProtocol('演化史在 2.0 的落点', inheritance.map(({version,label,node}) =>
+   [version + ' ' + label, labelOf.get(node)]));
 
  const art = document.querySelector('#art');
  const steps = document.querySelector('#steps');

@@ -174,5 +174,3 @@ def certificate : Lean.Json := Lean.Json.mkObj [
 #print axioms shortcut_refutes_then_agrees
 
 end AWM.Loop
-
-def main : IO Unit := IO.println AWM.Loop.certificate.compress

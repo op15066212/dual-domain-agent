@@ -1,6 +1,6 @@
 name = "dual-domain"
 version = "2.0.0"
-defaultTargets = ["AWM", "DualDomain", "AWMBridge", "AWMLoop"]
+defaultTargets = ["AWM", "DualDomain", "AWMBridge", "AWMLoop", "AWMProtocol"]
 
 [[lean_lib]]
 name = "DualDomain"
@@ -13,3 +13,6 @@ name = "AWMBridge"
 
 [[lean_lib]]
 name = "AWMLoop"
+
+[[lean_lib]]
+name = "AWMProtocol"

@@ -1,0 +1,238 @@
+{
+  "edges": [
+    {
+      "from": "commission",
+      "id": "readWish",
+      "purpose": "提出可撤回的理解",
+      "requires": "已记录原委托",
+      "to": "understand"
+    },
+    {
+      "from": "commission",
+      "id": "startObservation",
+      "purpose": "从显形域起步",
+      "requires": "已记录委托；试探获准",
+      "to": "observe"
+    },
+    {
+      "from": "understand",
+      "id": "hypothesize",
+      "purpose": "提出候选，不确认为事实",
+      "requires": "用解释区分原话与推断",
+      "to": "model"
+    },
+    {
+      "from": "model",
+      "id": "prepareProof",
+      "purpose": "得到条件结论，不认定现实符合",
+      "requires": "前提写明；推导已有核验",
+      "to": "prove"
+    },
+    {
+      "from": "observe",
+      "id": "tryArtifact",
+      "purpose": "动手试作并记录结果",
+      "requires": "试探获准且保留原题预算",
+      "to": "trial"
+    },
+    {
+      "from": "trial",
+      "id": "checkArtifact",
+      "purpose": "保留检查结果和适用范围",
+      "requires": "观测来源可追溯，已有独立核验",
+      "to": "check"
+    },
+    {
+      "from": "model",
+      "id": "testPrediction",
+      "purpose": "把事先预测交给试作",
+      "requires": "当版预测；试探获准且有预算",
+      "to": "trial"
+    },
+    {
+      "from": "trial",
+      "id": "returnCounter",
+      "purpose": "提出替代模型，不冒充已验证",
+      "requires": "当版同题的独验反例",
+      "to": "model"
+    },
+    {
+      "from": "prove",
+      "id": "useProof",
+      "purpose": "并列条件推导和实测结果",
+      "requires": "当版推导已核，且预测与观察同题",
+      "to": "compare"
+    },
+    {
+      "from": "check",
+      "id": "useCheck",
+      "purpose": "分开该次符合和该次否定",
+      "requires": "独验记录与当版预测同题",
+      "to": "compare"
+    },
+    {
+      "from": "compare",
+      "id": "inspectMismatch",
+      "purpose": "查测量、规则、适用范围；仅撤回失据结论",
+      "requires": "预测被反驳，或证据还不足",
+      "to": "diagnose"
+    },
+    {
+      "from": "compare",
+      "id": "finishViaComparison",
+      "purpose": "兑现原题；额外成果另验",
+      "requires": "当版同题符合，另有原题验收回执",
+      "to": "deliver"
+    },
+    {
+      "from": "diagnose",
+      "id": "documentReuse",
+      "purpose": "记录可复用的内容和边界",
+      "requires": "版本、范围、依赖匹配，且未退役",
+      "to": "reuse"
+    },
+    {
+      "from": "deliver",
+      "id": "assessGrowth",
+      "purpose": "只在实测范围报告成长",
+      "requires": "留出任务与旧任务在同口径、同预算复验",
+      "to": "grow"
+    },
+    {
+      "from": "diagnose",
+      "id": "reframe",
+      "purpose": "返回理解；修订模型不改委托",
+      "requires": "诊断有记录；无独验反例不升版",
+      "to": "understand"
+    },
+    {
+      "from": "grow",
+      "id": "retestTransfer",
+      "purpose": "换条件复验，不外推原结论",
+      "requires": "迁移条件已记录，试探获准且有预算",
+      "to": "observe"
+    },
+    {
+      "from": "observe",
+      "id": "directDelivery",
+      "purpose": "简单任务直接兑现，不强制建模",
+      "requires": "已有正确对象、当前版本的独立整体验收",
+      "to": "deliver"
+    }
+  ],
+  "history": [
+    {
+      "label": "独立验收",
+      "node": "deliver",
+      "version": "1.0"
+    },
+    {
+      "label": "理解可撤",
+      "node": "understand",
+      "version": "1.1"
+    },
+    {
+      "label": "前提审查",
+      "node": "model",
+      "version": "1.2"
+    },
+    {
+      "label": "三类修订",
+      "node": "diagnose",
+      "version": "1.3"
+    },
+    {
+      "label": "追溯方法",
+      "node": "reuse",
+      "version": "1.4"
+    },
+    {
+      "label": "支持关系",
+      "node": "diagnose",
+      "version": "1.5"
+    },
+    {
+      "label": "额外创造",
+      "node": "deliver",
+      "version": "1.6"
+    },
+    {
+      "label": "预算与退役",
+      "node": "reuse",
+      "version": "1.7"
+    },
+    {
+      "label": "成长检验",
+      "node": "grow",
+      "version": "1.8"
+    },
+    {
+      "label": "愿望与同题",
+      "node": "compare",
+      "version": "1.9"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "commission",
+      "label": "委托与珍视",
+      "note": "原话、授权、约束与原验收"
+    },
+    {
+      "id": "understand",
+      "label": "当前理解",
+      "note": "愿望可被发现；先审前提"
+    },
+    {
+      "id": "observe",
+      "label": "显形观察",
+      "note": "原件、困扰、过程与实际后果"
+    },
+    {
+      "id": "model",
+      "label": "候选模型",
+      "note": "共享规则；照做与代决反例"
+    },
+    {
+      "id": "trial",
+      "label": "试作与构造",
+      "note": "小样／区分试验；保留交付预算"
+    },
+    {
+      "id": "prove",
+      "label": "条件证明",
+      "note": "Lean 核对前提与后果"
+    },
+    {
+      "id": "check",
+      "label": "独立复验",
+      "note": "留出样本；核版本、对象、整体"
+    },
+    {
+      "id": "compare",
+      "label": "同题对照",
+      "note": "这次观测和预测对的是同一件事吗？"
+    },
+    {
+      "id": "diagnose",
+      "label": "诊断与撤回",
+      "note": "改做法、改判据或补证据"
+    },
+    {
+      "id": "deliver",
+      "label": "交付与创造",
+      "note": "原题独验；额外成果另验"
+    },
+    {
+      "id": "reuse",
+      "label": "追溯与复用",
+      "note": "依赖、适用范围、预算与退役"
+    },
+    {
+      "id": "grow",
+      "label": "跨域成长",
+      "note": "新任务改善，旧任务不退化"
+    }
+  ],
+  "version": "2.0"
+}

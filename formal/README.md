@@ -2,6 +2,8 @@
 
 在 `formal/` 运行 `lake build`。[`AWMLoop.lean`](AWMLoop.lean) 把不同版本、同题试探、独立观测、修订和实物交付接成一条可检查的链；`AWM.lean`、`AWMBridge.lean`、`DualDomain.lean` 提供局部定理和历史接口。旧模块的复用不构成第二核心理论；逐版见[继承账](../HISTORY.md)。
 
+[AWMProtocol.lean](AWMProtocol.lean) 定义 12 个节点、17 条转移及 1.0–1.9 的继承落点。模型内的动作只有移动当前节点、在试作入口扣除共享预算、在有当版同题反例时推进模型版本；不会自动执行现实动作或签发回执。`ExportAWM.lean` 生成网页协议和合成案例数据。根目录 `node examples/atlas.mjs --lean` 对照实际 Lean 输出、网页数据与 SVG 箭头。
+
 | 范围 | 形式化入口 | 不在证明之内 |
 |---|---|---|
 | 2.0 双域往返 | `AWM.Loop.trial_distinguishes`、`wrong_frame_is_untested`、`stale_prediction_cannot_revise`、`revision_preserves_promise`、`delivery_requires_current_independent_whole`、`revision_rejects_old_receipt` | 试验框是否标对、独立性和实物验收是否属实 |
@@ -16,3 +18,5 @@
 | 任意有限轨迹 | `AWM.unreachable_if_observation_differs`，以及三槽和合成账本两例 | 未建模动作、费用或隐蔽状态 |
 
 核心定理有公理输出。少特设、跨域稳定、高压缩；可重复检验、可形式验证、可修正，是比较模型的判据。形式验证核对明确前提下可陈述的结论；现实是否满足这些前提、试作是否有用、结果能否迁移，仍须独立复验。
+
+**验收边界。** 这里形式化的是明确的规则与可核验的证据关系，不是把整站叙述当作定理。网页的条件短句解释 Lean 的前提，不另外定义条件。口头意图如何发现、证据是否可信、授权是否真实、作品是否合意，以及跨域效果，仍要在任务现场独立检验。
