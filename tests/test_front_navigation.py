@@ -13,6 +13,18 @@ def read(name):
 
 
 class FrontNavigation(unittest.TestCase):
+    def test_reader_path_survives_generation(self):
+        page = site_files(ROOT)['index.html'].decode()
+        for fragment in ('map', 'principles', 'proof', 'history', '2.0'):
+            self.assertIn(f'href="#{fragment}"', page)
+            self.assertEqual(page.count(f'id="{fragment}"'), 1)
+        for target in ('steps', 'prev', 'next', 'enlarge', 'zoom-graph', 'editions'):
+            self.assertEqual(page.count(f'id="{target}"'), 1)
+        self.assertLess(page.index('class="primary"'), page.index('id="steps"'))
+        self.assertLess(page.index('id="steps"'), page.index('id="proof"'))
+        self.assertIn('class="return"', page)
+        for minor in range(10):
+            self.assertIn(f'href="#1.{minor}"', page)
     def test_programme_and_criteria_publish_with_the_prompt(self):
         version, body = release_input(read)
         self.assertEqual(body[:len(PLAIN)], PLAIN)
