@@ -15,6 +15,8 @@
 | 1.8 成长 | 保存过工具不等于换题能用 | 可比预算下检验旧任务和新任务；`Growth.accepted`、`growth_rejects_regression`。 |
 | 1.9 愿望与同题 | 照做可能失意，代决可能越权；交接不是续跑；开关通过不代表读者位置没丢 | 原话与珍视之物、两类反例、独验；`Handoff.recover_iff`、`distinguishing_trial`、`stale_or_wrong_artifact_rejected`。 |
 
+横向接线：[`AWMLoop.lean`](formal/AWMLoop.lean) 把这些接口使用时最容易混淆的四件事接在一起：同题、独验、当前版本与承诺不变。十项变更各有模型内见证，不表示这些历史功能或使用者体验已由内核逐项验证。
+
 旧版站点已退役；[交互式演化史](https://op15066212.github.io/dual-domain-agent/#1.0) 仍逐版保留原图和案例。同一站点只维护一个历史查看器，历史材料不自动成为现行规则。
 
 `AWM.Dual.evolution_retained` 核验十项已声明历史义务都有 2.0 模型内见证；它不证明历史叙述本身或实际部署已满足全部义务。

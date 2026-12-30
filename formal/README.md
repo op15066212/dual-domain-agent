@@ -1,9 +1,11 @@
 # 双域协同 2.0 · AWM 的 Lean 4 形式化
 
-`cd formal && lake build` 构建 `AWM.lean`、`AWMBridge.lean` 和复用的 `DualDomain.lean`。后者的定理作为 AWM 工程接口的可检验约束，不是并列核心理论。逐版追溯见[继承账](../HISTORY.md)。
+在 `formal/` 运行 `lake build`。[`AWMLoop.lean`](AWMLoop.lean) 把不同版本、同题试探、独立观测、修订和实物交付接成一条可检查的链；`AWM.lean`、`AWMBridge.lean`、`DualDomain.lean` 提供局部定理和历史接口。旧模块的复用不构成第二核心理论；逐版见[继承账](../HISTORY.md)。
 
 | 范围 | 形式化入口 | 不在证明之内 |
 |---|---|---|
+| 2.0 双域往返 | `AWM.Loop.trial_distinguishes`、`wrong_frame_is_untested`、`stale_prediction_cannot_revise`、`revision_preserves_promise`、`delivery_requires_current_independent_whole`、`revision_rejects_old_receipt` | 试验框是否标对、独立性和实物验收是否属实 |
+| 预算内捷径与网页 | `AWM.Loop.old_no_route`、`shortcut_within_budget`、`shortcut_refutes_then_agrees`、`discovery_replay_not_held_out`；根目录运行 `node examples/atlas.mjs --lean` 核对网页 JSON 与 Lean 输出 | 同一合成样本用于修正规则，不是留出验证；无跨域实测 |
 | 可说↔显形 | `Bridge.Fits`、`counterexample_refutes_fit`、`finite_replay_not_global`、`distinguishing_trial` | 外部观测真实性、好试验的自动生成 |
 | 压缩与跨域 | `insufficient_view`、`map_trace`、`transfer_invariant` | 状态映射和交换律在现实中是否成立 |
 | 原话、授权与交接 | `revisePromise`、`correction_needs_authority`、`Handoff.recover_iff` | 谁确实有权、更正文字是否真实 |

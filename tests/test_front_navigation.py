@@ -22,11 +22,16 @@ class FrontNavigation(unittest.TestCase):
         self.assertEqual(files['index.html'], files['v2-0.html'])
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
         self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
-                                     'graph.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt'})
+                                     'graph.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt',
+                                     'awm-certificate.json', 'proof-demo.mjs'})
         page = files['index.html'].decode()
         self.assertIn(f'<h1>{QUESTION}</h1>', page)
         self.assertLess(page.index(f'<h1>{QUESTION}</h1>'), page.index(PROGRAMME))
         self.assertIn('现实里却出现一条合法捷径', page)
+        self.assertIn('id="shortcut-certificate"', page)
+        self.assertIn("import './proof-demo.mjs'", page)
+        proof_data = files['awm-certificate.json'].decode()
+        self.assertIn('synthetic-budget-shortcut', proof_data)
         self.assertIn(PROGRAMME, page)
         self.assertIn(CRITERIA, page)
         self.assertIn('可说域', page)

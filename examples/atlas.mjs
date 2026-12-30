@@ -1,10 +1,24 @@
 // Re-render the actual site SVG and check linkable case steps.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {Script, runInNewContext} from 'node:vm';
 import {graph, nodes, walkthrough} from '../atlas/graph.mjs';
 
 const source = path => readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+const certificate = JSON.parse(source('../atlas/awm-certificate.json'));
+assert.deepEqual(certificate, {
+  budget: 1, case: 'synthetic-budget-shortcut', old: '该次否定', replayHeldOut: false, revision: 2,
+  unchecked: '未检验', updated: '该次符合',
+});
+if (process.argv.includes('--lean')) {
+  const trace = execFileSync('lake', ['env', 'lean', '--run', 'AWMLoop.lean'], {
+    cwd: new URL('../formal/', import.meta.url), encoding: 'utf8', timeout: 30000,
+  });
+  const rows = trace.split(/\r?\n/).filter(line => line.startsWith('{'));
+  assert.equal(rows.length, 1);
+  assert.deepEqual(JSON.parse(rows[0]), certificate, '网页数据必须与 Lean 的实际计算一致');
+}
 const labels = nodes.map(([name]) => name);
 assert.equal(new Set(labels).size, labels.length);
 assert.ok(labels.includes('当前理解') && labels.includes('显形观察'));

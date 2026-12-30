@@ -32,6 +32,7 @@ jobs:
           auto-config: false
           build: true
           use-mathlib-cache: false
+      - run: node examples/atlas.mjs --lean
       - run: python3 -B examples/audit.py
       - run: python3 -B -m unittest discover -s tests
       - if: github.event_name == 'push'

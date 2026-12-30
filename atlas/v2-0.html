@@ -69,6 +69,12 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
     <p>例如，Lean 证明「按这套规则，预算内无路可走」，后来现实里却出现一条合法捷径。应撤回的是「现实中无路可走」，不是那条有条件的证明。补上模型漏掉的规则，重新检验和证明；不靠忽略捷径来保住旧结论。</p>
     <p>可修正不是永远不敢下结论，而是每个结论都留有一条回到证据、找到错处、改得动的路。</p>
    </details>
+   <section aria-labelledby="shortcut-title">
+    <h2 id="shortcut-title">预算内出现捷径：同一案例，三种证据状态</h2>
+    <p>这是合成案例：预算是一次动作，目标是从 0 到 2。旧模型中每步只加 1；修订模型允许一次动作加 2。</p>
+    <p id="shortcut-certificate" aria-live="polite">旧规则下不可达；补入捷径后有一条预算内轨迹。打开 <a href="awm-certificate.json">Lean 计算结果</a>可核对该次对照。</p>
+    <p>「该次符合」不是独立的新样本，也不证明修订模型适用所有场景。</p>
+   </section>
    <section aria-labelledby="demo-title">
     <h2 id="demo-title">同样的总量，目标就一定可达吗？</h2>
     <p>一个三槽的合成案例：跟着节点走，看预测、实物和修订怎样相遇。</p>
@@ -104,6 +110,7 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
 <script type="module">
  import {graph, walkthrough} from './graph.mjs';
  import './history.mjs';
+ import './proof-demo.mjs';
 
  const art = document.querySelector('#art');
  const steps = document.querySelector('#steps');
