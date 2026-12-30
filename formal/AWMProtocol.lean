@@ -84,7 +84,7 @@ def Edge.view : Edge → EdgeView
   | .finishViaComparison => ⟨"finishViaComparison", .compare, .deliver, "当版同题符合，另有原题验收回执", "兑现原题；额外成果另验"⟩
   | .documentReuse => ⟨"documentReuse", .diagnose, .reuse, "版本、范围、依赖匹配；证据账支持，且未退役", "记录可复用的内容和边界"⟩
   | .assessGrowth => ⟨"assessGrowth", .deliver, .grow, "留出任务与旧任务在同口径、同预算复验", "只在实测范围报告成长"⟩
-  | .reframe => ⟨"reframe", .diagnose, .understand, "诊断有记录；无独验反例不升版", "撤回失效依赖再返回理解；模型修订不改委托"⟩
+  | .reframe => ⟨"reframe", .diagnose, .understand, "诊断有记录，升版需当前委托的独验反例", "撤回失效依赖再返回理解；模型修订不改委托"⟩
   | .retestTransfer => ⟨"retestTransfer", .grow, .observe, "迁移条件已记录，试探获准且有预算", "换条件复验，不外推原结论"⟩
   | .directDelivery => ⟨"directDelivery", .observe, .deliver, "已有正确对象、当前版本的独立整体验收", "简单任务直接兑现，不强制建模"⟩
 
@@ -122,12 +122,32 @@ structure Inputs where
   independentComparison : Bool
   revisionTested : Bool
 
+/-- Preserve exactly the distinctions observable by the specified interventions.
+No stochastic or open-world minimality is assumed. -/
+def Preserves {X I Y V : Type} (answer : X → I → Y) (view : X → V) : Prop :=
+  ∀ x y, view x = view y → ∀ i, answer x i = answer y i
+
+/-- The response profile is sufficient, and every sufficient view refines it. -/
+theorem profile_coarsest {X I Y V : Type} (answer : X → I → Y) (view : X → V) :
+    Preserves answer answer ∧
+    (Preserves answer view ↔ ∀ x y, view x = view y → answer x = answer y) := by
+  unfold Preserves
+  simp [funext_iff]
+
+/-- An observation certifies a label only against fixed external references. -/
+def Identifies {K R : Type} (reference : K → R) (observed : R) (key : K) : Prop :=
+  reference key = observed ∧ ∀ other, reference other = observed → other = key
+
+theorem unique_version {K R : Type} {refs : K → R} {record : R} {a b : K}
+    (first : Identifies refs record a) (second : Identifies refs record b) : a = b := by
+  exact second.2 a first.1
+
 def CanTry (s : State) (c : Inputs) : Prop :=
   c.trialAuthorized = true ∧ 0 < c.trialCost ∧ c.trialCost + s.reserve ≤ s.remaining
 
 def SameTrial (s : State) (c : Inputs) : Prop :=
   c.prediction.revision = s.work.revision ∧ c.prediction.frame = c.observation.frame ∧
-    c.observation.independentlyChecked = true
+    c.observation.independentlyChecked = true ∧ c.prediction.frame.subject = s.work.promise
 
 def CurrentCounter (s : State) (c : Inputs) : Prop :=
   c.prediction.revision = s.work.revision ∧
@@ -139,18 +159,24 @@ def guard : Edge → State → Inputs → Prop
   | .hypothesize, _, c => c.interpretationRecorded = true
   | .prepareProof, _, c => c.premisesExplicit = true ∧ c.derivationChecked = true
   | .tryArtifact, s, c => CanTry s c
-  | .checkArtifact, _, c => c.observationRecorded = true ∧ c.observation.independentlyChecked = true
-  | .testPrediction, s, c => c.prediction.revision = s.work.revision ∧ CanTry s c
-  | .returnCounter, s, c => CurrentCounter s c
+  | .checkArtifact, s, c => c.observationRecorded = true ∧
+      c.observation.independentlyChecked = true ∧ c.observation.frame.subject = s.work.promise
+  | .testPrediction, s, c =>
+      (c.prediction.revision = s.work.revision ∧ c.prediction.frame.subject = s.work.promise) ∧
+      CanTry s c
+  | .returnCounter, s, c => CurrentCounter s c ∧ c.prediction.frame.subject = s.work.promise
   | .useProof, s, c => c.premisesExplicit = true ∧ c.derivationChecked = true ∧ SameTrial s c
   | .useCheck, s, c => c.observationRecorded = true ∧ SameTrial s c
-  | .inspectMismatch, s, c => c.prediction.revision = s.work.revision ∧ AWM.Loop.compare c.prediction c.observation ≠ .agrees
+  | .inspectMismatch, s, c => c.prediction.revision = s.work.revision ∧
+      c.prediction.frame.subject = s.work.promise ∧
+      AWM.Loop.compare c.prediction c.observation ≠ .agrees
   | .finishViaComparison, s, c => SameTrial s c ∧ AWM.Loop.compare c.prediction c.observation = .agrees ∧ AWM.Loop.mayDeliver s.work c.receipt = true
   | .documentReuse, s, c | .reuseDelivered, s, c =>
       AWM.Dual.reusable c.reuseVersion c.reuseScope c.reuseDependencies c.retired = true ∧
       (s.ledger c.claimId).usable = true
   | .assessGrowth, _, c => AWM.Dual.warranted c.before c.after (c.independentComparison = true) (c.revisionTested = true)
-  | .reframe, _, c => c.diagnosisRecorded = true
+  | .reframe, s, c => c.diagnosisRecorded = true ∧
+      (CurrentCounter s c → c.prediction.frame.subject = s.work.promise)
   | .retestTransfer, s, c => c.transferRecorded = true ∧ CanTry s c
   | .directDelivery, s, c => AWM.Loop.mayDeliver s.work c.receipt = true
 
@@ -204,6 +230,16 @@ theorem revision_change_requires_live_counter {e s c t} (h : step e s c t)
           AWM.Loop.compare c.prediction c.observation = .refuted) := counter
       exact False.elim (changed (by simp [next, er, AWM.Loop.revise, fail]))
   · exact False.elim (changed (by simp [next, er]))
+
+/-- Local agreement on a frame alone does not bind it to the user's commission. -/
+theorem revision_bound_to_commission {e s c t} (h : step e s c t)
+    (changed : t.work.revision ≠ s.work.revision) :
+    c.prediction.frame.subject = s.work.promise ∧
+    c.observation.frame = c.prediction.frame ∧
+    c.observation.independentlyChecked = true ∧ c.prediction.answer ≠ c.observation.answer := by
+  obtain ⟨rfl, counter⟩ := revision_change_requires_live_counter h changed
+  obtain ⟨same, checked⟩ := (AWM.Loop.refuted_iff _ _).mp counter.2
+  exact ⟨h.2.1.2 counter, same.symm, checked⟩
 
 theorem delivery_edges_require_receipt {e s c t} (h : step e s c t)
     (done : t.focus = .deliver) : AWM.Loop.mayDeliver s.work c.receipt = true := by
@@ -317,6 +353,28 @@ theorem run_delivery_receipt_age {s m t trace e c}
     (delivery_edges_require_receipt last done)
   rw [valid.1]
   exact ⟨(run_preserves_boundaries h reserveFits).2.1, fun changed => changed⟩
+/-- A checked revision on either route forces a new whole-artifact receipt.
+The caller still has to establish the real identity and independence of inputs. -/
+theorem corrected_delivery {s a b m t initial suffix e c last finalInput}
+    (budget : s.reserve ≤ s.remaining)
+    (before : Run s initial a) (repair : step e a c b)
+    (changed : b.work.revision ≠ a.work.revision)
+    (after : Run b suffix m) (finish : step last m finalInput t) (done : t.focus = .deliver) :
+    c.observation.frame.subject = s.work.promise ∧
+    c.observation.independentlyChecked = true ∧
+    (b.ledger c.claimId).usable = false ∧
+    finalInput.receipt.subject = s.work.promise ∧ a.work.revision < finalInput.receipt.version ∧
+    finalInput.receipt.independent = true ∧ finalInput.receipt.wholeArtifact = true ∧
+    finalInput.receipt.evidenceLive = true := by
+  have pre := run_preserves_boundaries before budget
+  have post := run_preserves_boundaries after (step_cannot_replenish_budget repair pre.2.2.2.1).2.1
+  obtain ⟨subject, frame, checked, _⟩ := revision_bound_to_commission repair changed
+  have reject := revision_withdrawal_blocks_tested_claim repair changed
+  have valid := AWM.Loop.delivery_requires_current_independent_whole (delivery_edges_require_receipt finish done)
+  have strict := Nat.lt_of_le_of_ne (step_revision_nondecreasing repair) (Ne.symm changed)
+  rw [frame, subject, pre.1, valid.2.1, post.1, step_preserves_commission repair, pre.1, valid.1]
+  exact ⟨rfl, checked, reject, rfl, Nat.lt_of_lt_of_le strict post.2.1, valid.2.2⟩
+
 theorem diagram_closed (e : Edge) :
     e ∈ edges ∧ e.view.source ∈ nodes ∧ e.view.target ∈ nodes := by
   cases e <;> decide
@@ -368,6 +426,10 @@ def certificate : Json :=
 
 #print axioms step_preserves_commission
 #print axioms revision_change_requires_live_counter
+#print axioms revision_bound_to_commission
+#print axioms corrected_delivery
+#print axioms profile_coarsest
+#print axioms unique_version
 #print axioms delivery_edges_require_receipt
 #print axioms trial_edges_keep_reserve
 #print axioms step_cannot_replenish_budget

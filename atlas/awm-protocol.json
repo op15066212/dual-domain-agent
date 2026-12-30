@@ -102,7 +102,7 @@
       "from": "diagnose",
       "id": "reframe",
       "purpose": "撤回失效依赖再返回理解；模型修订不改委托",
-      "requires": "诊断有记录；无独验反例不升版",
+      "requires": "诊断有记录，升版需当前委托的独验反例",
       "to": "understand"
     },
     {

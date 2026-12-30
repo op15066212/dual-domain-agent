@@ -299,6 +299,23 @@ private def claim : AWM.Evidence.Claim :=
 private def start : State :=
   ⟨⟨.commission, ⟨7, 2⟩, 5, 2, fun id ↦ if id = 9 then claim else {}⟩, 4, [9], .working, [], [], []⟩
 
+private def diagnosed : AWM.Protocol.State := {start.core with focus := .diagnose}
+
+private def counterFor (subject : Nat) : Inputs :=
+  {inputs with
+    diagnosisRecorded := true
+    prediction := ⟨⟨subject, 0, 1⟩, 2, false⟩
+    observation := ⟨⟨subject, 0, 1⟩, true, true⟩}
+
+/-- Even independent observations can be about the wrong commission. -/
+theorem subject_swap :
+    CurrentCounter diagnosed (counterFor 9) ∧
+    ¬ guard .reframe diagnosed (counterFor 9) ∧
+    guard .reframe diagnosed (counterFor 7) ∧
+    (AWM.Protocol.next .reframe diagnosed (counterFor 7)).work.revision = 3 := by
+  unfold AWM.Protocol.guard CurrentCounter
+  decide
+
 private def checkpoint : Checkpoint := ⟨17, start.view⟩
 private def saved : State := {start with phase := .saved checkpoint}
 private def restored : State := {saved with phase := .recovered checkpoint}
@@ -419,6 +436,7 @@ def certificate : Json := Json.mkObj [
       "沿原成长边推进并登记对照编号" "growth_needs_comparable_live_data"]),
   ("cases", toJson Demo.cases)]
 
+#print axioms Demo.subject_swap
 #print axioms Demo.handoff_runs
 #print axioms Demo.withdrawn_rejected
 #print axioms Demo.replay_rejected
