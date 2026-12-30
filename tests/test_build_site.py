@@ -1,9 +1,10 @@
 """Exercise the actual Pages packaging entry used in CI."""
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from examples.build_site import build_site
+from examples.build_site import build_site, site_files
 from examples.check_copy import compare_copy
 from examples.release_input import release_input
 
@@ -11,6 +12,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class BuildSite(unittest.TestCase):
+    def test_lifecycle_and_coverage_are_present_without_javascript(self):
+        files = site_files(ROOT)
+        page = files['index.html'].decode()
+        lifecycle = json.loads(files['awm-lifecycle.json'])
+        for row in lifecycle['transitions']:
+            with self.subTest(transition=row['id']):
+                self.assertIn(f'data-lifecycle="{row["id"]}"', page)
+                self.assertIn(row['verification'], page)
+        for case in lifecycle['cases']:
+            verdict = '允许' if case['accepted'] else '拒绝'
+            with self.subTest(case=case['id']):
+                self.assertIn(f'<strong>{case["label"]}</strong>：{verdict}', page)
+        self.assertIn('id="coverage-details"', page)
+        self.assertIn('泛化到任意多个候选', page)
+        self.assertIn('外部前提', page)
+
     def test_online_prompt_matches_the_approved_copyable_body(self):
         with TemporaryDirectory() as directory:
             site = Path(directory) / 'site'

@@ -10,7 +10,7 @@ else:
     from release_input import release_input
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('v2-0.html', 'v2-0.svg', 'graph.mjs', 'case-walkthrough.mjs', 'proof-demo.mjs', 'awm-certificate.json', 'awm-protocol.json', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt')
+ASSETS = ('v2-0.html', 'v2-0.svg', 'graph.mjs', 'case-walkthrough.mjs', 'proof-demo.mjs', 'awm-certificate.json', 'awm-protocol.json', 'awm-lifecycle.json', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt')
 
 
 def include(page: str, key: str, data: str) -> str:
@@ -23,9 +23,10 @@ def include(page: str, key: str, data: str) -> str:
     return left + start + data + end + right
 
 
-def protocol_markup(data: bytes) -> str:
+def protocol_markup(data: bytes, lifecycle_data: bytes) -> str:
     try:
         protocol = json.loads(data)
+        lifecycle = json.loads(lifecycle_data)
     except (ValueError, UnicodeError) as exc:
         raise ValueError('无法读取 Lean 导出的图谱数据') from exc
     labels = {node['id']: node['label'] for node in protocol['nodes']}
@@ -46,7 +47,32 @@ def protocol_markup(data: bytes) -> str:
         (row['label'], '允许复用' if row['usable'] else '暂不能复用')
         for row in protocol['evidenceDemo']
     ))
-    return transitions + history + demo
+    arrows = '<h2>工作状态：交接、撤回、分账与成长</h2><ol>' + ''.join(
+        f'<li data-lifecycle="{escape(row["id"])}"><strong>{escape(row["from"])} → {escape(row["to"])}</strong>：'
+        f'{escape(row["requires"])}。{escape(row["update"])}。'
+        f'核验：<code>{escape(row["verification"])}</code>。</li>'
+        for row in lifecycle['transitions']) + '</ol>'
+    cases = section('交接与成长正反例（Lean 合成案例）', (
+        (row['label'], '允许' if row['accepted'] else '拒绝') for row in lifecycle['cases']
+    ))
+    return transitions + arrows + history + demo + cases
+
+
+def coverage_markup(source: str) -> str:
+    _, marker, tables = source.partition('## 主流程对照\n')
+    if not marker:
+        raise ValueError('缺少主流程覆盖表')
+    table, _, _ = tables.partition('## 十版继承')
+    labels = ('状态', '定义或命题', '状态、转移和数据', '入口和例子', '外部前提或最小补验')
+    statuses = ('已接入', '已有独立定理但未接入', '外部前提', '缺口')
+    rows = [line.strip('|').split('|') for line in table.splitlines() if line.startswith('|')][2:]
+    if not rows or any(len(row) != 6 or row[1].strip() not in statuses for row in rows):
+        raise ValueError('主流程覆盖表须包含六列和有效状态')
+    return '<dl>' + ''.join(
+        f'<dt><strong>{escape(row[0].strip())}</strong></dt><dd><ul>' + ''.join(
+            f'<li>{label}：{escape(cell.strip())}</li>' for label, cell in zip(labels, row[1:], strict=True)
+        ) + '</ul></dd>' for row in rows
+    ) + '</dl>'
 
 
 def site_files(root: Path) -> dict[str, bytes]:
@@ -58,7 +84,8 @@ def site_files(root: Path) -> dict[str, bytes]:
     files = {name: (root / 'atlas' / name).read_bytes() for name in ASSETS}
     name = f'v{edition}.html'
     page = include(files[name].decode('utf8'), 'diagram', files[f'v{edition}.svg'].decode('utf8').strip())
-    page = include(page, 'protocol', protocol_markup(files['awm-protocol.json']))
+    page = include(page, 'protocol', protocol_markup(files['awm-protocol.json'], files['awm-lifecycle.json']))
+    page = include(page, 'coverage', coverage_markup(read('COVERAGE.md')))
     files[name] = files['index.html'] = page.encode('utf8')
     files[f'prompt-{edition}.txt'] = (body.strip() + '\n').encode('utf8')
     return files

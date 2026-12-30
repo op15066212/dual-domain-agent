@@ -8,6 +8,17 @@ import {graph, nodes, walkthrough, transitions, inheritance} from '../atlas/grap
 const source = path => readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const certificate = JSON.parse(source('../atlas/awm-certificate.json'));
 const protocol = JSON.parse(source('../atlas/awm-protocol.json'));
+const lifecycle = JSON.parse(source('../atlas/awm-lifecycle.json'));
+const lifecycleText = lifecycle.transitions.map(row =>
+  '- **' + row.from + ' → ' + row.to + '**：' + row.requires + '。' + row.update
+    + '。核验：' + String.fromCharCode(96) + row.verification + String.fromCharCode(96) + '。'
+).join('\n');
+for (const file of ['../FLOW.md', '../PROMPT.md']) {
+  const block = source(file).match(/^### 暂停、续跑与分账\n\n((?:- [^\n]+\n)+)/m);
+  assert.equal(block?.[1].trimEnd(), lifecycleText, file + ' 的生命周期条款须与 Lean 导出一致');
+}
+assert.deepEqual(lifecycle.cases.map(row => row.accepted),
+  [true, false, false, false, false, false, false, true, false, false, false, false]);
 assert.deepEqual(certificate, {
   budget: 1, case: 'synthetic-budget-shortcut', old: '该次否定', replayHeldOut: false, revision: 2,
   unchecked: '未检验', updated: '该次符合',
@@ -18,7 +29,7 @@ if (process.argv.includes('--lean')) {
   });
   const rows = trace.split(/\r?\n/).filter(line => line.startsWith('{'));
   assert.equal(rows.length, 1);
-  assert.deepEqual(JSON.parse(rows[0]), {case:certificate, protocol}, '网页数据必须与 Lean 的实际计算一致');
+  assert.deepEqual(JSON.parse(rows[0]), {case:certificate, protocol, lifecycle}, '网页数据必须与 Lean 的实际计算一致');
 }
 const labels = nodes.map(([name]) => name);
 assert.equal(new Set(labels).size, labels.length);

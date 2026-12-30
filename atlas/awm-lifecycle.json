@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "id": "current",
+      "label": "当前检查点"
+    },
+    {
+      "accepted": false,
+      "id": "wrong-subject",
+      "label": "错对象"
+    },
+    {
+      "accepted": false,
+      "id": "wrong-scope",
+      "label": "错授权范围"
+    },
+    {
+      "accepted": false,
+      "id": "stale-version",
+      "label": "旧版本"
+    },
+    {
+      "accepted": false,
+      "id": "withdrawn",
+      "label": "证据已撤回"
+    },
+    {
+      "accepted": false,
+      "id": "replay",
+      "label": "重复执行"
+    },
+    {
+      "accepted": false,
+      "id": "replenished",
+      "label": "填回预算"
+    },
+    {
+      "accepted": true,
+      "id": "growth-comparable",
+      "label": "同条件且留出任务改善"
+    },
+    {
+      "accepted": false,
+      "id": "growth-different-budget",
+      "label": "对照预算不同"
+    },
+    {
+      "accepted": false,
+      "id": "growth-stale-evidence",
+      "label": "对照证据失效"
+    },
+    {
+      "accepted": false,
+      "id": "growth-only-compression",
+      "label": "只有规则简化，留出任务没改善"
+    },
+    {
+      "accepted": false,
+      "id": "growth-reused-training",
+      "label": "拿旧题当留出题"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "工作中",
+      "id": "save",
+      "requires": "同委托、授权、版本、位置、证据代次及预算；证据有效、票据未用",
+      "to": "已保存",
+      "update": "冻结检查点，不推进业务状态",
+      "verification": "Step.save"
+    },
+    {
+      "from": "已保存",
+      "id": "restore",
+      "requires": "检查点确由本次保存；当前状态与凭据一致，证据有效、票据未用",
+      "to": "已恢复",
+      "update": "进入已恢复，不推进业务状态",
+      "verification": "recoverCheck_iff"
+    },
+    {
+      "from": "已恢复",
+      "id": "resume",
+      "requires": "再核对检查点，下一条业务边本身也须满足守卫",
+      "to": "工作中",
+      "update": "执行一条原图谱转移并消耗票据",
+      "verification": "resume_consumes_ticket"
+    },
+    {
+      "from": "任一阶段",
+      "id": "withdraw",
+      "requires": "记录受影响的依赖键",
+      "to": "原阶段",
+      "update": "只更新证据账；旧检查点不能代替复验",
+      "verification": "Demo.withdrawn_rejected"
+    },
+    {
+      "from": "工作中",
+      "id": "extra",
+      "requires": "授权范围相同、正成本不侵占保留额、对象与原委托不同，且未重复对象或同问题、条件、预期差异的试探；成功需自己的当前回执",
+      "to": "工作中",
+      "update": "成功或失败都扣共享预算；不改原任务版本或当前节点",
+      "verification": "extra_keeps_main_work"
+    },
+    {
+      "from": "交付与创造",
+      "id": "growth",
+      "requires": "同条件、同题组、同预算；当前候选版与独立有效对照相连；旧能力不退化，另一个留出题组实测改善",
+      "to": "跨域成长",
+      "update": "沿原成长边推进并登记对照编号",
+      "verification": "growth_needs_comparable_live_data"
+    }
+  ]
+}

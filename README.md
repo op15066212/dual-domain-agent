@@ -14,7 +14,7 @@
 
 **AWM（Algebraic World Model，代数世界模型）是双域协同 2.0 的唯一核心理论。** 双域不是两个串行部门。**可说域**让理解、约束、模型和预测可被反驳；**显形域**让作品、行动、体验和后果可被观察。模型指导下一次试作，实际结果反过来修正模型。两边都能起步、探索、验证和创造。
 
-- [工作契约](FLOW.md) · [自用提示词](PROMPT.md) · [完整示例](guide.md)
+- [工作契约](FLOW.md) · [自用提示词](PROMPT.md) · [覆盖与边界](COVERAGE.md) · [完整示例](guide.md)
 - [证据结构](MODELS.md) · [决定性区别](REVIEW-RELATIONS.md) · [验收与边界](review.md)
 - [Lean 4](formal/) · [1.0–1.9 继承账](HISTORY.md) · [AWM 论文](https://arxiv.org/abs/2610.40503v2)
 
