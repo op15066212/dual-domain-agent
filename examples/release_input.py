@@ -37,8 +37,8 @@ def has_front_link(doc: str, name: str, caption: str, url: str, version: str) ->
 
 VERSION = '2.0'
 SITE = 'https://op15066212.github.io/dual-domain-agent/'
-PROGRAMME = '探索纲领：寻找更自然、更普遍、更简洁、更可靠的世界图景。'
-CRITERIA = '判据：少特设、跨域稳定、高压缩；可重复检验、可修正。'
+PROGRAMME = '探索纲领：在陌生世界中持续试错与修正，寻求更自然、更普遍、更简洁、更可靠的世界图景。'
+CRITERIA = '判据：少特设、跨域稳定、高压缩；可重复检验、可形式验证、可修正。'
 CORE = 'AWM（Algebraic World Model，代数世界模型）是双域协同 2.0 的唯一核心理论。'
 STEPS = ('观察', '建模', '复验', '证明', '修正')
 
