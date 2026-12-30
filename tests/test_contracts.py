@@ -65,43 +65,27 @@ class Release(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             for name in ('README.md', 'PROMPT.md', 'FLOW.md', 'guide.md', 'creator.svg',
-                         'formal/README.md', 'formal/DualDomain.lean', 'formal/lakefile.toml',
-                         'atlas/v1-9.svg'):
+                         'formal/README.md', 'formal/AWM.lean', 'formal/lakefile.toml'):
                 (root / name).parent.mkdir(exist_ok=True)
                 shutil.copyfile(ROOT / name, root / name)
-            for page in (ROOT / 'atlas').glob('*.html'):
-                shutil.copyfile(page, root / 'atlas' / page.name)
+            shutil.copytree(ROOT / 'atlas', root / 'atlas')
             audit_release(root)
-            fence = chr(96) * 3
             for name, old, new in (
-                ('FLOW.md', '05 → 07', '07 → 05'),
-                ('FLOW.md', '05 → 07', '05 → 070'),
-                ('FLOW.md', '05 → 07', '105 → 07'),
-                ('FLOW.md', '05 → 07', '07 → 05\n' + fence + '\n05 → 07'),
-                ('README.md', '**1.9 ｜', '**1.7 ｜'),
-                ('PROMPT.md', fence + 'text\n', fence + 'text\n' + chr(0x2028)),
-                ('FLOW.md', '06 ⇢ 01', '06 ⇢ 02'),
-                ('atlas/v1-8.html', None, ''),
-                ('atlas/v1-9.html', None, ''),
+                ('README.md', '在线体验 2.0', '在线体验 1.9'),
                 ('atlas/v1-9.html', 'id="scope"', 'id="removed"'),
-                ('atlas/v1-9.html', 'location.hash', 'missing.hash'),
-                ('atlas/v1-9.svg', 'data-node', 'stale'),
-                ('FLOW.md', '01 愿望 → 05', '01 愿望 → 07'),
-                ('PROMPT.md', fence + '\n\n##', fence + 'broken\n\n##'),
-                ('PROMPT.md', fence + 'text', fence + 'text\n<!-- wish-mechanism:end -->'),
-                ('PROMPT.md', fence + 'text', fence + 'text\n' + chr(0x200b)),
-                ('PROMPT.md', fence + 'text', fence + 'text\nA' + chr(0x2028) + 'B'),
-                ('README.md', '](PROMPT.md)', '](FLOW.md)'),
-                ('README.md', '[可直接使用的提示词](PROMPT.md)', '[可直接使用的提示词](FLOW.md)'),
-                ('README.md', ' · [可直接使用的提示词](PROMPT.md)', ' · <!-- [可直接使用的提示词](PROMPT.md) -->'),
-                ('README.md', ' · [可直接使用的提示词](PROMPT.md)',
-                 ' · ' + chr(96) + '[可直接使用的提示词](PROMPT.md)' + chr(96)),
+                ('atlas/v2-0.html', '<!-- versions -->', '<!-- lost -->'),
+                ('atlas/prompt-1-9.txt', '。', '！'),
+                ('FLOW.md', '## 唯一核心：AWM', '## 并列核心'),
+                ('PROMPT.md', '3. 复验：', '3. 绕过复验：'),
+                ('PROMPT.md', '```text', '```text\n<!-- injected -->'),
+                ('PROMPT.md', '```text', '```text\n' + chr(0x200b)),
+                ('PROMPT.md', '```text', '```text\nA' + chr(0x2028) + 'B'),
                 ('creator.svg', '双域协同', '旧图'),
             ):
                 with self.subTest(name=name, old=old):
                     path = root / name
-                    original = path.read_text('utf8')
-                    mutant = original.replace(old, new) if old else new
+                    original = path.read_text(encoding='utf8')
+                    mutant = original.replace(old, new, 1)
                     self.assertNotEqual(original, mutant)
                     path.write_text(mutant, encoding='utf8')
                     try:

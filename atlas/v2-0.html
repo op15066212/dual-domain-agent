@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="双域协同 2.0：以代数世界模型 AWM 为唯一核心，连接探索与交付。">
+<title>双域协同 2.0 · AWM</title>
+<style>:root{color-scheme:light;--paper:#f6f3ec;--ink:#162522;--muted:#3f5650;--accent:#005746;--line:#c3d0c7;--panel:#fffdf8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 system-ui,sans-serif}header,main,footer{width:min(69rem,100% - 2.5rem);margin:auto}header{padding-top:1rem}nav{display:flex;flex-wrap:wrap;gap:.45rem;border-bottom:1px solid var(--line);padding-bottom:1rem}nav a{padding:.18rem .56rem;border-radius:.35rem}nav a[aria-current=page]{color:#fff;background:var(--accent);font-weight:700;text-decoration:none}a{color:var(--accent);text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #b4491a;outline-offset:3px}.hero{padding:clamp(2rem,8vw,6rem) 0 2.5rem}.tag,.eyebrow{letter-spacing:.12em;color:var(--accent);font-weight:700}.hero h1{font-size:clamp(2.65rem,7vw,5.6rem);letter-spacing:-.055em;line-height:1.09;margin:.3em 0}.hero p,section>p{max-width:40rem}.hero .lead{font-size:clamp(1.2rem,3vw,1.7rem);margin:.4em 0}.muted{color:var(--muted)}.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}.button{border:1px solid var(--accent);padding:.55rem .8rem;border-radius:.4rem;display:inline-block}.button.primary{background:var(--accent);color:#fff}section{border-top:1px solid var(--line);padding:1.8rem 0}h2,h3{line-height:1.36}.steps,.domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.85rem}.steps{padding:0;list-style:none}.steps li,.card,details{background:var(--panel);border:1px solid var(--line);border-radius:.65rem;padding:1rem}.steps h3,.card h3{margin:0 0 .35rem}.steps p,.card p{margin:0}.example{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.85rem}.example p{margin:.5rem 0 0}summary{cursor:pointer;font-weight:700}footer{padding:1rem 0 2.5rem;border-top:1px solid var(--line)}.skip{position:absolute;left:1rem;top:1rem;background:var(--panel);padding:.5rem;transform:translateY(-200%)}.skip:focus{transform:none}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><!-- versions --></header>
+<main id="main">
+  <div class="hero">
+    <p class="tag">代数世界模型 · 唯一核心理论</p>
+    <h1>双域协同 2.0</h1>
+    <p class="lead">寻找更自然、更普遍、更简洁、更可靠的世界图景。</p>
+    <p class="muted">少特设、跨域稳定、高压缩；可重复检验、可修正。</p>
+    <p>让世界检验模型，让 Lean 检验推理。先用共享规则解释观察，再用反例决定该保留什么、撤回什么。</p>
+    <div class="actions"><a class="button primary" href="prompt-2-0.txt">取用 2.0 提示词</a><a class="button" href="https://github.com/op15066212/dual-domain-agent/blob/main/FLOW.md">阅读工作契约</a></div>
+  </div>
+  <section aria-labelledby="loop"><p class="eyebrow">01 / 方法</p><h2 id="loop">一个可重复的探索循环</h2>
+    <ol class="steps" role="list">
+      <li><h3>01 观察</h3><p>记录输入、条件、行动和结果，分开事实与猜想。</p></li>
+      <li><h3>02 建模</h3><p>尽量少用特设；保留会导致不同决定的候选。</p></li>
+      <li><h3>03 复验</h3><p>用新案例和反例区分候选。换领域时再验关系。</p></li>
+      <li><h3>04 证明</h3><p>证明结论如何依赖前提，不替现实前提背书。</p></li>
+      <li><h3>05 修正</h3><p>撤回失据分支，保留独立结论，再跑反例和回归。</p></li>
+    </ol>
+  </section>
+  <section aria-labelledby="demo"><p class="eyebrow">02 / 可复验小例</p><h2 id="demo">同样的总量，不同的可达性</h2>
+    <p>初始状态是 <code>(1, 0, 0)</code>，唯一动作是交换前两槽。总量为 1 只是必要条件；右槽不变才区分下面两个目标。</p>
+    <div class="example"><article class="card"><h3><code>(0, 1, 0)</code>：可达</h3><p>只需交换一次。</p></article><article class="card"><h3><code>(0, 0, 1)</code>：不可达</h3><p>右槽一直为 0；对所有模型内动作序列成立。</p></article></div>
+    <details><summary>新观察：有一种动作能增加总数，怎样修正？</summary><p>撤回总量守恒及依赖它的判断。如果新动作确实只在左槽增加数量，右槽不变的结论仍适用。对真实环境而言，新动作的条件仍须独立复验。</p></details>
+    <p><a href="https://github.com/op15066212/dual-domain-agent/blob/main/formal/AWM.lean">Lean 证明</a> · <a href="https://github.com/op15066212/dual-domain-agent/blob/main/examples/awm.py">可运行例子</a>。这是合成示例，不是跨域实证。</p>
+  </section>
+  <section aria-labelledby="domains"><p class="eyebrow">03 / 职责</p><h2 id="domains">两个领域，一套理论</h2>
+    <div class="domains"><article class="card"><h3>探索域</h3><p>找规则、提出预测、复验和修订模型。</p></article><article class="card"><h3>交付域</h3><p>在授权范围内执行，按原目标验实际结果。局部受阻不挡独立工作。</p></article></div>
+  </section>
+</main>
+<footer><a href="v1-9.html">回看 1.9</a> · <a href="https://arxiv.org/abs/2610.40503v2">AWM 论文</a> · <a href="https://github.com/op15066212/dual-domain-agent">项目源码</a></footer>
+</body>
+</html>

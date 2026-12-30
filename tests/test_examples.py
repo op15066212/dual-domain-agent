@@ -77,10 +77,10 @@ class Examples(unittest.TestCase):
             root = Path(temp).resolve()
             atlas = root / 'atlas'
             atlas.mkdir()
-            last = VERSIONS[-1].replace('.', '-')
+            last = '1-9'
             source = atlas / f'v{last}.html'
             source.write_bytes((ROOT / 'atlas' / source.name).read_bytes())
-            archive = atlas / 'v1-9.svg'
+            archive = atlas / 'v2-0.svg'
             archive.write_bytes((ROOT / 'atlas' / archive.name).read_bytes())
             victim = root / 'retain.html'
             victim.write_bytes(b'independent user contents')

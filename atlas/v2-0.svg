@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-labelledby="title desc">
+<title id="title">双域协同 2.0 · AWM</title><desc id="desc">观察、建模、复验、证明、修正。探索域提炼和修正模型，交付域以原目标检验真实产物。</desc>
+<rect width="920" height="320" rx="18" fill="#f6f3ec"/>
+<g font-family="system-ui,sans-serif" fill="#162522">
+<text x="42" y="65" font-size="36" font-weight="700">双域协同 2.0 · AWM</text>
+<text x="42" y="104" font-size="21">先让世界检验模型，再让证明检验推理</text>
+<path d="M50 180 H870" stroke="#005746" stroke-width="2"/>
+<g font-size="22" font-weight="700" text-anchor="middle"><text x="115" y="165">观察</text><text x="287" y="165">建模</text><text x="460" y="165">复验</text><text x="632" y="165">证明</text><text x="805" y="165">修正</text></g>
+<text x="42" y="240" font-size="20">探索域：发现、比较、修正模型</text><text x="470" y="240" font-size="20">交付域：按原目标验实际结果</text>
+<text x="42" y="283" font-size="16">少特设、跨域稳定、高压缩；可重复检验、可修正。</text>
+</g></svg>

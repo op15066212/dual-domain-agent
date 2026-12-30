@@ -49,8 +49,8 @@ class BuildSite(unittest.TestCase):
             root = Path(directory)
             original = (ROOT / 'PROMPT.md').read_text(encoding='utf8')
             (root / 'PROMPT.md').write_text(
-                original.replace('受阻即换可验证路径，继续交付。', '', 1), encoding='utf8'
+                original.replace('3. 复验：', '3. 略过：', 1), encoding='utf8'
             )
-            with self.assertRaisesRegex(ValueError, '内容与已核准'):
+            with self.assertRaisesRegex(ValueError, 'AWM 循环'):
                 build_site(root, root / 'site')
             self.assertFalse((root / 'site').exists())

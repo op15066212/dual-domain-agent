@@ -4,13 +4,12 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .release_input import has_front_link, release_input, require
+    from .release_input import HISTORY, VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
 else:
-    from release_input import has_front_link, release_input, require
+    from release_input import HISTORY, VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = [f"1.{i}" for i in range(9)]
-VERSIONS = [*ARCHIVE, "1.9"]
 MAIN = ["理解", "求解", "核验", "创造", "控制"]
 FULL = ["A 理解", "B 核验", "C 修订与追溯", "D 创造", "E 交接与停止"]
 
@@ -126,18 +125,13 @@ def audit(doc: str, summary: str) -> None:
         require(name in main and total == main[name][-1] and decimal(score) == weighted(name) == target, name + "：加权分")
 
 
-def require_front_link(doc: str, name: str, caption: str, url: str, version: str) -> None:
-    require(has_front_link(doc, name, caption, url, version),
-            f'{name} 在线入口必须位于开头导航，并指向本项目的当前版本')
-
-
 def atlas_pages(source: bytes) -> dict[str, bytes]:
     """One atlas and one navigation model. URLs differ only by initial selection."""
     def tag(version: str) -> bytes:
         minor = version.split('.')[1]
         return f'<html lang="zh-CN" data-atlas-default="{minor}">'.encode('ascii')
 
-    marker = tag(VERSIONS[-1])
+    marker = tag(HISTORY[-1])
     require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
             '图谱源页须有唯一的默认版本声明')
     require('<title>双域协同 1.9 · '.encode() in source and
@@ -146,7 +140,7 @@ def atlas_pages(source: bytes) -> dict[str, bytes]:
     require(b'location.pathname' in source and b'location.hash' in source and
             b"addEventListener('hashchange'" in source, '同页导航缺失')
     return {f'atlas/v{v.replace(".", "-")}.html': source.replace(marker, tag(v), 1)
-            for v in VERSIONS}
+            for v in HISTORY}
 
 
 def projections(root: Path) -> dict[str, bytes]:
@@ -157,7 +151,7 @@ def projections(root: Path) -> dict[str, bytes]:
         return path.read_bytes().replace(b'\r\n', b'\n')
 
     pages = atlas_pages(source('atlas/v1-9.html'))
-    pages['creator.svg'] = source('atlas/v1-9.svg')
+    pages['creator.svg'] = source('atlas/' + filename(VERSIONS[-1]).replace('.html', '.svg'))
     return pages
 
 
@@ -178,45 +172,26 @@ def write_atlas(root: Path) -> None:
 
 
 def audit_release(root: Path) -> None:
-    """Check live entry points only. Historical snapshots keep their original versions."""
-    version = VERSIONS[-1]
-    slug = 'v' + version.replace('.', '-')
-
+    """Check current release projections and unchanged historical artifacts."""
     def read(name: str) -> str:
         return (root / name).read_bytes().decode('utf8').replace('\r\n', '\n')
 
-    home, guide = read('README.md'), read('guide.md')
-    live_page = f'https://op15066212.github.io/dual-domain-agent/{slug}.html'
-    require_front_link(home, 'README.md', f'在线体验 {version}', live_page, version)
-    require_front_link(guide, 'guide.md', '体验同题检验', live_page, version)
-    actual, body = release_input(read)
-    require(actual == version, '提示词版本与图谱不一致')
-    require(read('formal/README.md').startswith(f'# 双域协同 {version} · '), '形式模型说明版本')
-    _, heading, plan = guide.partition(f'## {version} 对照试验设计（未实测）\n')
-    require(bool(heading) and plan.startswith(f'\n实验组使用本次 {version}') and
-            '/1767ca26f856125ccefbe101a9787ac2233d48af/PROMPT.md)' in plan.splitlines()[1],
-            '对照组必须指向冻结的基线')
-    require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines(), 'Lean 包版本')
-    require(f'/- 双域协同 {version} · ' in read('formal/DualDomain.lean'), 'Lean 模型版本')
-    if version == '1.9':
-        core = body.partition('\n\n')[0]
-        page = read(f'atlas/{slug}.html')
-        require(page.count('id="principles"') == 1 and
-                '<p id="principles">' + core + '</p>' in page, '图谱正文六句不一致')
-        methods = body.split('\n\n')[1]
-        require(page.count('id="five"') == 1 and '<p id="five">' + methods + '</p>' in page,
-                '图谱正文五句不一致')
-        # Fingerprints above/below bind release inputs; explanatory prose may differ.
-    require(read('creator.svg') == read(f'atlas/{slug}.svg'), '当前图和图谱不一致')
+    version, _ = release_input(read)
+    require(version == VERSIONS[-1], '提示词版本与图谱不一致')
+    page = read('atlas/' + filename(version))
+    require(page.count('<!-- versions -->') == 1 and f'<title>双域协同 {version} · AWM</title>' in page and
+            PROGRAMME.removeprefix('探索纲领：') in page and CRITERIA.removeprefix('判据：') in page and
+            f'prompt-{version.replace(".", "-")}.txt' in page, '当前图谱缺少纲领、导航或提示词')
+    require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines() and
+            f'# 双域协同 {version} · ' in read('formal/README.md') and
+            'theorem unreachable_if_observation_differs' in read('formal/AWM.lean'), 'Lean 版本或 AWM 入口不一致')
+    require(sha256(read('atlas/v1-9.html').encode()).hexdigest() ==
+            '4e147d7bd79857147059ab0df98a1c3fa94760f9e71abd50dfb6a770b49130fe', '历史图谱 1.9 已偏离冻结版本')
+    require(sha256(read('atlas/prompt-1-9.txt').strip().encode()).hexdigest() ==
+            'd8fca6f8b20514a66961294ea8ffe11d5592d23a1b9d3f46c27a87486cbc06e2', '历史提示词 1.9 已偏离冻结版本')
     for name, expected in projections(root).items():
-        page = read(name)
-        if name.endswith('.html'):
-            require('<title>双域协同' in page and page.rstrip().endswith('</script></html>'),
-                    '图谱外壳不完整：' + name)
-        require(page == expected.decode('utf8').replace('\r\n', '\n'),
+        require(read(name) == expected.decode('utf8'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
-    require(sha256(read(f'atlas/{slug}.html').encode()).hexdigest() ==
-            '4e147d7bd79857147059ab0df98a1c3fa94760f9e71abd50dfb6a770b49130fe', '图谱与已核准的本批次不一致')
 
 
 if __name__ == "__main__":

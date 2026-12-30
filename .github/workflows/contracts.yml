@@ -11,7 +11,7 @@ permissions:
 jobs:
   contracts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       # actions/checkout v7.0.1 (MIT)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -26,6 +26,13 @@ jobs:
           node-version: '26.15.1'
           package-manager-cache: false
       - run: node examples/atlas.mjs
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          lake-package-directory: formal
+          auto-config: false
+          build: true
+          use-mathlib-cache: false
+      - run: python3 -B examples/audit.py
       - run: python3 -B -m unittest discover -s tests
       - if: github.event_name == 'push'
         name: 生成已核验的图谱与纯文本提示词
