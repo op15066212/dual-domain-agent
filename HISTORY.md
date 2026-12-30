@@ -15,6 +15,8 @@
 | 1.8 成长 | 保存过工具不等于换题能用 | 可比预算下检验旧任务和新任务；`Growth.accepted`、`growth_rejects_regression`。 |
 | 1.9 愿望与同题 | 照做可能失意，代决可能越权；交接不是续跑；开关通过不代表读者位置没丢 | 原话与珍视之物、两类反例、独验；`Handoff.recover_iff`、`distinguishing_trial`、`stale_or_wrong_artifact_rejected`。 |
 
-旧图档与多份 1.x 页面从当前站点删除，原始版本仍可由 Git 回到。不改写历史，不删除作为证据使用的引用资料。
+旧版站点已退役；[交互式演化史](https://op15066212.github.io/dual-domain-agent/#1.0) 仍逐版保留原图和案例。同一站点只维护一个历史查看器，历史材料不自动成为现行规则。
+
+`AWM.Dual.evolution_retained` 核验十项已声明历史义务都有 2.0 模型内见证；它不证明历史叙述本身或实际部署已满足全部义务。
 
 旧文原件：[1.0](https://github.com/op15066212/dual-domain-agent/tree/v1.0) · [1.5 长版说明](https://github.com/op15066212/dual-domain-agent/blob/d5081280403ae78513e241ec6ea28ca239e8f3c3/README-1.5.md) · [1.8](https://github.com/op15066212/dual-domain-agent/tree/v1.8) · [1.9 原提示词](https://github.com/op15066212/dual-domain-agent/blob/8f16637e3d76770d25e23f96531ee2cf024492e3/PROMPT.md)。早期各版的原例、后续修订和本仓变更证据不混入现行提示词。

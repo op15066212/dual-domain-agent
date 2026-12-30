@@ -1,7 +1,7 @@
 // Re-render the actual site SVG and check linkable case steps.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {Script} from 'node:vm';
+import {Script, runInNewContext} from 'node:vm';
 import {graph, nodes, walkthrough} from '../atlas/graph.mjs';
 
 const source = path => readFileSync(new URL(path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
@@ -18,7 +18,15 @@ assert.equal(new Set(walkthrough.map(([name]) => name)).size, walkthrough.length
 const page = source('../atlas/v2-0.html');
 const script = page.match(/<script type="module">([\s\S]+?)<\/script>/);
 assert.ok(script, 'Browser module missing or incomplete');
-new Script(script[1].replace(/\bimport\s+\{graph, walkthrough\}\s+from\s+'\.\/graph\.mjs';/, ''));
+new Script(script[1].replace(/^\s*import[^;]+;/gm, ''));
+const archive = source('../atlas/evolution.html');
+const archiveScripts = [...archive.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+assert.equal(archiveScripts.length, 2, 'Historical controls must not be truncated');
+for (const code of archiveScripts) new Script(code);
+const {workflow} = runInNewContext(archiveScripts[0] + '\nglobalThis.dualAtlas');
+const count = s => [...s.matchAll(/data-node="/g)].length;
+assert.deepEqual(Array.from({length: 10}, (_, index) => count(workflow(index))),
+                 [6, 7, 9, 12, 13, 14, 16, 18, 19, 23]);
 if (process.argv[2] === '--print') process.stdout.write(graph());
 else {
   assert.equal(source('../atlas/v2-0.svg'), graph(), 'The browser and download diagrams disagree');

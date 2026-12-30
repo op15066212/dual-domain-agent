@@ -3,5 +3,5 @@
 - **可说域**：规则、假设、映射和依赖明确。用 `cd formal && lake build` 检查模型内命题；不把证明当环境证据。
 - **显形域**：在实际入口打开产物，核对象、版本、整体验收及独立证据。浏览器检查双域节点图、案例选择、放大和移动版，不能只看 HTTP 200。
 - **回路**：用同题正例、决定性反例和留出例，区分改做法、改判据和补证据；修正不冲掉有效的独立结论。
-- **发布**：`node examples/atlas.mjs`、`python -B -m unittest discover -s tests`、`python -B examples/audit.py`；只构建 2.0 和站内演化记录。
+- **发布**：`node examples/atlas.mjs`、`python -B -m unittest discover -s tests`、`python -B examples/audit.py`；只上线现行 2.0 和一份历史查看器，逐版核对原图和案例。
 - **未实测**：1.9/2.0 同预算、跨真实领域的比较。合成案例、通过的 Lean 构建和网站测试只说明各自的范围。

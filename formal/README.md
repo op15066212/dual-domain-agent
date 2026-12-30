@@ -10,6 +10,7 @@
 | 实物交付与额外创造 | `receipt_sound`、`extras_do_not_change_delivery`、`stale_or_wrong_artifact_rejected` | DOM、文件和人的体验是否真通过；证据字段由调用者核验 |
 | 有范围的撤回、复用、成长 | `revision_coverage`、`repair_preserves_independent_support`、`bounded_trials`、`retired_not_reusable`、`Growth.accepted` | 依赖图完备、时间计费、未见任务的实际收益 |
 | 候选比较 | `warranted`、`simpler_does_not_excuse_regression`、`incomparable_scopes_no_growth` | 评分是否可信、是否足够代表目标领域 |
+| 历史机制的回归 | `evolution_retained`：十项保留义务均有模型内见证 | 历史取舍是否完整、宿主是否执行这些机制 |
 | 任意有限轨迹 | `AWM.unreachable_if_observation_differs`，以及三槽和合成账本两例 | 未建模动作、费用或隐蔽状态 |
 
 核心定理有公理输出；可退役复用、有区分力的观测、全体模型内轨迹都是不同命题。少特设、跨域稳定、高压缩、可重复检验、可修正是对模型的比较判据，不是 Lean 对任意真实世界出具的结论。

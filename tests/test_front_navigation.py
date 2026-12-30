@@ -19,7 +19,8 @@ class FrontNavigation(unittest.TestCase):
         files = site_files(ROOT)
         self.assertEqual(files['index.html'], files['v2-0.html'])
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
-        self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt', 'graph.mjs'})
+        self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
+                                     'graph.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt'})
         page = files['index.html'].decode()
         self.assertIn(PROGRAMME, page)
         self.assertIn(CRITERIA, page)

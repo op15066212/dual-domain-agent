@@ -174,4 +174,53 @@ theorem incomparable_scopes_no_growth {base next : Comparison} {h r : Prop}
 #print axioms receipt_sound
 #print axioms revision_coverage
 #print axioms bounded_trials
+/-! History is evidence about distinctions to preserve, not authority to execute. -/
+
+inductive Inherited where
+  | artifact | interpretation | assumptions | diagnosis | provenance
+  | dependency | optionalCreation | budgetAndRetirement | growth | protectedWish
+  deriving DecidableEq
+
+def evolution : List Inherited :=
+  [.artifact, .interpretation, .assumptions, .diagnosis, .provenance,
+   .dependency, .optionalCreation, .budgetAndRetirement, .growth, .protectedWish]
+
+/-- The types name obligations. A witness describes their implementation
+in the current AWM interface rather than copying an old workflow. -/
+def evolvedWitness : Inherited → Prop
+  | .artifact => delivered ⟨2, 8, true, true, true⟩ 2 7 0 = false
+  | .interpretation => revisePromise false true (.suggestion true) = false
+  | .assumptions => ¬ ∃ f : Unit → Bool, ∀ b : Bool, f () = b
+  | .diagnosis => let b : Bridge Bool Bool := ⟨fun _ => false, id⟩
+                  b.Fits [false] ∧ ¬ b.Agrees true
+  | .provenance => Receipt.accepts 2 7 ⟨1, 7, true, true, true⟩ = false
+  | .dependency => ∀ (r s : DualDomain.Route) (rs : List DualDomain.Route),
+      DualDomain.live s = true →
+      DualDomain.judge ({r with applicable := false} :: s :: rs) false = .supported
+  | .optionalCreation => ∀ r v s extra, delivered r v s extra = delivered r v s 0
+  | .budgetAndRetirement => (∀ v s d, reusable v s d true = false) ∧
+      ∀ b r cs, TraceWithin b r cs → cs.length + r ≤ b
+  | .growth => ∀ a b, ¬ Growth.accepted a b False
+  | .protectedWish => revisePromise true false (.correction false) = true
+
+theorem evolution_has_witness (p : Inherited) : evolvedWitness p := by
+  cases p with
+  | artifact => exact stale_or_wrong_artifact_rejected.2.1
+  | interpretation => rfl
+  | assumptions => exact insufficient_view (fun _ : Bool => ()) id false true rfl (by decide)
+  | diagnosis => exact finite_replay_not_global
+  | provenance => exact stale_or_wrong_artifact_rejected.1
+  | dependency => exact repair_preserves_independent_support
+  | optionalCreation => exact extras_do_not_change_delivery
+  | budgetAndRetirement => exact ⟨retired_not_reusable, fun _ _ _ => bounded_trials⟩
+  | growth => exact growth_requires_live_evidence
+  | protectedWish => rfl
+
+theorem evolution_declares_every_obligation (p : Inherited) : p ∈ evolution := by
+  cases p <;> decide
+
+theorem evolution_retained (p : Inherited) : p ∈ evolution ∧ evolvedWitness p :=
+  ⟨evolution_declares_every_obligation p, evolution_has_witness p⟩
+
+#print axioms evolution_retained
 end AWM.Dual

@@ -1,5 +1,6 @@
 """Offline consistency checks for live entry points and design tables (Python 3.10+)."""
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 if __package__:
@@ -153,10 +154,17 @@ def audit_release(root: Path) -> None:
             PROGRAMME in page and CRITERIA in page and '可说域' in page and '显形域' in page and
             '<figure>' in page and '<article>' in page and page.index('<figure>') < page.index('<article>') and
             'href="prompt-2-0.txt"' in page and "from './graph.mjs'" in page and
-            'id="history"' in page, '当前图谱缺少纲领、双域图或演化记录')
+            'id="history"' in page and 'id="evolution-frame"' in page, '当前图谱缺少纲领、双域图或演化记录')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml') and
             'theorem transfer_invariant' in read('formal/AWMBridge.lean'), 'Lean 版本或双域入口不一致')
     require(read('creator.svg').encode('utf8') == current_svg(root), '当前图谱投影过时')
+    archive = read('atlas/evolution.html')
+    require(archive.count('<!doctype html>') == 1 and archive.rstrip().endswith('</script></html>') and
+            '愿望发现' in archive and '同题检验' in archive and 'function awmGraph' not in archive and
+            all(f'href="#1.{i}"' in page for i in range(10)), '演化史入口或历史边界不完整')
+    require(sha256(read('atlas/history-prompt-1-9.txt').strip().encode()).hexdigest() ==
+            'd8fca6f8b20514a66961294ea8ffe11d5592d23a1b9d3f46c27a87486cbc06e2',
+            '1.9 历史提示词不是冻结原件')
     require(not any((root / 'atlas').glob('v1-*')) and not (root / 'atlas/prompt-1-9.txt').exists(),
             '旧站发布材料应退役')
 

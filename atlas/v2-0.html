@@ -19,10 +19,30 @@ a{color:#005e58;text-underline-offset:.2em}summary,button{cursor:pointer}a:focus
 #history{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}#history ol{padding-left:1.6rem}#history li{padding:.35rem .5rem}
 dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);background:var(--paper);padding:1rem}dialog::backdrop{background:#142f35c9}dialog button{position:sticky;top:0;float:right;z-index:1}
 @media(max-width:830px){body{padding:0 3vw}.overview{display:block}article{border:0;border-top:1px solid var(--line);padding:1rem 0;margin-top:1rem}}
+.versions{justify-content:flex-start;gap:clamp(.24rem,1.3vw,1.3rem)}
+.versions a{display:grid;justify-items:center;min-width:2.15rem;padding:.1rem .2rem;font:700 1.05rem Georgia,serif;text-decoration:none;color:var(--ink)}
+.versions a span{font:normal .73rem/1.65 system-ui,sans-serif}
+.versions a[aria-current=true]{color:var(--make);text-decoration:underline;text-underline-offset:.23rem}
+.overview[hidden],#evolution[hidden]{display:none}
+#evolution{min-width:0}#evolution h1{font-size:1.4rem}#evolution p{margin:.35rem 0 1rem}
+#evolution-frame{display:block;width:100%;min-height:24rem;border:0}
 </style>
 </head>
 <body>
-<header><div><b>双域协同</b>　<span>架构图谱</span></div><nav aria-label="站内导航"><a href="#model">2.0 · AWM</a><a href="#history">1.0–1.9 · 演化记录</a></nav></header>
+<header><div><b>双域协同</b>　<span>架构图谱</span></div><nav class="versions" aria-label="双域协同演化史">
+  <a href="#1.0">1.0<span>验收</span></a>
+  <a href="#1.1">1.1<span>理解</span></a>
+  <a href="#1.2">1.2<span>前提</span></a>
+  <a href="#1.3">1.3<span>诊断</span></a>
+  <a href="#1.4">1.4<span>追溯</span></a>
+  <a href="#1.5">1.5<span>修订</span></a>
+  <a href="#1.6">1.6<span>创造</span></a>
+  <a href="#1.7">1.7<span>边界</span></a>
+  <a href="#1.8">1.8<span>成长</span></a>
+  <a href="#1.9">1.9<span>愿望</span></a>
+  <a href="#2.0" aria-current="true">2.0<span>AWM · 现行</span></a>
+  <a href="#history">继承账<span>旧机制去哪了</span></a>
+</nav></header>
 <main id="model">
  <div class="overview">
   <figure>
@@ -43,8 +63,13 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
    </section>
   </article>
  </div>
+ <section id="evolution" hidden aria-labelledby="evolution-title">
+  <h1 id="evolution-title">双域协同演化史</h1>
+  <p>保留这一阶段的原图和案例，便于回看问题是怎样逼出新机制的。它不是现行提示词或运行规则。</p>
+  <iframe id="evolution-frame" title="演化史 · 原节点图与交互案例"></iframe>
+ </section>
  <section id="history" aria-labelledby="history-title">
-  <h2 id="history-title">1.0–1.9：删旧版，不丢发现</h2>
+  <h2 id="history-title">1.0–1.9：演化史与 2.0 继承</h2>
   <ol>
    <li><b>1.0 独立验收</b>：自报不是实物；核版本、对象、入口和整体结果。</li>
    <li><b>1.1 可撤理解</b>：原话不重写，解释可以被推翻。</li>
@@ -64,6 +89,7 @@ dialog{width:min(96vw,1200px);max-height:96vh;border:1px solid var(--line);backg
 <dialog aria-label="放大的节点图"><form method="dialog"><button type="submit">关闭</button></form><div id="zoom-graph"></div></dialog>
 <script type="module">
  import {graph, walkthrough} from './graph.mjs';
+ import './history.mjs';
 
  const art = document.querySelector('#art');
  const steps = document.querySelector('#steps');
