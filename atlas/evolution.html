@@ -181,9 +181,9 @@ main{align-items:start;gap:2.5vw;grid-template-columns:minmax(0,1.35fr) minmax(3
 main>article{position:static;min-width:0;line-height:1.85;padding-left:2.25vw}
 main h1{font-size:clamp(1.5rem,1rem + 1.35vw,2.1rem);line-height:1.5;text-wrap:balance}
 #lead{min-width:0;padding:12px;border:1px solid #ccd8d2;border-radius:14px;background:white}
-#art{cursor:zoom-in;overflow:auto;max-height:72vh;display:block}
-#art #graph{min-width:840px}
-#lead:before{content:"历史图版 · 滑动平移，点击放大";display:block;margin:0 0 10px;color:#00655e;font-size:.93rem}
+#art{width:100%;max-width:100%}
+#graph svg{display:block;width:auto;max-width:100%;height:auto;max-height:var(--preview-height,92vh);margin:auto}
+#lead:before{content:"历史图版 · 点击放大";display:block;margin:0 0 10px;color:#00655e;font-size:.93rem}
 .foot,.opts,.track,footer{flex-wrap:wrap}
 .track button{border-color:#b9c9c4}
 :focus-visible{outline:3px solid #934118;outline-offset:3px}
@@ -196,17 +196,14 @@ dialog div{min-width:1100px}
  main{display:flex;flex-direction:column}
  main>article{order:0;padding:0;margin:0;border:0;width:100%}
  #lead{width:100%}
- #art{max-height:390px;max-width:100%}
  nav{display:grid;grid-template-columns:repeat(5,1fr)}
  nav button small{font-size:.82rem!important}
 }
 @media(max-width:520px){
- #art{max-height:315px}
  #lead{padding:8px}
  #labs,.panel,.copy,.visual,.row,textarea,input{min-width:0;max-width:100%}
  .row{flex-wrap:wrap}
 }
-@media print{#art{overflow:visible;max-height:none}#art #graph{min-width:0}}
 </style>
 <script>const hashes=["c3991d0223d01bf10c26420aba83bf7afeb50309","5d3a9596585a15f5e0471cd6c99b1c9338335ff7","595d6b0526aa2c20c9b20883e142685132b6676e","7c8c9312884a5a4a9e0ab4e54a85f8427adad240","c35f5bbdd7dcc97c9b21e6c39179ae51eb4c84c8","6f8ea47b7f733fe557dff3949dcccdbe20aab382","875d3e8a329447e8a0fb307d34c74f0108c1c6eb","d18cc19500ff11ac8afe55064dcf8a08ef40c8f5","v1.8","main"];
 const ink='#172f36',sea='#006d70',fire='#bf4926',faint='#536a69',paper='#faf8ef';
@@ -394,11 +391,6 @@ function caseView(i) {
   document.title = '双域协同 ' + editions[i] + ' · ' + title;
 }
 function show(i,j=0){version=i;step=j;const pic=workflow(i,walks[i][step][0]);$('#graph').replaceChildren(new DOMParser().parseFromString(pic,'image/svg+xml').documentElement);caseView(i);
- requestAnimationFrame(()=>{
-   const art=$('#art');
-   art.scrollLeft=(art.scrollWidth-art.clientWidth)/2;
-   art.scrollTop=art.scrollWidth>art.clientWidth ? 46 : 0;
- });
  $('#extra').hidden=i!==9;
  $('#edition-notes').hidden=i!==9;
  $('#charter').hidden=i!==9;

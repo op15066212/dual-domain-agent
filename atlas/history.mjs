@@ -4,6 +4,14 @@ const frame = document.querySelector('#evolution-frame');
 const heading = document.querySelector('#evolution-title');
 const versions = [...document.querySelectorAll('.versions a')];
 
+// The embedded document grows with its article. Size the preview against
+// the reader's viewport, independently of that document's height.
+function sizePreview() {
+ frame.contentDocument?.documentElement.style.setProperty('--preview-height', window.innerHeight * .92 + 'px');
+}
+frame.addEventListener('load', sizePreview);
+window.addEventListener('resize', sizePreview);
+
 const picker = document.querySelector('#editions');
 const button = picker.querySelector('summary');
 document.addEventListener('click', event => {

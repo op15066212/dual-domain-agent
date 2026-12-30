@@ -151,8 +151,8 @@ dialog::backdrop{background:#0c2629a6}
 #principles .prose>strong:first-child{margin-top:0}
 #principles .prose>p{font-size:1.08rem;margin:.35rem 0}
 #principles details{margin-top:1.5rem}
-.map-window{overflow:auto;max-height:min(78vh,800px);border-radius:8px}
-#art{min-width:700px}
+.map-window{min-width:0}
+#art{width:100%;max-width:calc(92vh * 1200 / 952);margin-inline:auto}
 #art [data-node] text:first-of-type{font-size:30px}
 #art [data-node] text:last-of-type{font-size:23px}
 #art [data-edge] path{stroke-width:3.5}
@@ -160,9 +160,7 @@ dialog::backdrop{background:#0c2629a6}
 #evolution .bar{align-items:center}
 #evolution .bar h1{margin:0}
 #proof .prose>section>h2{font-size:1.32rem}
-@media(max-width:1050px){#art{min-width:840px}.map-window{max-height:420px}}
 @media(max-width:640px){
- .map-window{max-height:325px}
  .hero .tag{font-size:.8rem}
  .hero article>p:nth-child(2){font-size:.875rem}
  .hero figure{max-width:390px}
@@ -200,7 +198,7 @@ dialog::backdrop{background:#0c2629a6}
  .actions a{padding:.5rem .64rem}
  .versions{grid-template-columns:repeat(2,1fr);max-height:72dvh;overflow:auto}
 }
-@media print{header,footer,.actions,.stepbar,.case-nav,.pan-hint{display:none}.hero,.explorer,.reading{display:block}.map-window{overflow:visible;max-height:none}#art{min-width:0}}
+@media print{header,footer,.actions,.stepbar,.case-nav,.pan-hint{display:none}.hero,.explorer,.reading{display:block}}
 </style>
 </head>
 <body>
@@ -282,8 +280,8 @@ dialog::backdrop{background:#0c2629a6}
   </div>
   <div class="explorer">
    <figure class="diagram">
-    <span class="pan-hint">可在图内滑动或用方向键平移，轻点放大。</span>
-    <div class="map-window" role="region" tabindex="0" aria-label="双域图谱，可滚动查看节点">
+    <span class="pan-hint">轻点图谱放大查看。</span>
+    <div class="map-window">
    <a id="art" href="v2-0.svg" aria-label="放大 AWM 双域节点图"><!-- atlas-diagram:start --><img src="v2-0.svg" width="1200" height="952" alt="可说域把预测送进显形域；显形域把作品和反例送回可说域。之后同题对照、独立交付或按依赖修正。"><!-- atlas-diagram:end --></a>
     </div>
    <figcaption>可说域与显形域都能起步。预测指导试作，作品和反例修正理解。探索和交付是两项职责，不是双域的替代名称。</figcaption>
@@ -431,7 +429,6 @@ dialog::backdrop{background:#0c2629a6}
  const markers = [...art.querySelectorAll('[data-node]')];
  const prev = document.querySelector('#prev');
  const next = document.querySelector('#next');
- const mapWindow = document.querySelector('.map-window');
  let selected=0;
  const buttons = walkthrough.map(([name], index) => {
    const button = document.createElement('button');
@@ -460,14 +457,12 @@ dialog::backdrop{background:#0c2629a6}
    const nodeName=id=>markers.find(m=>m.dataset.nodeId===id)?.dataset.node;
    const exits=[...art.querySelectorAll('[data-edge]')].filter(e=>e.dataset.from===marker?.dataset.nodeId);
    document.querySelector('#connection').textContent=exits.length?name+' → '+exits.map(e=>nodeName(e.dataset.to)).join('、'):'';
-   center(mapWindow,marker,true);
  }
  steps.append(...buttons);
  next.disabled=false;
  prev.onclick=()=>select(Math.max(0,selected-1));
  next.onclick=()=>select((selected+1)%buttons.length);
  select(0);
- window.addEventListener('resize',()=>center(mapWindow,art.querySelector('[data-case-active]'),true));
  const minus=document.querySelector('#minus'),plus=document.querySelector('#plus');
  let scale=1200;
  function size(n){
