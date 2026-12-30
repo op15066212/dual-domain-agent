@@ -1,8 +1,10 @@
 # 双域协同 2.0 · 覆盖与边界
 
-**在陌生世界中，如何从无知走向可靠、可证明的知识，认识其边界，并使每一步都可修正？** 双域协同 2.0 是工作框架，AWM 是唯一核心理论。「已接入」只指所列的状态和守卫，不等于现实已验证。适用条件、观测、推导与授权各自出证。
+**在陌生世界中，如何从无知走向可靠的知识，理解其结构，证明其成立的条件，认识其边界，并使每一步都可修正？** 双域协同 2.0 是工作框架，AWM 是唯一核心理论。「已接入」只指所列的状态和守卫，不等于现实已验证。适用条件、观测、推导与授权各自出证。
 
 ## 主流程对照
+
+自我约束的验收分两层。发布时逐段核对[定稿原文](PROMPT.md)，缺句、重复、错序均拒绝。实际行为用[新旧量尺交叉对照](references/decision-boundaries.md#同一组记录用两把尺)，不能从数量或得分变化推出能力提升。
 
 [同题核验与消融试验](references/decision-boundaries.md)把对象归属、证据身份和修订后交付接在一起。对应 AWM.Protocol.profile_coarsest、unique_version、revision_bound_to_commission、corrected_delivery 与 AWM.Lifecycle.Demo.subject_swap。
 

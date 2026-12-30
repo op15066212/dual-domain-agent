@@ -81,9 +81,20 @@ def score(rule, rows):
     return 2 + 4 * len(rule) + (1 + (len(rows) - 1).bit_length()) * errors
 
 
+def cross_measure(subject, refs, observations):
+    """Same frozen records, two readers. A family match may be ambiguous."""
+    for expected, record in observations:
+        family = [key for key, ref in refs.items() if ref[0] == record[0]]
+        exact = identify(subject, record, refs)
+        yield expected, tuple(family), exact
+
+
 def compare():
     # All methods see the same six answers before any evaluation.
     rows = TRAIN + PROBES
+    refs = {'A': ('report', 'signed by A'), 'B': ('report', 'signed by B')}
+    for expected, family, exact in cross_measure('report', refs, refs.items()):
+        print('reference', expected, 'family', family, 'exact', exact)
     old = (0, 1, 2, 3)
     fitted = candidates(rows)
     # Length-only ablation counts one unit per included literal and ignores errors.

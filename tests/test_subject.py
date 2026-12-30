@@ -2,10 +2,15 @@
 import unittest
 from itertools import product
 
-from examples.subject import TRAIN, PROBES, accepts, candidates, identify, labels, learn, profile, score
+from examples.subject import TRAIN, PROBES, accepts, candidates, cross_measure, identify, labels, learn, profile, score
 
 
 class SubjectTests(unittest.TestCase):
+    def test_two_measures_on_both_records(self):
+        refs = {'A': ('report', 'A'), 'B': ('report', 'B')}
+        inputs = [('A', ('report', 'A')), ('B', ('report', 'B'))]
+        self.assertEqual(list(cross_measure('report', refs, inputs)),
+                         [('A', ('A', 'B'), 'A'), ('B', ('A', 'B'), 'B')])
     def test_diagnostic_examples(self):
         self.assertEqual(len(candidates(TRAIN)), 4)
         self.assertEqual(candidates(TRAIN + PROBES), [tuple(range(5))])

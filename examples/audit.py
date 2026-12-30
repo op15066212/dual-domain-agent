@@ -4,9 +4,9 @@ from hashlib import sha256
 from pathlib import Path
 
 if __package__:
-    from .release_input import VERSION, QUESTION, PROGRAMME, CRITERIA, filename, release_input, require
+    from .release_input import VERSION, QUESTION, PLAIN, filename, release_input, require
 else:
-    from release_input import VERSION, QUESTION, PROGRAMME, CRITERIA, filename, release_input, require
+    from release_input import VERSION, QUESTION, PLAIN, filename, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = [f"1.{i}" for i in range(9)]
@@ -150,8 +150,16 @@ def audit_release(root: Path) -> None:
     version, _ = release_input(read)
     require(version == VERSION, '版本不一致')
     page = read('atlas/' + filename(version))
+    charter = [line for line in PLAIN.splitlines() if line]
+    article = page.partition('<article>')[2].partition('</article>')[0]
+    items = [line.strip() for line in article.splitlines() if line.strip()]
+    expected = []
+    for line in charter:
+        tag = 'h1' if line == QUESTION else 'strong' if not line.endswith(('。', '？')) else 'p'
+        expected.append(f'<{tag}>{line}</{tag}>')
+    require(items[1:1 + len(expected)] == expected and all(page.count(item) == 1 for item in expected),
+            '网页纲领缺句、重复、错序或版本不一致')
     require(page.count('<!doctype html>') == 1 and page.rstrip().endswith('</html>') and
-            f'<h1>{QUESTION}</h1>' in page and PROGRAMME in page and CRITERIA in page and
             '可说域' in page and '显形域' in page and
             '<figure id="2.0">' in page and '<article>' in page and
             page.index('<figure id="2.0">') < page.index('<article>') and
