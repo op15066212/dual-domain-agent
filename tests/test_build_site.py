@@ -49,7 +49,7 @@ class BuildSite(unittest.TestCase):
             root = Path(directory)
             original = (ROOT / 'PROMPT.md').read_text(encoding='utf8')
             (root / 'PROMPT.md').write_text(
-                original.replace('3. 复验：', '3. 略过：', 1), encoding='utf8'
+                original.replace('3. 检验：', '3. 略过：', 1), encoding='utf8'
             )
             with self.assertRaisesRegex(ValueError, 'AWM 循环'):
                 build_site(root, root / 'site')

@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from examples.build_site import site_files
-from examples.release_input import CRITERIA, PROGRAMME, SITE, has_front_link, release_input
+from examples.release_input import CRITERIA, QUESTION, PROGRAMME, SITE, has_front_link, release_input
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,13 +15,18 @@ class FrontNavigation(unittest.TestCase):
     def test_programme_and_criteria_publish_with_the_prompt(self):
         version, body = release_input(read)
         self.assertEqual(version, '2.0')
-        self.assertEqual(body.partition('\n\n')[0], PROGRAMME + '\n' + CRITERIA)
+        opening = body.split('\n\n', 4)
+        self.assertEqual(opening[0], QUESTION)
+        self.assertEqual(opening[3], PROGRAMME + '\n' + CRITERIA)
         files = site_files(ROOT)
         self.assertEqual(files['index.html'], files['v2-0.html'])
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
         self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
                                      'graph.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt'})
         page = files['index.html'].decode()
+        self.assertIn(f'<h1>{QUESTION}</h1>', page)
+        self.assertLess(page.index(f'<h1>{QUESTION}</h1>'), page.index(PROGRAMME))
+        self.assertIn('现实里却出现一条合法捷径', page)
         self.assertIn(PROGRAMME, page)
         self.assertIn(CRITERIA, page)
         self.assertIn('可说域', page)

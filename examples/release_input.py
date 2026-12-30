@@ -37,10 +37,11 @@ def has_front_link(doc: str, name: str, caption: str, url: str, version: str) ->
 
 VERSION = '2.0'
 SITE = 'https://op15066212.github.io/dual-domain-agent/'
+QUESTION = '在陌生世界中，如何从无知走向可证明的知识，并且每一步都可修正？'
 PROGRAMME = '探索纲领：在陌生世界中持续试探、检验与修正；寻求更自然、更普遍、更简洁、更可靠的世界图景。'
 CRITERIA = '判据：少特设、跨域稳定、高压缩；可重复检验、可形式验证、可修正。'
 CORE = 'AWM（Algebraic World Model，代数世界模型）是双域协同 2.0 的唯一核心理论。'
-STEPS = ('观察', '建模', '复验', '证明', '修正')
+STEPS = ('试探', '建模', '检验', '证明', '修正')
 
 
 def filename(version: str) -> str:
@@ -52,7 +53,9 @@ def approved_prompt(prompt: str) -> tuple[str, str]:
     raw = text_block(prompt, '提示词')
     require('<!--' not in raw and all(c.isprintable() or c == '\n' for c in raw),
             '正文不得包含部署标记或控制字符')
-    require(raw.split('\n\n', 1)[0] == PROGRAMME + '\n' + CRITERIA, '提示词纲领与判据缺失或混版')
+    opening = raw.split('\n\n', 4)
+    require(len(opening) == 5 and opening[0] == QUESTION and opening[3] == PROGRAMME + '\n' + CRITERIA,
+            '提示词首问、纲领或判据缺失或混版')
     require(CORE in raw and all(raw.count(f'\n{i}. {s}：') == 1 for i, s in enumerate(STEPS, 1)),
             '提示词缺少唯一核心或完整的 AWM 循环')
     require(all(part in raw for part in ('可说域', '显形域', '探索域负责', '交付域负责')), '提示词缺少双域或工作职责')
@@ -69,6 +72,8 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     require(has_front_link(read('README.md'), 'README.md', '取用纯文本提示词',
                            SITE + f'prompt-{version.replace(".", "-")}.txt', version), '首页提示词入口缺失、混版或不唯一')
     flow = read('FLOW.md')
+    require(all(f'## {QUESTION}\n' in read(name) for name in ('README.md', 'FLOW.md')),
+            '首页或工作契约缺少 AWM 核心问题')
     require(flow.startswith(f'# 双域协同 {version} · ') and f'> {PROGRAMME}\n>\n> {CRITERIA}' in flow and
             '## 唯一核心：AWM' in flow, 'FLOW.md：纲领或唯一核心不一致')
     return version, body

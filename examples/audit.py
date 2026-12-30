@@ -4,9 +4,9 @@ from hashlib import sha256
 from pathlib import Path
 
 if __package__:
-    from .release_input import VERSION, PROGRAMME, CRITERIA, filename, release_input, require
+    from .release_input import VERSION, QUESTION, PROGRAMME, CRITERIA, filename, release_input, require
 else:
-    from release_input import VERSION, PROGRAMME, CRITERIA, filename, release_input, require
+    from release_input import VERSION, QUESTION, PROGRAMME, CRITERIA, filename, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = [f"1.{i}" for i in range(9)]
@@ -151,7 +151,8 @@ def audit_release(root: Path) -> None:
     require(version == VERSION, '版本不一致')
     page = read('atlas/' + filename(version))
     require(page.count('<!doctype html>') == 1 and page.rstrip().endswith('</html>') and
-            PROGRAMME in page and CRITERIA in page and '可说域' in page and '显形域' in page and
+            f'<h1>{QUESTION}</h1>' in page and PROGRAMME in page and CRITERIA in page and
+            '可说域' in page and '显形域' in page and
             '<figure>' in page and '<article>' in page and page.index('<figure>') < page.index('<article>') and
             'href="prompt-2-0.txt"' in page and "from './graph.mjs'" in page and
             'id="history"' in page and 'id="evolution-frame"' in page, '当前图谱缺少纲领、双域图或演化记录')
