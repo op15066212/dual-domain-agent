@@ -36,8 +36,6 @@ def has_front_link(doc: str, name: str, caption: str, url: str, version: str) ->
 
 
 VERSION = '2.0'
-HISTORY = tuple(f'1.{i}' for i in range(10))
-VERSIONS = (*HISTORY, VERSION)
 SITE = 'https://op15066212.github.io/dual-domain-agent/'
 PROGRAMME = '探索纲领：寻找更自然、更普遍、更简洁、更可靠的世界图景。'
 CRITERIA = '判据：少特设、跨域稳定、高压缩；可重复检验、可修正。'
@@ -57,7 +55,7 @@ def approved_prompt(prompt: str) -> tuple[str, str]:
     require(raw.split('\n\n', 1)[0] == PROGRAMME + '\n' + CRITERIA, '提示词纲领与判据缺失或混版')
     require(CORE in raw and all(raw.count(f'\n{i}. {s}：') == 1 for i, s in enumerate(STEPS, 1)),
             '提示词缺少唯一核心或完整的 AWM 循环')
-    require('探索域负责' in raw and '交付域负责' in raw, '提示词缺少双域职责')
+    require(all(part in raw for part in ('可说域', '显形域', '探索域负责', '交付域负责')), '提示词缺少双域或工作职责')
     return VERSION, raw
 
 

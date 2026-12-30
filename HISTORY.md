@@ -1,0 +1,20 @@
+# 1.0–1.9 → 2.0：继承账
+
+本表不是旧版发布包。逐版依据见[演化历史](双域协同架构演化历史.md)与[冻结图谱和案例](https://github.com/op15066212/dual-domain-agent/tree/d5081280403ae78513e241ec6ea28ca239e8f3c3/atlas)。共同根是《双域协同》的可说域／显形域；2.0 以 AWM 重新组织关系，不以 AWM 抹掉它们。
+
+| 版本 | 旧错例揭露的区别 | 2.0 保留的位置 / Lean 可验边界 |
+|---|---|---|
+| 1.0 独立验收 | 有文件不等于能打开；自报不算完成 | 实物独验；`receipt_sound` 检查版本、对象、独立与整体。 |
+| 1.1 理解可撤 | 初次理解不等于委托 | 双向往返；`history_and_suggestion_not_authority` 和 `correction_needs_authority`。 |
+| 1.2 前提审查 | 题目表述不一定暴露真正约束 | 竞争模型和区分试验；`insufficient_view`。 |
+| 1.3 三类修订 | 改办法、改判据、补证据作用不同 | 偏差诊断与 `counterexample_refutes_fit`；分类本身须审实际事例。 |
+| 1.4 追溯方法 | 借用出处不等于验证适用性 | 记录版本、范围和依赖；`reusable` 与迁移的交换律。 |
+| 1.5 支持关系 | 旧版反证失效不等于新版通过 | 支持关系撤回；`revision_coverage`、`repair_preserves_independent_support`、`DualDomain.no_automatic_restore`。 |
+| 1.6 造物 | 创造的副成果不能替代原题 | 两条交付记录；`extras_do_not_change_delivery`。 |
+| 1.7 预算与退役 | 零成本追问不收敛；旧工具退役后不自动复活 | `bounded_trials`、`DualDomain.reserve_step`、`retired_not_reusable`。 |
+| 1.8 成长 | 保存过工具不等于换题能用 | 可比预算下检验旧任务和新任务；`Growth.accepted`、`growth_rejects_regression`。 |
+| 1.9 愿望与同题 | 照做可能失意，代决可能越权；交接不是续跑；开关通过不代表读者位置没丢 | 原话与珍视之物、两类反例、独验；`Handoff.recover_iff`、`distinguishing_trial`、`stale_or_wrong_artifact_rejected`。 |
+
+旧图档与多份 1.x 页面从当前站点删除，原始版本仍可由 Git 回到。不改写历史，不删除作为证据使用的引用资料。
+
+旧文原件：[1.0](https://github.com/op15066212/dual-domain-agent/tree/v1.0) · [1.5 长版说明](https://github.com/op15066212/dual-domain-agent/blob/d5081280403ae78513e241ec6ea28ca239e8f3c3/README-1.5.md) · [1.8](https://github.com/op15066212/dual-domain-agent/tree/v1.8) · [1.9 原提示词](https://github.com/op15066212/dual-domain-agent/blob/8f16637e3d76770d25e23f96531ee2cf024492e3/PROMPT.md)。早期各版的原例、后续修订和本仓变更证据不混入现行提示词。

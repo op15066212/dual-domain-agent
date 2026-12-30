@@ -3,13 +3,12 @@ from pathlib import Path
 from stat import S_ISREG
 
 if __package__:
-    from .audit import atlas_pages
-    from .release_input import filename, release_input
+    from .release_input import release_input
 else:
-    from audit import atlas_pages
-    from release_input import filename, release_input
+    from release_input import release_input
 
 ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ('v2-0.html', 'v2-0.svg', 'graph.mjs')
 
 
 def site_files(root: Path) -> dict[str, bytes]:
@@ -17,11 +16,10 @@ def site_files(root: Path) -> dict[str, bytes]:
         return (root / name).read_text(encoding='utf8')
 
     version, body = release_input(read)
-    files = {Path(path).name: data for path, data in
-             atlas_pages(read('atlas/' + filename(version)).encode('utf8')).items()}
-    files['index.html'] = files[filename(version)]
-    files[f'prompt-{version.replace(".", "-")}.txt'] = (body.strip() + '\n').encode('utf8')
-    files['prompt-1-9.txt'] = (root / 'atlas/prompt-1-9.txt').read_bytes()
+    edition = version.replace('.', '-')
+    files = {name: (root / 'atlas' / name).read_bytes() for name in ASSETS}
+    files['index.html'] = files[f'v{edition}.html']
+    files[f'prompt-{edition}.txt'] = (body.strip() + '\n').encode('utf8')
     return files
 
 

@@ -1,15 +1,15 @@
-# 双域协同 2.0 · AWM 的 Lean 模型
+# 双域协同 2.0 · AWM 的 Lean 4 形式化
 
-`AWM.lean` 是 2.0 的模型内证明；`DualDomain.lean` 是 1.9 留存的独立模型，不是 2.0 的第二核心。两者仍可构建。
+`cd formal && lake build` 构建 `AWM.lean`、`AWMBridge.lean` 和复用的 `DualDomain.lean`。后者的定理作为 AWM 工程接口的可检验约束，不是并列核心理论。逐版追溯见[继承账](../HISTORY.md)。
 
-| 声明 | 证明的内容 |
-|---|---|
-| `AWM.preserved_along_trace` | 如果每一步保持某个观测量，任意有限轨迹都保持它。 |
-| `AWM.unreachable_if_observation_differs` | 目标的观测量不同，就能排除模型中的全部动作序列。 |
-| `AWM.equal_total_does_not_decide_reachability` | 总量相同的目标可以一个可达、另一个不可达；右槽关系能区分。 |
-| `AWM.counterexample_to_total_after_revision` | 增加一种动作后总量不再守恒，右槽仍不变。 |
+| 范围 | 形式化入口 | 不在证明之内 |
+|---|---|---|
+| 可说↔显形 | `Bridge.Fits`、`counterexample_refutes_fit`、`finite_replay_not_global`、`distinguishing_trial` | 外部观测真实性、好试验的自动生成 |
+| 压缩与跨域 | `insufficient_view`、`map_trace`、`transfer_invariant` | 状态映射和交换律在现实中是否成立 |
+| 原话、授权与交接 | `revisePromise`、`correction_needs_authority`、`Handoff.recover_iff` | 谁确实有权、更正文字是否真实 |
+| 实物交付与额外创造 | `receipt_sound`、`extras_do_not_change_delivery`、`stale_or_wrong_artifact_rejected` | DOM、文件和人的体验是否真通过；证据字段由调用者核验 |
+| 有范围的撤回、复用、成长 | `revision_coverage`、`repair_preserves_independent_support`、`bounded_trials`、`retired_not_reusable`、`Growth.accepted` | 依赖图完备、时间计费、未见任务的实际收益 |
+| 候选比较 | `warranted`、`simpler_does_not_excuse_regression`、`incomparable_scopes_no_growth` | 评分是否可信、是否足够代表目标领域 |
+| 任意有限轨迹 | `AWM.unreachable_if_observation_differs`，以及三槽和合成账本两例 | 未建模动作、费用或隐蔽状态 |
 
-
-同一个轨迹定理也用于第二个合成模型：`AWM.ledger_cannot_change_total` 证明在只有守恒划转的规则下，两个余额的总数不能改变。这不是金融制度结论；费用、外部入账或结算延迟都需要另行建模。
-
-`cd formal && lake build` 同时构建 2.0 和保留的旧模型，并打印三个关键声明的公理依赖。Python 中的观测是合成的，只演示怎样区分模型内证明与模型外反例。Lean 没有证明某个真实环境满足这些前提，也没有证明 AWM 能普遍迁移。
+核心定理有公理输出；可退役复用、有区分力的观测、全体模型内轨迹都是不同命题。少特设、跨域稳定、高压缩、可重复检验、可修正是对模型的比较判据，不是 Lean 对任意真实世界出具的结论。

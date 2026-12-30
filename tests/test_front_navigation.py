@@ -19,23 +19,20 @@ class FrontNavigation(unittest.TestCase):
         files = site_files(ROOT)
         self.assertEqual(files['index.html'], files['v2-0.html'])
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
-        self.assertEqual(files['prompt-1-9.txt'], (ROOT / 'atlas/prompt-1-9.txt').read_bytes())
+        self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt', 'graph.mjs'})
         page = files['index.html'].decode()
-        self.assertIn(PROGRAMME.removeprefix('探索纲领：'), page)
-        self.assertIn(CRITERIA.removeprefix('判据：'), page)
-        self.assertIn('location.hash=editions[i]', page)
-        self.assertNotIn('2.0 · AWM →</a>', page)
-        self.assertNotIn('/blob/main/PROMPT.md', page)
-        versions = [f'v1-{minor}.html' for minor in range(10)] + ['v2-0.html']
-        for index, filename in enumerate(versions):
-            with self.subTest(filename=filename):
-                marker = b'data-atlas-default="10"'
-                self.assertEqual(files[filename], files['index.html'].replace(
-                    marker, f'data-atlas-default="{index}"'.encode(), 1))
-        self.assertEqual(len([p for p in files if p.startswith('v') and p.endswith('.html')]), 11)
+        self.assertIn(PROGRAMME, page)
+        self.assertIn(CRITERIA, page)
+        self.assertIn('可说域', page)
+        self.assertIn('显形域', page)
+        self.assertLess(page.index('<figure>'), page.index('<article>'))
+        self.assertEqual(page.count('<!doctype html>'), 1)
+        self.assertIn('HISTORY.md', page)
+        for minor in range(10):
+            self.assertIn(f'<b>1.{minor} ', page)
 
     def test_release_rejects_ambiguous_prompt_label(self):
-        home = read('README.md').replace(' · [回看 1.9]', ' · [取用纯文本提示词]')
+        home = read('README.md').replace(' · [读 1.0–1.9 演化记录]', ' · [取用纯文本提示词]')
         with self.assertRaisesRegex(ValueError, '首页提示词入口'):
             release_input(lambda name: home if name == 'README.md' else read(name))
 

@@ -65,14 +65,14 @@ class Release(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             for name in ('README.md', 'PROMPT.md', 'FLOW.md', 'guide.md', 'creator.svg',
-                         'formal/README.md', 'formal/AWM.lean', 'formal/lakefile.toml'):
+                         'formal/README.md', 'formal/AWMBridge.lean', 'formal/lakefile.toml'):
                 (root / name).parent.mkdir(exist_ok=True)
                 shutil.copyfile(ROOT / name, root / name)
             shutil.copytree(ROOT / 'atlas', root / 'atlas')
             audit_release(root)
             for name, old, new in (
                 ('README.md', '在线体验 2.0', '在线体验 1.9'),
-                ('atlas/v1-9.html', 'id="graph"', 'id="removed"'),
+                ('atlas/v2-0.html', 'id="history"', 'id="removed"'),
                 ('FLOW.md', '## 唯一核心：AWM', '## 并列核心'),
                 ('PROMPT.md', '3. 复验：', '3. 绕过复验：'),
                 ('PROMPT.md', '```text', '```text\n<!-- injected -->'),

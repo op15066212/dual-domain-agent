@@ -7,14 +7,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from examples.audit import VERSIONS, audit_release, write_atlas
+from examples.audit import VERSION, audit_release, write_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Examples(unittest.TestCase):
     def test_release_links_must_point_to_current_project(self):
-        page = ('v' + VERSIONS[-1].replace('.', '-') + '.html').encode('ascii')
+        page = ('v' + VERSION.replace('.', '-') + '.html').encode('ascii')
         live = b'https://op15066212.github.io/dual-domain-agent/' + page
         read = Path.read_bytes
         for name in ('README.md', 'guide.md'):
@@ -32,7 +32,7 @@ class Examples(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, '在线入口'):
                             audit_release(ROOT)
     def test_only_the_live_navigation_can_satisfy_the_release_entry(self):
-        version = VERSIONS[-1]
+        version = VERSION
         live = f'https://op15066212.github.io/dual-domain-agent/v{version.replace(".", "-")}.html'
         wrong = 'https://example.invalid/stale.html'
         originals = Path.read_bytes
@@ -56,36 +56,18 @@ class Examples(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, '在线入口'):
                             audit_release(ROOT)
 
-    def test_atlas_rejects_drift_in_a_version_projection(self):
-        target = ROOT / 'atlas' / 'v1-8.html'
-        read = Path.read_bytes
-        for value in (b'data-atlas-default="9"', b'data-atlas-default="8" data-stale="true"'):
-            with self.subTest(value=value):
-                def changed(file: Path) -> bytes:
-                    content = read(file)
-                    if file == target:
-                        return content.replace(b'data-atlas-default="8"', value, 1)
-                    return content
-                with patch.object(Path, 'read_bytes', changed):
-                    with self.assertRaisesRegex(ValueError, '图谱投影过时.*v1-8.html'):
-                        audit_release(ROOT)
-
-    def test_atlas_writer_checks_current_paths_before_writing(self):
+    def test_atlas_writer_refuses_linked_creator(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             atlas = root / 'atlas'
             atlas.mkdir()
-            for name in ('v1-9.html', 'v2-0.html', 'v2-0.svg'):
-                (atlas / name).write_bytes((ROOT / 'atlas' / name).read_bytes())
-            victim = root / 'retain.html'
+            (atlas / 'v2-0.svg').write_bytes((ROOT / 'atlas/v2-0.svg').read_bytes())
+            victim = root / 'retain.svg'
             victim.write_bytes(b'independent user contents')
-            unsafe = atlas / 'v2-0.html'
-            unsafe.unlink()
-            os.link(victim, unsafe)
-            with self.assertRaisesRegex(ValueError, '不是独立的图谱源页.*v2-0.html'):
+            os.link(victim, root / 'creator.svg')
+            with self.assertRaisesRegex(ValueError, '不是独立的图谱文件.*creator.svg'):
                 write_atlas(root)
             self.assertEqual(victim.read_bytes(), b'independent user contents')
-
 
     def test_entry_points(self):
         for name in ('rotation', 'explore', 'growth', 'handoff', 'audit'):

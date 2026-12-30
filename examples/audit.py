@@ -1,12 +1,11 @@
 """Offline consistency checks for live entry points and design tables (Python 3.10+)."""
-from hashlib import sha256
 import sys
 from pathlib import Path
 
 if __package__:
-    from .release_input import VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
+    from .release_input import VERSION, PROGRAMME, CRITERIA, filename, release_input, require
 else:
-    from release_input import VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
+    from release_input import VERSION, PROGRAMME, CRITERIA, filename, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = [f"1.{i}" for i in range(9)]
@@ -125,71 +124,41 @@ def audit(doc: str, summary: str) -> None:
         require(name in main and total == main[name][-1] and decimal(score) == weighted(name) == target, name + "：加权分")
 
 
-def atlas_pages(source: bytes) -> dict[str, bytes]:
-    """All version URLs serve the same atlas, with different initial selections."""
-    def tag(index: int) -> bytes:
-        return f'<html lang="zh-CN" data-atlas-default="{index}">'.encode('ascii')
-
-    marker = tag(len(VERSIONS) - 1)
-    require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
-            '图谱源页须有唯一的默认版本声明')
-    require(source.count(b'<!doctype html>') == 1 and source.rstrip().endswith(b'</script></html>'),
-            '图谱文档被截断或拼接')
-    require(b"addEventListener('hashchange',init)" in source and
-            b'location.hash=editions[i]' in source, '同页版本导航缺失')
-    return {'atlas/' + filename(v): source.replace(marker, tag(i), 1)
-            for i, v in enumerate(VERSIONS)}
-
-
-def projections(root: Path) -> dict[str, bytes]:
-    def source(name: str) -> bytes:
-        path = root / name
-        require(path.resolve() == path.absolute() and path.is_file() and not path.is_symlink()
-                and path.stat().st_nlink == 1, '不是独立的图谱源页：' + name)
-        return path.read_bytes().replace(b'\r\n', b'\n')
-
-    pages = atlas_pages(source('atlas/v2-0.html'))
-    pages['creator.svg'] = source('atlas/v2-0.svg')
-    return pages
+def current_svg(root: Path) -> bytes:
+    p = root / 'atlas/v2-0.svg'
+    require(p.resolve() == p.absolute() and p.is_file() and p.stat().st_nlink == 1,
+            '不是独立的图谱源文件：atlas/v2-0.svg')
+    return p.read_bytes().replace(b'\r\n', b'\n')
 
 
 def write_atlas(root: Path) -> None:
-    pages = projections(root)
-    pending = []
-    for name, expected in pages.items():
-        path = root / name
-        # Regeneration owns only ordinary projection files, never a linked target.
-        require(path.resolve() == path.absolute() and not path.is_symlink()
-                and (not path.exists() or (path.is_file() and path.stat().st_nlink == 1)),
-                '不是独立的图谱文件：' + name)
-        if not path.exists() or path.read_bytes().replace(b'\r\n', b'\n') != expected.replace(b'\r\n', b'\n'):
-            pending.append((path, expected))
-    for path, expected in pending:
-        path.write_bytes(expected)
-    print(f'更新 {len(pending)} 个图谱投影')
+    """Refresh only the site's compatibility image; never replace a link."""
+    svg = current_svg(root)
+    p = root / 'creator.svg'
+    require(p.resolve() == p.absolute() and not p.is_symlink() and
+            (not p.exists() or (p.is_file() and p.stat().st_nlink == 1)),
+            '不是独立的图谱文件：creator.svg')
+    if not p.exists() or p.read_bytes().replace(b'\r\n', b'\n') != svg:
+        p.write_bytes(svg)
 
 
 def audit_release(root: Path) -> None:
-    """Check current release projections and unchanged historical artifacts."""
     def read(name: str) -> str:
         return (root / name).read_bytes().decode('utf8').replace('\r\n', '\n')
 
     version, _ = release_input(read)
-    require(version == VERSIONS[-1], '提示词版本与图谱不一致')
+    require(version == VERSION, '版本不一致')
     page = read('atlas/' + filename(version))
-    require(f'<title>双域协同 {version} · AWM</title>' in page and PROGRAMME in page and CRITERIA in page and
-            'function awmGraph(' in page and 'href="prompt-2-0.txt"' in page and
-            '<button id="art"' in page and '<span id="graph"></span>' in page and
-            page.index('<button id="art"') < page.index('<article'),
-            '当前图谱缺少纲领、节点图或提示词')
-    require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines() and
-            f'# 双域协同 {version} · ' in read('formal/README.md') and
-            'theorem unreachable_if_observation_differs' in read('formal/AWM.lean'), 'Lean 版本或 AWM 入口不一致')
-    require(sha256(read('atlas/prompt-1-9.txt').strip().encode()).hexdigest() ==
-            'd8fca6f8b20514a66961294ea8ffe11d5592d23a1b9d3f46c27a87486cbc06e2', '历史提示词 1.9 已偏离冻结版本')
-    for name, expected in projections(root).items():
-        require(read(name) == expected.decode('utf8'),
-                '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
+    require(page.count('<!doctype html>') == 1 and page.rstrip().endswith('</html>') and
+            PROGRAMME in page and CRITERIA in page and '可说域' in page and '显形域' in page and
+            '<figure>' in page and '<article>' in page and page.index('<figure>') < page.index('<article>') and
+            'href="prompt-2-0.txt"' in page and "from './graph.mjs'" in page and
+            'id="history"' in page, '当前图谱缺少纲领、双域图或演化记录')
+    require(f'version = "{version}.0"' in read('formal/lakefile.toml') and
+            'theorem transfer_invariant' in read('formal/AWMBridge.lean'), 'Lean 版本或双域入口不一致')
+    require(read('creator.svg').encode('utf8') == current_svg(root), '当前图谱投影过时')
+    require(not any((root / 'atlas').glob('v1-*')) and not (root / 'atlas/prompt-1-9.txt').exists(),
+            '旧站发布材料应退役')
 
 
 if __name__ == "__main__":
@@ -206,6 +175,6 @@ if __name__ == "__main__":
         else:
             require(len(sys.argv) == 1, '用法：python examples/audit.py [--write-atlas | --history]')
             audit_release(ROOT)
-            print(f'PASS {VERSIONS[-1]} release, {len(VERSIONS)} editions')
+            print(f'PASS {VERSION} release; historical mechanisms retained without 1.x site artifacts')
     except (OSError, ValueError, KeyError) as exc:
         raise SystemExit(f'复核失败：{exc}') from exc
