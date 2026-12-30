@@ -369,13 +369,32 @@ structure Import where
   usedTickets : List Nat
   deriving FromJson
 
+/-- The executable fixture returns a successor only with a proof that the actual
+    protocol step holds. The proof is erased when the fixture prints its receipt. -/
+private def resumeObservation (s : State) (p : Checkpoint) :
+    Option { t : State // Step s (.resume p .startObservation inputs) t } := do
+  if phase : s.phase = .recovered p then
+    if check : recoverCheck p (some p) s.view s.live s.usedTickets = true then
+      if focus : s.core.focus = .commission then
+        let next : State := {s with
+          core := AWM.Protocol.next .startObservation s.core inputs
+          phase := .working
+          usedTickets := p.ticket :: s.usedTickets}
+        have edge : AWM.Protocol.step .startObservation s.core inputs next.core :=
+          ⟨focus, ⟨rfl, rfl⟩, rfl⟩
+        some ⟨next, .resume s p phase check (by decide) edge⟩
+      else none
+    else none
+  else none
+
 def importCheckpoint (mode : String) (request : Import) : Json :=
-  let current := if mode = "withdrawn" then invalidated else restored
-  let accepted := recoverCheck request.checkpoint (some checkpoint) current.view current.live request.usedTickets
-  if accepted then
-    Json.mkObj [("accepted", toJson true), ("focus", toJson continued.core.focus.id),
-      ("remaining", toJson continued.core.remaining), ("usedTickets", toJson (request.checkpoint.ticket :: request.usedTickets))]
-  else Json.mkObj [("accepted", toJson false)]
+  let base := if mode = "withdrawn" then invalidated else restored
+  let current := {base with usedTickets := request.usedTickets}
+  match resumeObservation current request.checkpoint with
+  | some result => Json.mkObj [
+      ("accepted", toJson true), ("focus", toJson result.val.core.focus.id),
+      ("remaining", toJson result.val.core.remaining), ("usedTickets", toJson result.val.usedTickets)]
+  | none => Json.mkObj [("accepted", toJson false)]
 
 end Demo
 
