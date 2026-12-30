@@ -40,6 +40,9 @@ assert.ok(dashed.outerX > solid.outerX && dashed.top < solid.top && dashed.botto
 assert.deepEqual(inheritance.map(row => row.version), Array.from({length:10}, (_, i) => '1.' + i));
 assert.ok(inheritance.every(row => protocol.nodes.some(n => n.id === row.node)));
 assert.match(transitions.find(edge => edge.id === 'finishViaComparison')?.requires ?? '', /另有原题验收回执/);
+assert.deepEqual(protocol.evidenceDemo.map(row => row.usable), [true, true, false, false, false, true]);
+assert.deepEqual(transitions.filter(edge => edge.to === 'reuse').map(edge => edge.from), ['diagnose', 'deliver']);
+assert.ok(transitions.filter(edge => edge.to === 'reuse').every(edge => edge.requires.includes('证据账支持')));
 assert.match(transitions.find(edge => edge.id === 'directDelivery')?.requires ?? '', /独立整体验收/);
 for (const [name, title, story] of walkthrough) {
   assert.ok(labels.includes(name) && title && story);

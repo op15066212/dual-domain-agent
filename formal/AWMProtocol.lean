@@ -1,4 +1,5 @@
 import AWMLoop
+import AWMEvidence
 
 /-! The canonical 2.0 atlas: labelled transitions, not instructions to change the
 world. Inputs about authorization, observed artifacts and budgets are supplied
@@ -56,10 +57,10 @@ def Node.note : Node → String
 def nodes : List Node := [.commission, .understand, .observe, .model, .trial, .prove, .check, .compare, .diagnose, .deliver, .reuse, .grow]
 
 inductive Edge where
-  | readWish | startObservation | hypothesize | prepareProof | tryArtifact | checkArtifact | testPrediction | returnCounter | useProof | useCheck | inspectMismatch | finishViaComparison | documentReuse | assessGrowth | reframe | retestTransfer | directDelivery
+  | readWish | startObservation | hypothesize | prepareProof | tryArtifact | checkArtifact | testPrediction | returnCounter | useProof | useCheck | inspectMismatch | finishViaComparison | documentReuse | assessGrowth | reframe | retestTransfer | directDelivery | reuseDelivered
   deriving DecidableEq, Repr
 
-def edges : List Edge := [.readWish, .startObservation, .hypothesize, .prepareProof, .tryArtifact, .checkArtifact, .testPrediction, .returnCounter, .useProof, .useCheck, .inspectMismatch, .finishViaComparison, .documentReuse, .assessGrowth, .reframe, .retestTransfer, .directDelivery]
+def edges : List Edge := [.readWish, .startObservation, .hypothesize, .prepareProof, .tryArtifact, .checkArtifact, .testPrediction, .returnCounter, .useProof, .useCheck, .inspectMismatch, .finishViaComparison, .documentReuse, .assessGrowth, .reframe, .retestTransfer, .directDelivery, .reuseDelivered]
 
 structure EdgeView where
   id : String
@@ -74,24 +75,27 @@ def Edge.view : Edge → EdgeView
   | .hypothesize => ⟨"hypothesize", .understand, .model, "用解释区分原话与推断", "提出候选，不确认为事实"⟩
   | .prepareProof => ⟨"prepareProof", .model, .prove, "前提写明；推导已有核验", "得到条件结论，不认定现实符合"⟩
   | .tryArtifact => ⟨"tryArtifact", .observe, .trial, "试探获准且保留原题预算", "动手试作并记录结果"⟩
-  | .checkArtifact => ⟨"checkArtifact", .trial, .check, "观测来源可追溯，已有独立核验", "保留检查结果和适用范围"⟩
+  | .checkArtifact => ⟨"checkArtifact", .trial, .check, "观测来源可追溯，已有独立核验", "保留复验；符合当前证据代次方可恢复支持"⟩
   | .testPrediction => ⟨"testPrediction", .model, .trial, "当版预测；试探获准且有预算", "把事先预测交给试作"⟩
   | .returnCounter => ⟨"returnCounter", .trial, .model, "当版同题的独验反例", "提出替代模型，不冒充已验证"⟩
   | .useProof => ⟨"useProof", .prove, .compare, "当版推导已核，且预测与观察同题", "并列条件推导和实测结果"⟩
   | .useCheck => ⟨"useCheck", .check, .compare, "独验记录与当版预测同题", "分开该次符合和该次否定"⟩
   | .inspectMismatch => ⟨"inspectMismatch", .compare, .diagnose, "预测被反驳，或证据还不足", "查测量、规则、适用范围；仅撤回失据结论"⟩
   | .finishViaComparison => ⟨"finishViaComparison", .compare, .deliver, "当版同题符合，另有原题验收回执", "兑现原题；额外成果另验"⟩
-  | .documentReuse => ⟨"documentReuse", .diagnose, .reuse, "版本、范围、依赖匹配，且未退役", "记录可复用的内容和边界"⟩
+  | .documentReuse => ⟨"documentReuse", .diagnose, .reuse, "版本、范围、依赖匹配；证据账支持，且未退役", "记录可复用的内容和边界"⟩
   | .assessGrowth => ⟨"assessGrowth", .deliver, .grow, "留出任务与旧任务在同口径、同预算复验", "只在实测范围报告成长"⟩
-  | .reframe => ⟨"reframe", .diagnose, .understand, "诊断有记录；无独验反例不升版", "返回理解；修订模型不改委托"⟩
+  | .reframe => ⟨"reframe", .diagnose, .understand, "诊断有记录；无独验反例不升版", "撤回失效依赖再返回理解；模型修订不改委托"⟩
   | .retestTransfer => ⟨"retestTransfer", .grow, .observe, "迁移条件已记录，试探获准且有预算", "换条件复验，不外推原结论"⟩
   | .directDelivery => ⟨"directDelivery", .observe, .deliver, "已有正确对象、当前版本的独立整体验收", "简单任务直接兑现，不强制建模"⟩
+
+  | .reuseDelivered => ⟨"reuseDelivered", .deliver, .reuse, "版本、范围、依赖匹配；证据账支持，且未退役", "交付后只沉淀经核验且仍适用的方法"⟩
 
 structure State where
   focus : Node
   work : AWM.Loop.Workspace
   remaining : Nat
   reserve : Nat
+  ledger : AWM.Evidence.Ledger
 
 structure Inputs where
   commissionRecorded : Bool
@@ -109,6 +113,9 @@ structure Inputs where
   reuseVersion : Bool
   reuseScope : Bool
   reuseDependencies : Bool
+  claimId : Nat
+  changedDependencies : List AWM.Evidence.Key
+  recheck : Option AWM.Evidence.Recheck
   retired : Bool
   before : AWM.Dual.Comparison
   after : AWM.Dual.Comparison
@@ -139,17 +146,39 @@ def guard : Edge → State → Inputs → Prop
   | .useCheck, s, c => c.observationRecorded = true ∧ SameTrial s c
   | .inspectMismatch, s, c => c.prediction.revision = s.work.revision ∧ AWM.Loop.compare c.prediction c.observation ≠ .agrees
   | .finishViaComparison, s, c => SameTrial s c ∧ AWM.Loop.compare c.prediction c.observation = .agrees ∧ AWM.Loop.mayDeliver s.work c.receipt = true
-  | .documentReuse, _, c => AWM.Dual.reusable c.reuseVersion c.reuseScope c.reuseDependencies c.retired = true
+  | .documentReuse, s, c | .reuseDelivered, s, c =>
+      AWM.Dual.reusable c.reuseVersion c.reuseScope c.reuseDependencies c.retired = true ∧
+      (s.ledger c.claimId).usable = true
   | .assessGrowth, _, c => AWM.Dual.warranted c.before c.after (c.independentComparison = true) (c.revisionTested = true)
   | .reframe, _, c => c.diagnosisRecorded = true
   | .retestTransfer, s, c => c.transferRecorded = true ∧ CanTry s c
   | .directDelivery, s, c => AWM.Loop.mayDeliver s.work c.receipt = true
 
-/-- Focus changes do not execute real operations and do not issue receipts. -/
+private def counterRecorded (s : State) (c : Inputs) : AWM.Evidence.Ledger :=
+  s.ledger.recordCounter c.claimId ⟨.trial c.prediction.frame.trial, DualDomain.good, []⟩
+
+def updateEvidence (e : Edge) (s : State) (c : Inputs) : AWM.Evidence.Ledger :=
+  match e with
+  | .returnCounter | .inspectMismatch =>
+    if c.prediction.revision = s.work.revision ∧ AWM.Loop.compare c.prediction c.observation = .refuted
+    then counterRecorded s c else s.ledger
+  | .reframe =>
+    if c.prediction.revision = s.work.revision ∧ AWM.Loop.compare c.prediction c.observation = .refuted
+    then (counterRecorded s c).withdraw (.trial c.prediction.frame.trial :: c.changedDependencies)
+    else s.ledger.withdraw c.changedDependencies
+  | .checkArtifact =>
+    match c.recheck with
+    | some r =>
+      if r.claimId = c.claimId ∧ r.support.origin = .trial c.observation.frame.trial
+      then s.ledger.recheck s.work.promise s.work.revision r else s.ledger
+    | none => s.ledger
+  | _ => s.ledger
+
+/-- Formal updates do not execute real operations and do not issue receipts. -/
 def next (e : Edge) (s : State) (c : Inputs) : State :=
   ⟨e.view.target,
     if e = .reframe then AWM.Loop.revise s.work c.prediction c.observation else s.work,
-    if e.view.target = .trial then s.remaining - c.trialCost else s.remaining, s.reserve⟩
+    if e.view.target = .trial then s.remaining - c.trialCost else s.remaining, s.reserve, updateEvidence e s c⟩
 
 def step (e : Edge) (s : State) (c : Inputs) (t : State) : Prop :=
   s.focus = e.view.source ∧ guard e s c ∧ t = next e s c
@@ -182,6 +211,49 @@ theorem delivery_edges_require_receipt {e s c t} (h : step e s c t)
   cases e <;> simp [Edge.view] at endpoint
   · exact h.2.1.2.2
   · exact h.2.1
+
+theorem recheck_step_needs_provenance {s c t} (h : step .checkArtifact s c t)
+    (wasPending : (s.ledger c.claimId).pending = true)
+    (cleared : (t.ledger c.claimId).pending = false) :
+    ∃ r, c.recheck = some r ∧ r.claimId = c.claimId ∧
+      r.support.origin = .trial c.observation.frame.trial ∧
+      r.accepts s.work.promise s.work.revision (s.ledger c.claimId) = true := by
+  rw [show t = next .checkArtifact s c from h.2.2] at cleared
+  cases receipt : c.recheck with
+  | none =>
+    simp [next, updateEvidence, receipt, wasPending] at cleared
+  | some r =>
+    by_cases matched : r.claimId = c.claimId ∧ r.support.origin = .trial c.observation.frame.trial
+    · by_cases valid : r.accepts s.work.promise s.work.revision (s.ledger c.claimId) = true
+      · exact ⟨r, rfl, matched.1, matched.2, valid⟩
+      · have route : (next .checkArtifact s c).ledger c.claimId =
+            (s.ledger c.claimId).recheck s.work.promise s.work.revision r := by
+          change updateEvidence .checkArtifact s c c.claimId = _
+          rw [updateEvidence, receipt]
+          dsimp only
+          simp only [matched.1, matched.2, eq_self, and_self, ite_true, AWM.Evidence.Ledger.recheck]
+        rw [route] at cleared
+        simp [AWM.Evidence.Claim.recheck, valid, wasPending] at cleared
+    · simp [next, updateEvidence, receipt, matched, wasPending] at cleared
+theorem reuse_edges_require_live_support {e s c t} (h : step e s c t)
+    (usingClaim : t.focus = .reuse) : (s.ledger c.claimId).usable = true := by
+  have endpoint := (step_respects_endpoints h).2.symm.trans usingClaim
+  cases e <;> simp [Edge.view] at endpoint
+  · exact h.2.1.2
+  · exact h.2.1.2
+
+theorem revision_withdrawal_blocks_tested_claim {e s c t} (h : step e s c t)
+    (changed : t.work.revision ≠ s.work.revision) : (t.ledger c.claimId).usable = false := by
+  obtain ⟨edge, counter⟩ := revision_change_requires_live_counter h changed
+  rw [show t = next e s c from h.2.2, edge]
+  have hc : c.prediction.revision = s.work.revision ∧
+      AWM.Loop.compare c.prediction c.observation = .refuted := counter
+  simp only [next, updateEvidence, hc, ite_true, counterRecorded,
+    AWM.Evidence.Ledger.withdraw, AWM.Evidence.Ledger.recordCounter]
+  simp only [true_and, ite_true, AWM.Evidence.Ledger.withdraw, AWM.Evidence.Ledger.recordCounter]
+  apply AWM.Evidence.cutting_recorded_counter_blocks_reuse
+  · rfl
+  · simp
 
 theorem trial_edges_keep_reserve {e s c t} (h : step e s c t)
     (there : t.focus = .trial) :
@@ -291,7 +363,8 @@ def historyJson : List Json :=
 
 def certificate : Json :=
   Json.mkObj [("version", toJson "2.0"), ("nodes", toJson (nodes.map nodeJson)),
-    ("edges", toJson (edges.map edgeJson)), ("history", toJson historyJson)]
+    ("edges", toJson (edges.map edgeJson)), ("history", toJson historyJson),
+    ("evidenceDemo", toJson AWM.Evidence.demoJson)]
 
 #print axioms step_preserves_commission
 #print axioms revision_change_requires_live_counter
@@ -302,5 +375,7 @@ def certificate : Json :=
 #print axioms run_delivery_receipt_age
 #print axioms diagram_closed
 #print axioms history_connected
+#print axioms reuse_edges_require_live_support
+#print axioms revision_withdrawal_blocks_tested_claim
 
 end AWM.Protocol

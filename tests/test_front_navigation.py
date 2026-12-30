@@ -38,7 +38,10 @@ class FrontNavigation(unittest.TestCase):
         svg = files['v2-0.svg'].decode().strip()
         self.assertIn('<!-- atlas-diagram:start -->' + svg + '<!-- atlas-diagram:end -->', page)
         section = page.split('<!-- atlas-protocol:start -->', 1)[1].split('<!-- atlas-protocol:end -->', 1)[0]
-        self.assertEqual(section.count('<li>'), 27)
+        self.assertEqual(section.count('<li>'), 34)
+        self.assertIn('证据撤回与重新复验（Lean 合成案例）', section)
+        self.assertIn('旧反例撤回，结论不自动恢复</strong>：暂不能复用', section)
+        self.assertIn('交付后只沉淀经核验且仍适用的方法', section)
         self.assertIn('当版同题符合，另有原题验收回执', section)
         self.assertIn(PROGRAMME, page)
         self.assertIn(CRITERIA, page)

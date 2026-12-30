@@ -9,7 +9,7 @@
 | 1.2 前提审查 | 题目表述不一定暴露真正约束 | 竞争模型和区分试验；`insufficient_view`。 |
 | 1.3 三类修订 | 改办法、改判据、补证据作用不同 | 偏差诊断与 `counterexample_refutes_fit`；分类本身须审实际事例。 |
 | 1.4 追溯方法 | 借用出处不等于验证适用性 | 记录版本、范围和依赖；`reusable` 与迁移的交换律。 |
-| 1.5 支持关系 | 旧版反证失效不等于新版通过 | 支持关系撤回；`revision_coverage`、`repair_preserves_independent_support`、`DualDomain.no_automatic_restore`。 |
+| 1.5 支持关系 | 旧版反证失效不等于新版通过 | 支持关系撤回；`revision_coverage`、`repair_preserves_independent_support`、`AWM.Evidence.withdrawing_live_counter_requires_recheck`、`AWM.Evidence.independent_support_survives`。 |
 | 1.6 造物 | 创造的副成果不能替代原题 | 两条交付记录；`extras_do_not_change_delivery`。 |
 | 1.7 预算与退役 | 零成本追问不收敛；旧工具退役后不自动复活 | `bounded_trials`、`DualDomain.reserve_step`、`retired_not_reusable`。 |
 | 1.8 成长 | 保存过工具不等于换题能用 | 可比预算下检验旧任务和新任务；`Growth.accepted`、`growth_rejects_regression`。 |

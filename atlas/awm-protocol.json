@@ -38,7 +38,7 @@
     {
       "from": "trial",
       "id": "checkArtifact",
-      "purpose": "保留检查结果和适用范围",
+      "purpose": "保留复验；符合当前证据代次方可恢复支持",
       "requires": "观测来源可追溯，已有独立核验",
       "to": "check"
     },
@@ -88,7 +88,7 @@
       "from": "diagnose",
       "id": "documentReuse",
       "purpose": "记录可复用的内容和边界",
-      "requires": "版本、范围、依赖匹配，且未退役",
+      "requires": "版本、范围、依赖匹配；证据账支持，且未退役",
       "to": "reuse"
     },
     {
@@ -101,7 +101,7 @@
     {
       "from": "diagnose",
       "id": "reframe",
-      "purpose": "返回理解；修订模型不改委托",
+      "purpose": "撤回失效依赖再返回理解；模型修订不改委托",
       "requires": "诊断有记录；无独验反例不升版",
       "to": "understand"
     },
@@ -118,6 +118,39 @@
       "purpose": "简单任务直接兑现，不强制建模",
       "requires": "已有正确对象、当前版本的独立整体验收",
       "to": "deliver"
+    },
+    {
+      "from": "deliver",
+      "id": "reuseDelivered",
+      "purpose": "交付后只沉淀经核验且仍适用的方法",
+      "requires": "版本、范围、依赖匹配；证据账支持，且未退役",
+      "to": "reuse"
+    }
+  ],
+  "evidenceDemo": [
+    {
+      "label": "有两条独立于彼此的支持时，可用",
+      "usable": true
+    },
+    {
+      "label": "只撤失效依据，另一条支持仍可用",
+      "usable": true
+    },
+    {
+      "label": "收到当前反例，暂停复用",
+      "usable": false
+    },
+    {
+      "label": "旧反例撤回，结论不自动恢复",
+      "usable": false
+    },
+    {
+      "label": "重放上次复验，仍不可用",
+      "usable": false
+    },
+    {
+      "label": "当前对象、版本和证据代次均匹配的独验，可重新支持",
+      "usable": true
     }
   ],
   "history": [

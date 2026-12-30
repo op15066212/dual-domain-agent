@@ -25,6 +25,7 @@ const edgeLayout = {
  reframe:['M86 741H36V249H84',violet,true],
  retestTransfer:['M1114 854H1190V249H1117',violet,true],
  directDelivery:['M1114 275H1173V751H1117',make],
+ reuseDelivered:['M727 750H600V852H475',say],
 };
 export const nodes = protocol.nodes.map(({id,label,note}) => {
  const [x,y,w,c] = nodeLayout[id];

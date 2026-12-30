@@ -42,7 +42,11 @@ def protocol_markup(data: bytes) -> str:
     history = section('演化史在 2.0 的落点', (
         (row['version'] + ' ' + row['label'], labels[row['node']]) for row in protocol['history']
     ))
-    return transitions + history
+    demo = section('证据撤回与重新复验（Lean 合成案例）', (
+        (row['label'], '允许复用' if row['usable'] else '暂不能复用')
+        for row in protocol['evidenceDemo']
+    ))
+    return transitions + history + demo
 
 
 def site_files(root: Path) -> dict[str, bytes]:
