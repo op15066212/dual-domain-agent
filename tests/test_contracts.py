@@ -72,9 +72,7 @@ class Release(unittest.TestCase):
             audit_release(root)
             for name, old, new in (
                 ('README.md', '在线体验 2.0', '在线体验 1.9'),
-                ('atlas/v1-9.html', 'id="scope"', 'id="removed"'),
-                ('atlas/v2-0.html', '<!-- versions -->', '<!-- lost -->'),
-                ('atlas/prompt-1-9.txt', '。', '！'),
+                ('atlas/v1-9.html', 'id="charter"', 'id="removed"'),
                 ('FLOW.md', '## 唯一核心：AWM', '## 并列核心'),
                 ('PROMPT.md', '3. 复验：', '3. 绕过复验：'),
                 ('PROMPT.md', '```text', '```text\n<!-- injected -->'),

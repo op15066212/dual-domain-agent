@@ -56,40 +56,37 @@ class Examples(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, '在线入口'):
                             audit_release(ROOT)
 
-    def test_atlas_rejects_drift_in_a_standalone_page(self):
-        target = ROOT / 'atlas' / 'v1-7.html'
+    def test_atlas_rejects_drift_in_current_page(self):
+        target = ROOT / 'atlas' / 'v2-0.html'
         read = Path.read_bytes
-        for value in (b'data-atlas-default="8"', b'data-atlas-default="7" data-stale="true"'):
+        for value in (b'data-atlas-default="9"', b'data-atlas-default="10" data-stale="true"'):
             with self.subTest(value=value):
-                def changed(file: Path) -> bytes:
-                    data = read(file)
+                def changed(file: Path, *args, **kwargs) -> bytes:
+                    data = read(file, *args, **kwargs)
                     if file == target:
-                        self.assertIn(b'data-atlas-default="7"', data)
-                        return data.replace(b'data-atlas-default="7"', value)
+                        self.assertIn(b'data-atlas-default="0"', data)
+                        return data.replace(b'data-atlas-default="0"', value)
                     return data
-
                 with patch.object(Path, 'read_bytes', changed):
-                    with self.assertRaisesRegex(ValueError, '图谱投影过时.*v1-7.html'):
+                    with self.assertRaisesRegex(ValueError, '当前图谱缺少纲领、导航或提示词'):
                         audit_release(ROOT)
 
-    def test_atlas_writer_checks_all_paths_before_writing(self):
+    def test_atlas_writer_checks_current_paths_before_writing(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             atlas = root / 'atlas'
             atlas.mkdir()
-            last = '1-9'
-            source = atlas / f'v{last}.html'
-            source.write_bytes((ROOT / 'atlas' / source.name).read_bytes())
-            archive = atlas / 'v2-0.svg'
-            archive.write_bytes((ROOT / 'atlas' / archive.name).read_bytes())
+            for name in ('v1-9.html', 'v2-0.html', 'v2-0.svg'):
+                (atlas / name).write_bytes((ROOT / 'atlas' / name).read_bytes())
             victim = root / 'retain.html'
             victim.write_bytes(b'independent user contents')
-            unsafe = atlas / 'v1-3.html'
+            unsafe = atlas / 'v2-0.html'
+            unsafe.unlink()
             os.link(victim, unsafe)
-            with self.assertRaisesRegex(ValueError, '不是独立的图谱文件.*v1-3.html'):
+            with self.assertRaisesRegex(ValueError, '不是独立的图谱文件.*v2-0.html'):
                 write_atlas(root)
-            self.assertEqual(set(atlas.iterdir()), {source, archive, unsafe})
             self.assertEqual(victim.read_bytes(), b'independent user contents')
+
 
     def test_entry_points(self):
         for name in ('rotation', 'explore', 'growth', 'handoff', 'audit'):

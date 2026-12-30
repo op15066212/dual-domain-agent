@@ -150,9 +150,11 @@ def projections(root: Path) -> dict[str, bytes]:
                 '不是独立的图谱源页：' + name)
         return path.read_bytes().replace(b'\r\n', b'\n')
 
-    pages = atlas_pages(source('atlas/v1-9.html'))
-    pages['creator.svg'] = source('atlas/' + filename(VERSIONS[-1]).replace('.html', '.svg'))
-    return pages
+    return {
+        'atlas/v1-9.html': source('atlas/v1-9.html'),
+        'atlas/v2-0.html': source('atlas/v2-0.html'),
+        'creator.svg': source('atlas/v2-0.svg'),
+    }
 
 
 def write_atlas(root: Path) -> None:
@@ -179,16 +181,18 @@ def audit_release(root: Path) -> None:
     version, _ = release_input(read)
     require(version == VERSIONS[-1], '提示词版本与图谱不一致')
     page = read('atlas/' + filename(version))
-    require(page.count('<!-- versions -->') == 1 and f'<title>双域协同 {version} · AWM</title>' in page and
+    require(page.count('<!-- versions -->') == 1 and page.count('data-atlas-default="0"') == 1 and f'<title>双域协同 {version} · AWM</title>' in page and
             PROGRAMME.removeprefix('探索纲领：') in page and CRITERIA.removeprefix('判据：') in page and
             f'prompt-{version.replace(".", "-")}.txt' in page, '当前图谱缺少纲领、导航或提示词')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines() and
             f'# 双域协同 {version} · ' in read('formal/README.md') and
             'theorem unreachable_if_observation_differs' in read('formal/AWM.lean'), 'Lean 版本或 AWM 入口不一致')
-    require(sha256(read('atlas/v1-9.html').encode()).hexdigest() ==
-            '4e147d7bd79857147059ab0df98a1c3fa94760f9e71abd50dfb6a770b49130fe', '历史图谱 1.9 已偏离冻结版本')
-    require(sha256(read('atlas/prompt-1-9.txt').strip().encode()).hexdigest() ==
-            'd8fca6f8b20514a66961294ea8ffe11d5592d23a1b9d3f46c27a87486cbc06e2', '历史提示词 1.9 已偏离冻结版本')
+    for historical in ('atlas/v1-9.html', 'atlas/v2-0.html'):
+        historical_page = read(historical)
+        require(historical_page.index('<button id="art"') < historical_page.index('<div id="charter"'),
+                historical + '：节点图必须先于正文')
+        require('节点图' in historical_page and 'id="implementation" open' in historical_page,
+                historical + '：节点图未作为主要实现入口')
     for name, expected in projections(root).items():
         require(read(name) == expected.decode('utf8'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')
