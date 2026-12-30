@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -23,7 +24,7 @@ class FrontNavigation(unittest.TestCase):
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
         self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
                                      'graph.mjs', 'case-walkthrough.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt',
-                                     'awm-certificate.json', 'awm-protocol.json', 'proof-demo.mjs'})
+                                     'awm-certificate.json', 'awm-protocol.json', 'awm-lifecycle.json', 'proof-demo.mjs'})
         page = files['index.html'].decode()
         self.assertIn(f'<h1>{QUESTION}</h1>', page)
         self.assertLess(page.index(f'<h1>{QUESTION}</h1>'), page.index(PROGRAMME))
@@ -34,11 +35,14 @@ class FrontNavigation(unittest.TestCase):
         self.assertIn('synthetic-budget-shortcut', proof_data)
         self.assertIn('id="protocol-details"', page)
         self.assertIn('awm-protocol.json', page)
+        self.assertIn('href="awm-lifecycle.json"', page)
         self.assertIn('data-edge="directDelivery"', files['v2-0.svg'].decode())
         svg = files['v2-0.svg'].decode().strip()
         self.assertIn('<!-- atlas-diagram:start -->' + svg + '<!-- atlas-diagram:end -->', page)
         section = page.split('<!-- atlas-protocol:start -->', 1)[1].split('<!-- atlas-protocol:end -->', 1)[0]
-        self.assertEqual(section.count('<li>'), 34)
+        lifecycle = json.loads(files['awm-lifecycle.json'])
+        self.assertEqual(section.count('<li>'), 34 + len(lifecycle['cases']))
+        self.assertEqual(section.count('data-lifecycle='), len(lifecycle['transitions']))
         self.assertIn('证据撤回与重新复验（Lean 合成案例）', section)
         self.assertIn('旧反例撤回，结论不自动恢复</strong>：暂不能复用', section)
         self.assertIn('交付后只沉淀经核验且仍适用的方法', section)
