@@ -4,9 +4,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .release_input import HISTORY, VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
+    from .release_input import VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
 else:
-    from release_input import HISTORY, VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
+    from release_input import VERSIONS, PROGRAMME, CRITERIA, filename, release_input, require
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = [f"1.{i}" for i in range(9)]
@@ -126,35 +126,31 @@ def audit(doc: str, summary: str) -> None:
 
 
 def atlas_pages(source: bytes) -> dict[str, bytes]:
-    """One atlas and one navigation model. URLs differ only by initial selection."""
-    def tag(version: str) -> bytes:
-        minor = version.split('.')[1]
-        return f'<html lang="zh-CN" data-atlas-default="{minor}">'.encode('ascii')
+    """All version URLs serve the same atlas, with different initial selections."""
+    def tag(index: int) -> bytes:
+        return f'<html lang="zh-CN" data-atlas-default="{index}">'.encode('ascii')
 
-    marker = tag(HISTORY[-1])
+    marker = tag(len(VERSIONS) - 1)
     require(source.count(marker) == 1 and source.count(b'data-atlas-default=') == 1,
             '图谱源页须有唯一的默认版本声明')
-    require('<title>双域协同 1.9 · '.encode() in source and
-            all(f'id="{key}"'.encode() in source for key in ('wish', 'handoff', 'scope', 'proposal')),
-            '1.9 标题或实验缺失')
-    require(b'location.pathname' in source and b'location.hash' in source and
-            b"addEventListener('hashchange'" in source, '同页导航缺失')
-    return {f'atlas/v{v.replace(".", "-")}.html': source.replace(marker, tag(v), 1)
-            for v in HISTORY}
+    require(source.count(b'<!doctype html>') == 1 and source.rstrip().endswith(b'</script></html>'),
+            '图谱文档被截断或拼接')
+    require(b"addEventListener('hashchange',init)" in source and
+            b'location.hash=editions[i]' in source, '同页版本导航缺失')
+    return {'atlas/' + filename(v): source.replace(marker, tag(i), 1)
+            for i, v in enumerate(VERSIONS)}
 
 
 def projections(root: Path) -> dict[str, bytes]:
     def source(name: str) -> bytes:
         path = root / name
-        require(path.resolve() == path.absolute() and path.is_file() and not path.is_symlink(),
-                '不是独立的图谱源页：' + name)
+        require(path.resolve() == path.absolute() and path.is_file() and not path.is_symlink()
+                and path.stat().st_nlink == 1, '不是独立的图谱源页：' + name)
         return path.read_bytes().replace(b'\r\n', b'\n')
 
-    return {
-        'atlas/v1-9.html': source('atlas/v1-9.html'),
-        'atlas/v2-0.html': source('atlas/v2-0.html'),
-        'creator.svg': source('atlas/v2-0.svg'),
-    }
+    pages = atlas_pages(source('atlas/v2-0.html'))
+    pages['creator.svg'] = source('atlas/v2-0.svg')
+    return pages
 
 
 def write_atlas(root: Path) -> None:
@@ -181,17 +177,16 @@ def audit_release(root: Path) -> None:
     version, _ = release_input(read)
     require(version == VERSIONS[-1], '提示词版本与图谱不一致')
     page = read('atlas/' + filename(version))
-    require(page.count('<!-- versions -->') == 1 and f'<title>双域协同 {version} · AWM</title>' in page and
-            PROGRAMME.removeprefix('探索纲领：') in page and CRITERIA.removeprefix('判据：') in page and
-            f'prompt-{version.replace(".", "-")}.txt' in page, '当前图谱缺少纲领、导航或提示词')
+    require(f'<title>双域协同 {version} · AWM</title>' in page and PROGRAMME in page and CRITERIA in page and
+            'function awmGraph(' in page and 'href="prompt-2-0.txt"' in page and
+            '<button id="art"' in page and '<span id="graph"></span>' in page and
+            page.index('<button id="art"') < page.index('<article'),
+            '当前图谱缺少纲领、节点图或提示词')
     require(f'version = "{version}.0"' in read('formal/lakefile.toml').splitlines() and
             f'# 双域协同 {version} · ' in read('formal/README.md') and
             'theorem unreachable_if_observation_differs' in read('formal/AWM.lean'), 'Lean 版本或 AWM 入口不一致')
-    for historical in ('atlas/v1-9.html', 'atlas/v2-0.html'):
-        historical_page = read(historical)
-        require(historical_page.index('<button id="art"') < historical_page.index('<article') and
-                '<span id="graph"></span>' in historical_page,
-                historical + '：节点图未作为主要实现入口')
+    require(sha256(read('atlas/prompt-1-9.txt').strip().encode()).hexdigest() ==
+            'd8fca6f8b20514a66961294ea8ffe11d5592d23a1b9d3f46c27a87486cbc06e2', '历史提示词 1.9 已偏离冻结版本')
     for name, expected in projections(root).items():
         require(read(name) == expected.decode('utf8'),
                 '图谱投影过时：' + name + '；运行 python examples/audit.py --write-atlas')

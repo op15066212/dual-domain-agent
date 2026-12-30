@@ -56,19 +56,18 @@ class Examples(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, '在线入口'):
                             audit_release(ROOT)
 
-    def test_atlas_rejects_drift_in_current_page(self):
-        target = ROOT / 'atlas' / 'v2-0.html'
+    def test_atlas_rejects_drift_in_a_version_projection(self):
+        target = ROOT / 'atlas' / 'v1-8.html'
         read = Path.read_bytes
-        for value in (b'<!-- lost -->', b'<!-- stale -->'):
+        for value in (b'data-atlas-default="9"', b'data-atlas-default="8" data-stale="true"'):
             with self.subTest(value=value):
-                def changed(file: Path, *args, **kwargs) -> bytes:
-                    data = read(file, *args, **kwargs)
+                def changed(file: Path) -> bytes:
+                    content = read(file)
                     if file == target:
-                        self.assertIn(b'<!-- versions -->', data)
-                        return data.replace(b'<!-- versions -->', value)
-                    return data
+                        return content.replace(b'data-atlas-default="8"', value, 1)
+                    return content
                 with patch.object(Path, 'read_bytes', changed):
-                    with self.assertRaisesRegex(ValueError, '当前图谱缺少纲领、导航或提示词'):
+                    with self.assertRaisesRegex(ValueError, '图谱投影过时.*v1-8.html'):
                         audit_release(ROOT)
 
     def test_atlas_writer_checks_current_paths_before_writing(self):
@@ -83,7 +82,7 @@ class Examples(unittest.TestCase):
             unsafe = atlas / 'v2-0.html'
             unsafe.unlink()
             os.link(victim, unsafe)
-            with self.assertRaisesRegex(ValueError, '不是独立的图谱文件.*v2-0.html'):
+            with self.assertRaisesRegex(ValueError, '不是独立的图谱源页.*v2-0.html'):
                 write_atlas(root)
             self.assertEqual(victim.read_bytes(), b'independent user contents')
 

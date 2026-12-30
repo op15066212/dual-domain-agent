@@ -23,11 +23,15 @@ class FrontNavigation(unittest.TestCase):
         page = files['index.html'].decode()
         self.assertIn(PROGRAMME.removeprefix('探索纲领：'), page)
         self.assertIn(CRITERIA.removeprefix('判据：'), page)
-        self.assertLess(page.index('href="v1-9.html"'), page.index('href="v2-0.html"'))
-        self.assertIn('href="v2-0.html" aria-current="page"', page)
-        history = files['v1-9.html'].decode()
-        self.assertIn('<a href="v2-0.html">2.0 · AWM →</a>', history)
-        self.assertNotIn('/blob/main/PROMPT.md', history)
+        self.assertIn('location.hash=editions[i]', page)
+        self.assertNotIn('2.0 · AWM →</a>', page)
+        self.assertNotIn('/blob/main/PROMPT.md', page)
+        versions = [f'v1-{minor}.html' for minor in range(10)] + ['v2-0.html']
+        for index, filename in enumerate(versions):
+            with self.subTest(filename=filename):
+                marker = b'data-atlas-default="10"'
+                self.assertEqual(files[filename], files['index.html'].replace(
+                    marker, f'data-atlas-default="{index}"'.encode(), 1))
         self.assertEqual(len([p for p in files if p.startswith('v') and p.endswith('.html')]), 11)
 
     def test_release_rejects_ambiguous_prompt_label(self):

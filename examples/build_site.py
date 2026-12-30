@@ -3,15 +3,13 @@ from pathlib import Path
 from stat import S_ISREG
 
 if __package__:
-    from .release_input import HISTORY, VERSIONS, filename, release_input, require
+    from .audit import atlas_pages
+    from .release_input import filename, release_input
 else:
-    from release_input import HISTORY, VERSIONS, filename, release_input, require
+    from audit import atlas_pages
+    from release_input import filename, release_input
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_NAV = '<nav aria-label="切换版本"></nav>'
-LATEST_NAV = '<!-- versions -->'
-REPO = 'https://github.com/op15066212/dual-domain-agent/blob/'
-FROZEN_1_9 = '8f16637e3d76770d25e23f96531ee2cf024492e3'
 
 
 def site_files(root: Path) -> dict[str, bytes]:
@@ -19,23 +17,8 @@ def site_files(root: Path) -> dict[str, bytes]:
         return (root / name).read_text(encoding='utf8')
 
     version, body = release_input(read)
-    files = {}
-    for label in VERSIONS:
-        page = filename(label)
-        source = read('atlas/' + page)
-        if label in HISTORY:
-            require(source.count(ARCHIVE_NAV) == 1, f'{page}：缺少历史版导航')
-            source = source.replace(ARCHIVE_NAV, ARCHIVE_NAV +
-                f'<a href="{filename(version)}">{version} · AWM →</a>', 1)
-            source = source.replace(REPO + 'main/PROMPT.md', REPO + FROZEN_1_9 + '/PROMPT.md')
-        else:
-            require(source.count(LATEST_NAV) == 1, f'{page}：缺少当前版导航标记')
-            items = []
-            for v in VERSIONS:
-                current = ' aria-current="page"' if v == label else ''
-                items.append(f'<a href="{filename(v)}"{current}>{v}</a>')
-            source = source.replace(LATEST_NAV, '<nav aria-label="版本">' + ' '.join(items) + '</nav>', 1)
-        files[page] = source.encode('utf8')
+    files = {Path(path).name: data for path, data in
+             atlas_pages(read('atlas/' + filename(version)).encode('utf8')).items()}
     files['index.html'] = files[filename(version)]
     files[f'prompt-{version.replace(".", "-")}.txt'] = (body.strip() + '\n').encode('utf8')
     files['prompt-1-9.txt'] = (root / 'atlas/prompt-1-9.txt').read_bytes()
