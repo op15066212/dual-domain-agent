@@ -70,6 +70,17 @@ theorem decisive_iff {World Reading Action : Type}
 
 #print axioms decisive_iff
 
+/-- An extensional solver sees only the answers to permitted queries.
+This includes adaptive deterministic programs that terminate on both inputs. -/
+theorem same_oracle {World Query Reading Action : Type}
+    (read : World → Query → Reading) (a b : World)
+    (agree : ∀ q, read a q = read b q)
+    (solve : (Query → Reading) → Action) :
+    solve (read a) = solve (read b) :=
+  congrArg solve (funext agree)
+
+#print axioms same_oracle
+
 structure Workspace where
   promise : Nat
   revision : Nat
