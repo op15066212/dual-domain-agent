@@ -34,6 +34,7 @@
 
 - [工作契约](FLOW.md) · [自用提示词](PROMPT.md) · [覆盖与边界](COVERAGE.md) · [完整示例](guide.md)
 - [证据结构](MODELS.md) · [决定性区别](REVIEW-RELATIONS.md) · [验收与边界](review.md)
+- [下一次试探怎么选](probes.md) · 运行 `python -B -m examples.probe`，比较先查便宜项与先保住判别能力的结果。
 - [Lean 4](formal/) · [1.0–1.9 继承账](HISTORY.md) · [AWM 论文](https://arxiv.org/abs/2610.40503v2)
 
 ![双域协同 2.0：可说域和显形域双向往返](creator.svg)

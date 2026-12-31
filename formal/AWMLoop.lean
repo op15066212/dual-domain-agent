@@ -56,6 +56,20 @@ theorem trial_distinguishes (p q : Prediction) (o : Observation)
   cases hp : p.answer <;> cases hq : q.answer <;> cases ho : o.answer <;>
     simp_all [compare]
 
+/-- One reading suffices exactly when no pair needing different actions
+can produce that same reading. No frequency or independence assumption. -/
+theorem decisive_iff {World Reading Action : Type}
+    (possible : World → Reading → Prop) (act : World → Action) :
+    (∀ r a b, possible a r → possible b r → act a = act b) ↔
+    (∀ a b, act a ≠ act b → ∀ r, possible a r → ¬ possible b r) := by
+  constructor
+  · intro uniform a b different r ha hb
+    exact different (uniform r a b ha hb)
+  · intro disjoint r a b ha hb
+    exact Classical.byContradiction fun different => disjoint a b different r ha hb
+
+#print axioms decisive_iff
+
 structure Workspace where
   promise : Nat
   revision : Nat
