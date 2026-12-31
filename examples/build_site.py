@@ -75,6 +75,33 @@ def coverage_markup(source: str) -> str:
     ) + '</dl>'
 
 
+def origin_markup(history: str) -> str:
+    """Render only the case's headings, paragraphs and attributed quotations."""
+    _, start, tail = history.partition("\n## 构思阶段\n")
+    case, end, _ = tail.partition("\n## 十次设计\n")
+    if not start or not end:
+        raise ValueError("形成案例缺少标题或分界")
+    return case_markup(case, "origin", "### ", "### ")
+
+
+def case_markup(case: str, anchor: str, heading: str, subheading: str) -> str:
+    blocks = case.strip().split("\n\n")
+    if not blocks[0].startswith(heading):
+        raise ValueError("案例标题缺失")
+    title = escape(blocks[0].removeprefix(heading))
+    parts = [f'<h2 id="{anchor}-title">{title}</h2>']
+    for block in blocks[1:]:
+        if block.startswith(subheading):
+            parts.append(f'<h3>{escape(block.removeprefix(subheading))}</h3>')
+        elif block.startswith("> "):
+            paragraphs = block[2:].split("\n>\n> ")
+            quoted = "".join(f'<p>{escape(line)}</p>' for line in paragraphs)
+            parts.append(f'<blockquote>{quoted}</blockquote>')
+        else:
+            parts.append(f'<p>{escape(block)}</p>')
+    return "\n".join(parts)
+
+
 def site_files(root: Path) -> dict[str, bytes]:
     def read(name: str) -> str:
         return (root / name).read_text(encoding='utf8')
@@ -86,6 +113,8 @@ def site_files(root: Path) -> dict[str, bytes]:
     page = include(files[name].decode('utf8'), 'diagram', files[f'v{edition}.svg'].decode('utf8').strip())
     page = include(page, 'protocol', protocol_markup(files['awm-protocol.json'], files['awm-lifecycle.json']))
     page = include(page, 'coverage', coverage_markup(read('COVERAGE.md')))
+    page = include(page, 'origin', origin_markup(read('双域协同架构演化历史.md')))
+    page = include(page, 'misread', case_markup(read('misread.md'), 'misread', '# ', '## '))
     files[name] = files['index.html'] = page.encode('utf8')
     files[f'prompt-{edition}.txt'] = (body.strip() + '\n').encode('utf8')
     return files
