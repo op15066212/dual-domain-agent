@@ -36,6 +36,7 @@
 - [配套案例｜词都记住了，却把“我怎样指导 AI”读错了](misread.md) · 用四个问题检查摘要是否保留了同用和先后。
 - [工作契约](FLOW.md) · [自用提示词](PROMPT.md) · [覆盖与边界](COVERAGE.md) · [完整示例](guide.md)
 - [证据结构](MODELS.md) · [决定性区别](REVIEW-RELATIONS.md) · [验收与边界](review.md)
+- [双域互反律与莫比乌斯交接](REVIEW-RELATIONS.md#双域互反律) · 两份原件需要不同决定，交接时最少要保留哪些区别？
 - [只看最后一帧会漏掉什么](review.md#只看最后一帧会漏掉什么) · 先写下预测，再用重试记录检查自己的判据。
 - [下一次试探怎么选](probes.md) · 运行 `python -B -m examples.probe`，比较先查便宜项与先保住判别能力的结果。
 - [菜单里没有关键观察时怎么办](discovery.md) · 三槽盲测、逐次回执与核验反例。
