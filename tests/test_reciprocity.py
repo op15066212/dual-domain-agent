@@ -11,6 +11,35 @@ def recoverable(reports, decisions):
     return True
 
 
+class Continuation(unittest.TestCase):
+    def test_minimal_states_and_updates(self):
+        # An independent oracle reads the full history, including duplicates.
+        histories = [''.join(xs) for n in range(6) for xs in product('EA', repeat=n)]
+
+        def signature(history):
+            return tuple('E' in history + w and 'A' in history + w
+                         for w in ('', 'E', 'A'))
+
+        def advance(state, event):
+            return state | {'E': 1, 'A': 2}[event]
+
+        states = []
+        for history in histories:
+            state = 0
+            for event in history:
+                state = advance(state, event)
+            states.append(state)
+            for w in histories:
+                result = state
+                for event in w:
+                    result = advance(result, event)
+                self.assertEqual(result == 3, signature(history + w)[0], (history, w))
+        signatures = [signature(x) for x in histories]
+        self.assertEqual(len(set(signatures)), 4)
+        self.assertTrue(recoverable(states, signatures))
+        self.assertFalse(recoverable([s[0] for s in signatures], signatures))
+
+
 class Reciprocity(unittest.TestCase):
     def test_evidence_not_just_last_frame(self):
         # Counts of one request on screen. None means a missing observation.
