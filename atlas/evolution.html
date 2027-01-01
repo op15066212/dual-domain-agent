@@ -123,7 +123,7 @@
 <small>可以另造观察办法，不能替用户改掉承诺。提议怎样检验，不等于能自行判定成功。</small></details>
 </div>
 </details>
-<p>1.0 至 1.9 的核心是可废止推理。到 2.0，AWM 才成为唯一核心理论。<a href="v2-0.html#origin" target="_top">阅读形成案例</a></p><div class="foot"><a target="_blank" rel="noopener" id="ref">版本原文 ↗</a><a id="save">下载流程图 SVG ↓</a><span id="zoomTip">点图放大</span></div></article></main><footer><button id="back">← 上一版</button><span id="legend">双域协同：可说域把判断说清，显形域把想法做出来。可废止推理允许新证据改变判断。</span><button id="next">下一版 →</button></footer><dialog aria-label="双域协同流程图"><button id="close">关闭 ×</button><div></div></dialog>
+<p>双域协同 2.0 以 AWM 为唯一核心理论。<a href="v2-0.html#origin" target="_top">阅读形成案例</a></p><div class="foot"><a target="_blank" rel="noopener" id="ref">版本原文 ↗</a><a id="save">下载流程图 SVG ↓</a><span id="zoomTip">点图放大</span></div></article></main><footer><button id="back">← 上一版</button><span id="legend">双域协同：可说域把判断说清，显形域把想法做出来。证据变化时，复查依赖它的判断。</span><button id="next">下一版 →</button></footer><dialog aria-label="双域协同流程图"><button id="close">关闭 ×</button><div></div></dialog>
 <style>#tag{color:#a63b1c;font-weight:700}#tip{margin:0 0 14px;color:#435c58}#task{margin-top:15px;font-weight:600}#intro{color:#203938}#proof{color:#00605d;font-weight:600}#result{min-height:0}.row strong{font:600 14px/1.4 sans-serif;width:86px}.opts{margin-top:10px}article{font-size:16px}#art{max-width:100%}.foot{margin-top:14px}#graph text{user-select:none}footer span{max-width:70%}h1{font-size:clamp(24px,2vw,35px)}@media(max-width:830px){main{display:flex;flex-direction:column}article{width:100%}footer span{max-width:100%}.row{gap:6px}.row strong{width:72px}}</style>
 <style>
 #proposal label,#proposal legend{display:block;color:#005b57;font-weight:650;margin-top:12px}
@@ -246,14 +246,14 @@ function workflow(i,active=''){
   g+='<g transform="translate(0 116)">';
  }
  const y=later?914:804;node(600,y,412,'独立核验',0,'对照原话、实物与反例',sea);node(225,y,262,'追溯方法',4,'来源、借用与条件');node(975,y,262,'检查支持关系',5,'找漏边，查独立依据');arrow('M361 '+(y+45)+'H388',4,false,true);arrow('M812 '+(y+45)+'H839',5,false,true);
- g+=label(600,y+133,'可废止推理   ·   '+(i>=5?'依据失效时局部撤回，反例消失后重新核对支持':'判断可以接受、修订或撤回；缺证不能当作完成'),22,purple,650);
+ g+=label(600,y+133,'修正判断   ·   '+(i>=5?'依据失效时局部撤回，反例消失后重新核对支持':'判断可以接受、修订或撤回；缺证不能当作完成'),22,purple,650);
  const b=y+198;[240,600,960].forEach(x=>arrow('M'+x+' '+(y+150)+'v42',x===960&&later?6:-1));node(240,b,286,'修订',0);node(600,b,286,'交付原题',0);node(960,b,286,later?'留下创造':'说明阻碍',later?6:0,'',later?fire:faint);
  if(i>=3){node(148,b+115,166,'改做法',3);node(343,b+115,166,'改判据',3);node(538,b+115,166,'补证据',3);arrow('M156 '+(b+70)+'V'+(b+110),3);arrow('M304 '+(b+70)+'V'+(b+110),3);arrow('M360 '+(b+71)+'V'+(b+89)+'H538V'+(b+110),3);}
  if(i>=1)arrow('M97 '+(b+53)+(discover?'H28V-97H446V-79':'H28V151H446V169'),1,true,false,purple);
  arrow('M97 '+(b+21)+'H63V'+(discover?694:i>=7?810:683)+'H'+(later?138:124),-1,true,false,sea);arrow('M355 '+(b-3)+'V'+(y+149),-1,true,false,purple);
  if(later){node(918,b+107,368,'复用与再问',6,i===6?'换题检查适用范围':i===9?'RSI · 换观察，复验改进方法':'查版本、依赖与退役状态',fire);arrow('M960 '+(b+71)+'V'+(b+102),6);arrow('M1102 '+(b+157)+(discover?'H1168V568H1067':i>=7?'H1168V684H1067':'H1168V616H746V639'),6,true,false,fire);if(pre){node(600,b+236,352,'成长检验',8);arrow('M918 '+(b+201)+'V'+(b+268)+'H782',8)}}else if(i<3)g+=label(600,b+147,'通过才交付；出现新反例时，重开相关判断。',24,ink,600);
  if(discover)g+='</g></g>';
- const f=H-74;g+=label(220,f,'强模型',24,sea,700)+label(600,f,'动态证据图',24,ink,700)+label(980,f,'独立框架',24,fire,700);arrow('M330 '+(f-9)+'H469',-1,false,true);arrow('M731 '+(f-9)+'H870',-1,false,true);g+=label(600,H-22,discover?'实线：工作与证据　虚线：按需回访　｜　创造自由 · 发现愿望 · 保护所珍视 · 独立裁决 · 理解可推翻':'实线：工作与证据流向　　虚线：按需回访　　唯一元理论：可废止推理',21,faint);return g+'</g></svg>'}
+ const f=H-74;g+=label(220,f,'强模型',24,sea,700)+label(600,f,'动态证据图',24,ink,700)+label(980,f,'独立框架',24,fire,700);arrow('M330 '+(f-9)+'H469',-1,false,true);arrow('M731 '+(f-9)+'H870',-1,false,true);g+=label(600,H-22,discover?'实线：工作与证据　虚线：按需回访　｜　创造自由 · 发现愿望 · 保护所珍视 · 独立裁决 · 理解可推翻':'实线：工作与证据流向　　虚线：按需回访　　按证据修正判断',21,faint);return g+'</g></svg>'}
 
 // 新窗口有通过记录。只有委托决定旧窗口是否属于本次验收。
 function review(need, plan, evidence, permission) {
