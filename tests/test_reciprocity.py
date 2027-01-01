@@ -40,6 +40,30 @@ class Continuation(unittest.TestCase):
         self.assertFalse(recoverable([s[0] for s in signatures], signatures))
 
 
+class PartialContinuation(unittest.TestCase):
+    def test_common_observations_miss_an_unavailable_action(self):
+        pending = {'': 'unfinished', 'inspect': 'unfinished'}
+        received = {**pending, 'return': 'unknown'}
+        self.assertTrue(all(pending[w] == received[w] for w in pending.keys() & received.keys()))
+        self.assertNotEqual(pending.keys(), received.keys())
+
+    def test_permission_and_outcome_must_both_survive(self):
+        # Each possible continuation is forbidden, allowed but unknown, or decided.
+        forbidden = object()
+        actions = ('inspect', 'return', 'inspect/return')
+        cases = []
+        for values in product((forbidden, 'unknown', 'done'), repeat=len(actions)):
+            if values[0] is forbidden and values[2] is not forbidden:
+                continue
+            cases.append({a: v for a, v in zip(actions, values) if v is not forbidden})
+        for x, y in product(cases, repeat=2):
+            same_domain = x.keys() == y.keys()
+            same_shared = all(x[w] == y[w] for w in x.keys() & y.keys())
+            restored = all(x.get(w, forbidden) == y.get(w, forbidden) for w in actions)
+            self.assertEqual(restored, same_domain and same_shared)
+        self.assertFalse(recoverable(['same', 'same'], [forbidden, 'unknown']))
+
+
 class Reciprocity(unittest.TestCase):
     def test_evidence_not_just_last_frame(self):
         # Counts of one request on screen. None means a missing observation.
