@@ -12,6 +12,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class BuildSite(unittest.TestCase):
+    def test_research_questions_are_published_once_in_order(self):
+        page = site_files(ROOT)['index.html'].decode()
+        self.assertIn('href="#research"', page)
+        section = page.split('<article id="research"', 1)[1].split('</article>', 1)[0]
+        questions = [line[4:] for line in (ROOT / 'README.md').read_text(encoding='utf8')
+                     .split('## 双域协同 2.0 的研究问题\n', 1)[1].split('\n## ', 1)[0].splitlines()
+                     if line.startswith('### ') and line.endswith('？')]
+        self.assertEqual(len(set(questions)), 6)
+        self.assertEqual([line.split('，')[0] for line in questions], [
+            '一个世界为了永久逃离', '一个世界需要保留多少信息', '每个局部都可以成立的世界',
+            '一个世界为了创造不同的未来', '一个观察者为了辨认这些不同的未来', '世界能够创造的差异',
+        ])
+        positions = []
+        for question in questions:
+            self.assertEqual(page.count(question), 1)
+            positions.append(section.index(f'<h3>{question}</h3>'))
+        self.assertEqual(positions, sorted(positions))
+
     def test_origin_predicts_variation_and_preserves_the_invariant(self):
         files = site_files(ROOT)
         page = files['index.html'].decode()

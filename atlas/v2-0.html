@@ -178,10 +178,10 @@ dialog::backdrop{background:#0c2629a6}
 #connection{font-weight:600}
 #principles .prose>strong{letter-spacing:.08em}
 #history li a{white-space:nowrap}
-:is(#origin,#misread){max-width:46rem;margin-inline:auto;line-height:1.85;overflow-wrap:anywhere}
-:is(#origin,#misread) h3{margin-top:2em;line-height:1.5}
-:is(#origin,#misread) blockquote{margin:1em 0;padding:.35em 1em;border-inline-start:3px solid #137568;background:#edf6f1}
-:is(#origin,#misread) blockquote p{margin:.4em 0}
+:is(#origin,#misread,#research){max-width:46rem;margin-inline:auto;line-height:1.85;overflow-wrap:anywhere}
+:is(#origin,#misread,#research) h3{margin-top:2em;line-height:1.5}
+:is(#origin,#misread,#research) blockquote{margin:1em 0;padding:.35em 1em;border-inline-start:3px solid #137568;background:#edf6f1}
+:is(#origin,#misread,#research) blockquote p{margin:.4em 0}
 .prose [id=protocol-list] li{padding:.55rem 0;border-bottom:1px dotted var(--line)}
 .prose details[open]{padding-bottom:.8rem}
 @media(max-width:1300px){
@@ -273,6 +273,7 @@ dialog::backdrop{background:#0c2629a6}
    <p>简单规则如何产生复杂世界，而复杂世界又为什么无法任意逃离自身的结构？</p>
    <div class="actions">
     <a class="primary" href="#map">探索交互图谱 <span aria-hidden="true">↓</span></a>
+    <a class="secondary" href="#research">研究六问</a>
     <a class="secondary" href="prompt-2-0.txt">取用提示词 <span aria-hidden="true">↗</span></a>
    </div>
   </article>
@@ -336,6 +337,10 @@ dialog::backdrop{background:#0c2629a6}
    </details>
   </div>
  </section>
+ <article id="research" class="chapter" aria-labelledby="research-title">
+  <!-- atlas-research:start --><h2 id="research-title">双域协同 2.0 的研究问题</h2>
+  <p><a href="../README.md#双域协同-20-的研究问题">阅读研究六问</a></p><!-- atlas-research:end -->
+ </article>
  <section class="chapter reading" id="proof">
   <div><span class="eyebrow">证明与边界</span><h2>什么已经得到证明？</h2></div>
   <div class="prose">

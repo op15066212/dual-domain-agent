@@ -113,6 +113,11 @@ def site_files(root: Path) -> dict[str, bytes]:
     page = include(files[name].decode('utf8'), 'diagram', files[f'v{edition}.svg'].decode('utf8').strip())
     page = include(page, 'protocol', protocol_markup(files['awm-protocol.json'], files['awm-lifecycle.json']))
     page = include(page, 'coverage', coverage_markup(read('COVERAGE.md')))
+    questions = read('README.md').split('\n## 双域协同 2.0 的研究问题\n')
+    if len(questions) != 2:
+        raise ValueError('研究问题章节缺失或重复')
+    research = '## 双域协同 2.0 的研究问题\n' + questions[1].split('\n## ', 1)[0]
+    page = include(page, 'research', case_markup(research, 'research', '## ', '### '))
     page = include(page, 'origin', origin_markup(read('双域协同架构演化历史.md')))
     page = include(page, 'misread', case_markup(read('misread.md'), 'misread', '# ', '## '))
     files[name] = files['index.html'] = page.encode('utf8')
