@@ -12,6 +12,17 @@ def recoverable(reports, decisions):
 
 
 class Continuation(unittest.TestCase):
+    def test_one_step_cannot_certify_future_equivalence(self):
+        # Both drafts allow preview. Only the second observation, a source
+        # check after preview, exposes the missing origin of the second draft.
+        histories = [
+            {'': 'draft', 'preview': 'draft', 'preview/check': verdict}
+            for verdict in ('verified', 'unknown')
+        ]
+        short = [tuple(h[k] for k in ('', 'preview')) for h in histories]
+        self.assertTrue(recoverable(short, short))
+        self.assertFalse(recoverable(short, [h['preview/check'] for h in histories]))
+
     def test_minimal_states_and_updates(self):
         # An independent oracle reads the full history, including duplicates.
         histories = [''.join(xs) for n in range(6) for xs in product('EA', repeat=n)]
@@ -41,6 +52,22 @@ class Continuation(unittest.TestCase):
 
 
 class PartialContinuation(unittest.TestCase):
+    def test_preview_cannot_stand_in_for_delivery(self):
+        # Same authorized work, recipient and ticket. The sender retains the
+        # right to submit only until the first actual attempt.
+        traces = [
+            (('preview',), 'submit'),
+            (('preview', 'attempt'), 'check original receipt'),
+            (('preview', 'attempt', 'received'), 'check takeover'),
+            (('preview', 'attempt', 'received', 'started'), 'inspect output'),
+        ]
+        events, actions = zip(*traces)
+        self.assertFalse(recoverable(['prepared'] * len(events), actions))
+        for marker in ('attempt', 'received', 'started'):
+            without = [tuple(e for e in row if e != marker) for row in events]
+            self.assertFalse(recoverable(without, actions))
+        self.assertTrue(recoverable(events, actions))
+
     def test_common_observations_miss_an_unavailable_action(self):
         pending = {'': 'unfinished', 'inspect': 'unfinished'}
         received = {**pending, 'return': 'unknown'}

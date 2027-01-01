@@ -24,7 +24,9 @@
 
 前两行的末帧完全相同。只保存重载结果，两位复核者都会失去区分它们的依据。按正文去重又会误删第三行的合法提交。
 
-在仓库根目录运行 `python -B -m unittest discover -s tests -p test_retry_review.py -v`，复跑[对照测试](tests/test_retry_review.py)。这里假设记录覆盖全部可见帧，并且请求身份可从提交记录独立取得。缺帧时保留未知。
+在仓库根目录运行 `python -B -m unittest discover -s tests -p test_retry_review.py -v`，复跑[对照测试](tests/test_retry_review.py)。这里假设记录覆盖全部可见帧，并且请求身份可从提交记录独立取得。缺帧时，已经看见的重复或重载后缺失仍能判定违约。记录最早**看见**违约的帧，缺口可能藏着更早的违约。其余不完整记录保留未知。
+
+例如，第一帧缺失，第二帧出现 (A, A)，重载后只剩 (A)。第二帧足以要求修复。若第二帧也只见 (A)，就要补取第一帧才能判断全程是否合格。
 
 </details>
 

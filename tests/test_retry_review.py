@@ -3,13 +3,15 @@ import unittest
 
 
 def first_violation(frames, successful):
-    """Check uniqueness throughout and exact membership after reload."""
+    """Return the first observed violation. Only complete traces can pass."""
+    for index, frame in enumerate(frames, 1):
+        if frame is not None and len(frame) != len(set(frame)):
+            return index
+    if frames and frames[-1] is not None and set(frames[-1]) != successful:
+        return len(frames)
     if not frames or None in frames:
         raise ValueError("incomplete trace")
-    for index, frame in enumerate(frames, 1):
-        if len(frame) != len(set(frame)):
-            return index
-    return None if set(frames[-1]) == successful else len(frames)
+    return None
 
 
 class RetryReview(unittest.TestCase):
@@ -28,6 +30,15 @@ class RetryReview(unittest.TestCase):
 
     def test_missing_after_reload(self):
         self.assertEqual(first_violation([('A',), ('A',), ()], {'A'}), 3)
+
+    def test_observed_failure_survives_missing_frames(self):
+        for frames, observed in (
+            ([None, ('A', 'A'), ('A',)], 2),
+            ([('A', 'A'), None, None], 1),
+            ([None, ('A',), ()], 3),
+        ):
+            with self.subTest(frames=frames):
+                self.assertEqual(first_violation(frames, {'A'}), observed)
 
     def test_missing_evidence(self):
         for frames in ([], [('A',), None, ('A',)]):
