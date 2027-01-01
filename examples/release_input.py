@@ -72,6 +72,10 @@ def approved_prompt(prompt: str) -> tuple[str, str]:
     require(CORE in raw and all(raw.count(f'\n{i}. {s}：') == 1 for i, s in enumerate(STEPS, 1)),
             '提示词缺少唯一核心或完整的 AWM 循环')
     require(all(part in raw for part in ('可说域', '显形域', '探索域负责', '交付域负责')), '提示词缺少双域或工作职责')
+    for label in ('事实唯一', '规则唯一', '契约唯一', '差异保真', '持续反查'):
+        entries = [line.removeprefix(f'- {label}。').strip() for line in raw.splitlines()
+                   if line.startswith(f'- {label}。')]
+        require(len(entries) == 1 and entries[0], f'提示词落实原则缺失、空白或重复：{label}')
     return VERSION, raw
 
 
@@ -85,6 +89,7 @@ def release_input(read: Callable[[str], str]) -> tuple[str, str]:
     require(has_front_link(read('README.md'), 'README.md', '取用纯文本提示词',
                            SITE + f'prompt-{version.replace(".", "-")}.txt', version), '首页提示词入口缺失、混版或不唯一')
     flow = read('FLOW.md')
+    require('](PROMPT.md)' in flow, '工作契约缺少提示词正本链接')
     for name in ('README.md', 'FLOW.md'):
         require(read(name).count(MARKDOWN) == 1, f'{name}：纲领全文缺失、重复或混版')
     require(flow.startswith(f'# 双域协同 {version} · ') and
