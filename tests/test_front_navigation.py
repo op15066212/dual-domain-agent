@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from examples.build_site import site_files
-from examples.release_input import PLAIN, CRITERIA, QUESTION, PROGRAMME, SITE, has_front_link, release_input
+from examples.release_input import PLAIN, CRITERIA, QUESTION, STRUCTURE_QUESTION, PROGRAMME, SITE, has_front_link, release_input
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,7 +38,10 @@ class FrontNavigation(unittest.TestCase):
                                      'awm-certificate.json', 'awm-protocol.json', 'awm-lifecycle.json', 'proof-demo.mjs'})
         page = files['index.html'].decode()
         self.assertIn(f'<h1>{QUESTION}</h1>', page)
-        self.assertLess(page.index(f'<h1>{QUESTION}</h1>'), page.index(PROGRAMME))
+        self.assertEqual(body.count(STRUCTURE_QUESTION), 1)
+        self.assertEqual(page.count(STRUCTURE_QUESTION), 1)
+        self.assertLess(page.index(f'<h1>{QUESTION}</h1>'), page.index(STRUCTURE_QUESTION))
+        self.assertLess(page.index(STRUCTURE_QUESTION), page.index(PROGRAMME))
         self.assertIn('现实里却出现一条合法捷径', page)
         self.assertIn('id="shortcut-certificate"', page)
         self.assertIn("import './proof-demo.mjs'", page)

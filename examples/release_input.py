@@ -39,11 +39,13 @@ VERSION = '2.0'
 SITE = 'https://op15066212.github.io/dual-domain-agent/'
 CORE = '把 AWM（Algebraic World Model）当成唯一核心理论。'
 QUESTION = '在陌生世界中，如何从无知走向可靠的知识，理解其结构，证明其成立的条件，认识其边界，并使每一步都可修正？'
+STRUCTURE_QUESTION = '简单规则如何产生复杂世界，而复杂世界又为什么无法任意逃离自身的结构？'
 PROGRAMME = '持续试探、检验与修正。'
 CRITERIA = '少特设，保区别，跨域稳定，高压缩。'
 CHARTER = (
     CORE,
     '核心问题\n' + QUESTION,
+    STRUCTURE_QUESTION,
     '探索纲领\n' + PROGRAMME,
     '在变化中发现不变，在复杂中寻找简洁，在差异中发现统一，在统一中保留关键区别。',
     '寻求更自然、更普遍、更简洁、更可靠的世界图景。',
