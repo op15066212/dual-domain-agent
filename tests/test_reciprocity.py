@@ -11,6 +11,42 @@ def recoverable(reports, decisions):
     return True
 
 
+class IndependentCorrespondence(unittest.TestCase):
+    def test_round_trip_can_preserve_the_wrong_labels(self):
+        from itertools import permutations
+
+        original = dict(zip('ABCD', range(7, 11)))
+        for rows in permutations(original.values()):
+            mapping = dict(zip(original, rows))
+            inverse = {row: key for key, row in mapping.items()}
+            self.assertEqual(set(rows), set(original.values()))
+            self.assertTrue(all(inverse[mapping[k]] == k for k in original))
+            # A withdrawal is specified by the original ledger, independently
+            # of the candidate mapping. Compare both orders for each key.
+            detected = set()
+            for k in original:
+                left = {mapping[x] for x in original if x != k}
+                right = set(rows) - {original[k]}
+                if left != right:
+                    detected.add(k)
+            self.assertEqual(detected, {k for k in original if original[k] != mapping[k]})
+            self.assertEqual(not detected, mapping == original)
+
+    def test_pairwise_overlap_is_not_a_common_source(self):
+        from itertools import combinations
+
+        records = [{'a', 'b'}, {'b', 'c'}, {'c', 'a'}]
+        self.assertTrue(all(x & y for x, y in combinations(records, 2)))
+        self.assertFalse(set.intersection(*records))
+        # With independent sources allowed, every record has a witness.
+        self.assertTrue(all(records))
+        self.assertEqual(set.intersection(*records[:2]), {'b'})
+        # A partial list need not exclude another shared source.
+        completed = [choices | {'d'} for choices in records]
+        self.assertEqual(set.intersection(*completed), {'d'})
+        self.assertEqual(set.intersection(*completed[:2]), {'b', 'd'})
+
+
 class Continuation(unittest.TestCase):
     def test_one_step_cannot_certify_future_equivalence(self):
         # Both drafts allow preview. Only the second observation, a source
