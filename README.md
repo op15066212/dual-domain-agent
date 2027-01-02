@@ -1,6 +1,6 @@
 # 双域协同 2.0 · AWM
 
-[在线体验 2.0](https://op15066212.github.io/dual-domain-agent/v2-0.html) · [取用纯文本提示词](https://op15066212.github.io/dual-domain-agent/prompt-2-0.txt) · [读 1.0–1.9 演化记录](双域协同架构演化历史.md) · [事实、表示与路径](AWM-facts-representations-paths.md)
+[在线体验 2.0](https://op15066212.github.io/dual-domain-agent/v2-0.html) · [取用纯文本提示词](https://op15066212.github.io/dual-domain-agent/prompt-2-0.txt) · [读 1.0–1.9 演化记录](双域协同架构演化历史.md) · [事实、表示与路径](AWM-facts-representations-paths.md) · [研究地图](AWM-map.md)
 
 把 AWM（Algebraic World Model）当成唯一核心理论。
 
