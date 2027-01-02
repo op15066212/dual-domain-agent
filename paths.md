@@ -69,6 +69,10 @@ Lean 4 的内建等式 `x = y` 属于 `Prop`。由于定义上的证明无关性
 
 继续阅读[怎样复用一个构造](guide.md#怎样复用一个构造)和[双域互反律](REVIEW-RELATIONS.md#双域互反律)。
 
+## 用整数轨道复查
+
+[八种未来，四条来路](orbit-cases.md)把两个问题分开。相同的粗略记录可以掩盖下一轮的差异。到达相同的精确整数以后，未来却完全相同，来路上的最低值仍可能不同。这里比较的是确定规则下的有向轨迹。
+
 ## 参考资料
 
 - A. Grothendieck，[Pursuing Stacks，第 I 卷](https://smf.emath.fr/sites/default/files/2022-06/DM20-version-def__sample.pdf)，法国数学会样章及编者导言。重点看弱无穷群胚与同伦型的联系。
