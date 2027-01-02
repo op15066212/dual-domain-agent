@@ -12,6 +12,32 @@ def recoverable(reports, decisions):
 
 
 class IndependentCorrespondence(unittest.TestCase):
+    def test_transport_through_two_views(self):
+        from itertools import permutations
+
+        source = ('A', 'B', 'C')
+        direct = {key: index for index, key in enumerate(source)}
+        for middle in permutations(source):
+            for order in permutations(range(3)):
+                final = tuple(middle[i] for i in order)
+                via = {key: order.index(middle.index(key)) for key in source}
+                self.assertEqual(via == direct, final == source)
+                for key in source:
+                    self.assertEqual(final[via[key]], key)
+                if final == ('A', 'C', 'B'):
+                    self.assertEqual(via['A'], direct['A'])
+                    self.assertNotEqual(via['B'], direct['B'])
+                if middle != source and final == source:
+                    self.assertTrue(any(middle[i] != key for key, i in direct.items()))
+
+    def test_same_content_with_different_undo_boundaries(self):
+        histories = [('A', 'B', 'C'), ('A', 'D', 'C')]
+        visible = [h[-1] for h in histories]
+        self.assertFalse(recoverable(visible, [h[-2] for h in histories]))
+        self.assertTrue(recoverable(visible, [h[0] for h in histories]))
+        self.assertTrue(recoverable([(h[-1], h[-2]) for h in histories],
+                                    [h[-2] for h in histories]))
+
     def test_round_trip_can_preserve_the_wrong_labels(self):
         from itertools import permutations
 
