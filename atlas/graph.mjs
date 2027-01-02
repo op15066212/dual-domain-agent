@@ -56,8 +56,8 @@ function edge(path,c=ink,feedback=false){
 
 export function graph(active=''){
  const defs=colors.map((c,i)=>`<marker id="arrow-${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('');
- let svg=`<svg xmlns="${ns}" viewBox="0 0 1200 952" width="1200" height="952" role="img" aria-label="AWM 双域协同节点图"><title>双域协同 2.0 · AWM</title><desc>可说域把预测送给显形域；显形域把作品、结果与反例送回可说域。共同核验后，交付原题或沿依赖修正模型。</desc><defs>${defs}</defs><rect width="1200" height="952" fill="#faf8ef"/><g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="${ink}">`;
- svg+=text(600,31,'双域协同 2.0  /  AWM 唯一核心理论','font-size="27" font-weight="750"');
+ let svg=`<svg xmlns="${ns}" viewBox="0 0 1200 952" width="1200" height="952" role="img" aria-label="AWM 双域协同节点图"><title>双域协同 2.0 · AWM</title><desc>可说域把预测送给显形域；显形域把作品、结果与反例送回可说域。按授权选择路径。独立验收后可交付。出现反例，沿依赖修正。成长另验。</desc><defs>${defs}</defs><rect width="1200" height="952" fill="#faf8ef"/><g font-family="Microsoft YaHei, PingFang SC, sans-serif" fill="${ink}">`;
+ svg+=text(600,31,'双域协同 2.0 · 从委托到核验','font-size="27" font-weight="750"');
  svg+='<rect x="67" y="143" width="425" height="373" rx="16" fill="#e8f2ec"/><rect x="708" y="143" width="425" height="373" rx="16" fill="#f7eae0"/>';
  svg+=text(280,180,'可说域 · 模型、预测、证明',`font-size="24" fill="${say}" font-weight="750"`)+text(920,180,'显形域 · 作品、试作、体验',`font-size="24" fill="${make}" font-weight="750"`);
  checkLayout();
@@ -66,8 +66,12 @@ export function graph(active=''){
  }
  svg+=text(600,346,'预测指导试作',`font-size="20" fill="${say}"`);
  svg+=text(600,416,'同题反例促成建模',`font-size="19" fill="${make}"`);
- svg+=text(600,570,'先核同题、版本和独验',`font-size="18" fill="${violet}"`);
- svg+=text(1070,680,'交付另验',`font-size="17" fill="${make}"`);
+ svg+=text(600,544,'核对对象、版本与独立证据',`font-size="18" fill="${violet}"`);
+ svg+=text(1017,610,'已有独立整体验收',`font-size="17" fill="${make}"`);
+ svg+=text(249,660,'反例或证据不足',`font-size="18" fill="${say}"`);
+ svg+=text(988,660,'符合且原题已验收',`font-size="18" fill="${make}"`);
+ svg+=text(1038,801,'另做迁移对照',`font-size="17" fill="${make}"`);
+ svg+=text(164,801,'核版本与依赖',`font-size="17" fill="${say}"`);
  for(const [name,x,y,w,note,c,id] of nodes){
   const selected=active===name;
   svg+=`<g data-node="${name}" data-node-id="${id}"><rect x="${x-w/2}" y="${y}" width="${w}" height="73" rx="13" fill="${selected?'#cce9df':'#fffdf5'}" stroke="${c}" stroke-width="${selected?4:2}"/>`;
@@ -75,5 +79,6 @@ export function graph(active=''){
   if(selected) svg+=`<circle cx="${x+w/2-15}" cy="${y+13}" r="6" fill="${say}"/>`;
   svg+='</g>';
  }
- return svg+text(600,929,'实线：工作与证据　　虚线：反例、撤回与跨域重验　　● 当前案例','font-size="20" fill="#435c58"')+'</g></svg>\n';
+ const legend='实线表示工作与证据　虚线表示反例、修订或重验'+(active?'　● 当前案例':'');
+ return svg+text(600,915,legend,'font-size="18" fill="#435c58"')+text(600,940,'AWM · Pan et al. (2026) · arXiv:2610.40503v2　｜　双域协同 2.0 项目流程图','font-size="16" fill="#435c58"')+'</g></svg>\n';
 }

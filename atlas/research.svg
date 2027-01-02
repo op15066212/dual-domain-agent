@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 494" width="600" height="494" role="img" aria-labelledby="sets-title sets-desc" font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle">
+<title id="sets-title">AWM 研究主题的三个集合</title>
+<desc id="sets-desc">同一与差异、演化与相互作用、认识与修正相交。恢复后的身份、交错中的行动和观察者的证据可以共同决定下一步。</desc>
+<rect width="600" height="494" rx="24" fill="#faf9f4"/>
+<g stroke-width="2.2" fill-opacity=".16">
+<circle cx="211" cy="163" r="151" fill="#319e91" stroke="#006962"/>
+<circle cx="389" cy="163" r="151" fill="#e78a51" stroke="#a23e1b"/>
+<circle cx="300" cy="301" r="151" fill="#9372c3" stroke="#694495"/>
+</g>
+<g font-weight="700" font-size="24">
+<text x="165" y="135" fill="#00554e">同一与差异</text>
+<text x="439" y="135" font-size="20" fill="#883011">演化与相互作用</text>
+<text x="300" y="362" fill="#55337f">认识与修正</text>
+</g>
+<g font-size="18" fill="#233d3e">
+<text x="159" y="168">什么仍是同一？</text>
+<text x="441" y="168">什么会改变？</text>
+<text x="300" y="396">凭什么知道？</text>
+<text x="300" y="120">延续</text>
+<text x="211" y="270">核验</text>
+<text x="389" y="270">反馈</text>
+</g>
+<circle cx="300" cy="207" r="37" fill="#172e30"/>
+<text x="300" y="214" fill="white" font-size="20" font-weight="700">恢复</text>
+<text x="300" y="479" font-size="15" fill="#435c58">AWM · Pan et al. (2026) · arXiv:2610.40503v2　｜　双域协同研究地图</text>
+</svg>

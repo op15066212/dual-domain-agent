@@ -10,7 +10,7 @@ else:
     from release_input import release_input
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('v2-0.html', 'v2-0.svg', 'graph.mjs', 'case-walkthrough.mjs', 'proof-demo.mjs', 'awm-certificate.json', 'awm-protocol.json', 'awm-lifecycle.json', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt')
+ASSETS = ('research.svg', 'v2-0.html', 'v2-0.svg', 'graph.mjs', 'case-walkthrough.mjs', 'proof-demo.mjs', 'awm-certificate.json', 'awm-protocol.json', 'awm-lifecycle.json', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt')
 
 
 def include(page: str, key: str, data: str) -> str:

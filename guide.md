@@ -207,3 +207,9 @@ cd formal && lake build
 固定模型、工具、预算和未公开样本。两组都使用[双域协同 2.0](PROMPT.md)，仅改变是否要求独立构造反例。先登记预测准确性、发现错误后的修正率、旧任务退化上限和无法判定的条件。交换两组的样本顺序，复核效果能否重复。若两组实际都构造了相同的反例，就不能把差异归因于这项要求。
 
 [三槽示例](examples/awm.py) 只检验模型内的判断。这项对照试验还需独立数据。
+
+## AWM 来源与本项目的范围
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）提出了 AWM。原论文 [Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。[作者项目页](https://ephemeral6.github.io/awm-site/)。
+
+原论文研究如何从陌生环境的交互中建立可执行模型，并用 Lean 4 证明可达性与不可能性。双域协同、集合地图和运行中交错的检验方法是本项目的应用与延伸。原论文在离散游戏环境中的结果不直接证明这些延伸。

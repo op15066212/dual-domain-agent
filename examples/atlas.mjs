@@ -44,6 +44,10 @@ if (process.argv.includes('--lean')) {
   assert.equal(rows.length, 1);
   assert.deepEqual(JSON.parse(rows[0]), {case:certificate, protocol, lifecycle}, '网页数据必须与 Lean 的实际计算一致');
 }
+const diagram = graph();
+assert.ok(!diagram.includes('● 当前案例') && graph('当前理解').includes('● 当前案例'));
+for (const label of ['已有独立整体验收','反例或证据不足','符合且原题已验收','另做迁移对照'])
+  assert.ok(diagram.includes(label), label);
 const labels = nodes.map(([name]) => name);
 assert.equal(new Set(labels).size, labels.length);
 assert.ok(labels.includes('当前理解') && labels.includes('显形观察'));

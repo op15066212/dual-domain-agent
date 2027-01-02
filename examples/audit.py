@@ -151,19 +151,15 @@ def audit_release(root: Path) -> None:
     require(version == VERSION, '版本不一致')
     page = read('atlas/' + filename(version))
     charter = [line for line in PLAIN.splitlines() if line]
-    # The pair of questions opens the page. The remaining charter follows the interactive case.
-    lead = page.partition('<article>')[2].partition('</article>')[0]
     body = page.partition('id="principles"')[2].partition('<details>')[0]
-    items = [line.strip() for line in (lead + '\n' + body).splitlines()]
     expected = []
     for line in charter:
-        tag = 'h1' if line == QUESTION else 'strong' if not line.endswith(('。', '？')) else 'p'
+        tag = 'strong' if not line.endswith(('。', '？')) else 'p'
         expected.append(f'<{tag}>{line}</{tag}>')
-    boundary = expected.index('<strong>探索纲领</strong>')
-    require([item for item in items if item in expected] == expected and
-            all(page.count(item) == 1 for item in expected) and
-            all(item in lead for item in expected[:boundary]) and all(item in body for item in expected[boundary:]),
-            '网页纲领缺句、重复、错序或版本不一致')
+    require([line.strip() for line in body.splitlines() if line.strip() in expected] == expected and
+            all(page.count(item) == 1 for item in expected), '网页纲领缺句、重复、错序或版本不一致')
+    require(page.index('id="sets"') < page.index('id="map"') and
+            'src="research.svg"' in page and 'href="#sets"' in page, '研究地图入口缺失')
     require(page.count('<!doctype html>') == 1 and page.rstrip().endswith('</html>') and
             '可说域' in page and '显形域' in page and
             '<figure id="2.0">' in page and '<article>' in page and

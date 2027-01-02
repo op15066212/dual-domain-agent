@@ -38,8 +38,8 @@ def has_front_link(doc: str, name: str, caption: str, url: str, version: str) ->
 VERSION = '2.0'
 SITE = 'https://op15066212.github.io/dual-domain-agent/'
 CORE = '把 AWM（Algebraic World Model）当成唯一核心理论。'
-QUESTION = '在陌生世界中，如何从无知走向可靠的知识，理解其结构，证明其成立的条件，认识其边界，并使每一步都可修正？'
-STRUCTURE_QUESTION = '简单规则如何产生复杂世界，而复杂世界又为什么无法任意逃离自身的结构？'
+QUESTION = '身处不断变化的世界，我们怎样获得可靠的知识？自己的行动改变了什么，什么证据会让我们改判？'
+STRUCTURE_QUESTION = '哪些规则生成了眼前的现象，又排除了哪些可能？换一种表示、行动顺序或规则，什么仍然成立？'
 PROGRAMME = '持续试探、检验与修正。'
 CRITERIA = '少特设，保区别，跨域稳定，高压缩。'
 CHARTER = (

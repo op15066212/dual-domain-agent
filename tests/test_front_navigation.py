@@ -33,14 +33,18 @@ class FrontNavigation(unittest.TestCase):
         files = site_files(ROOT)
         self.assertEqual(files['index.html'], files['v2-0.html'])
         self.assertEqual(files['prompt-2-0.txt'].decode().strip(), body.strip())
-        self.assertEqual(set(files), {'index.html', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
+        self.assertEqual(set(files), {'index.html', 'research.svg', 'v2-0.html', 'v2-0.svg', 'prompt-2-0.txt',
                                      'graph.mjs', 'case-walkthrough.mjs', 'history.mjs', 'evolution.html', 'history-prompt-1-9.txt',
                                      'awm-certificate.json', 'awm-protocol.json', 'awm-lifecycle.json', 'proof-demo.mjs'})
         page = files['index.html'].decode()
-        self.assertIn(f'<h1>{QUESTION}</h1>', page)
+        self.assertIn('<h1>身处变化之中，怎样获得可靠、可修正的知识？</h1>', page)
+        self.assertEqual(page.count(QUESTION), 1)
+        self.assertLess(page.index('id="sets"'), page.index('id="map"'))
+        self.assertIn('href="research.svg"', page)
+        self.assertIn('恢复', files['research.svg'].decode())
         self.assertEqual(body.count(STRUCTURE_QUESTION), 1)
         self.assertEqual(page.count(STRUCTURE_QUESTION), 1)
-        self.assertLess(page.index(f'<h1>{QUESTION}</h1>'), page.index(STRUCTURE_QUESTION))
+        self.assertLess(page.index(f'<p>{QUESTION}</p>'), page.index(STRUCTURE_QUESTION))
         self.assertLess(page.index(STRUCTURE_QUESTION), page.index(PROGRAMME))
         self.assertIn('现实里却出现一条合法捷径', page)
         self.assertIn('id="shortcut-certificate"', page)
@@ -70,6 +74,15 @@ class FrontNavigation(unittest.TestCase):
         self.assertIn('HISTORY.md', page)
         for minor in range(10):
             self.assertIn(f'<b>1.{minor} ', page)
+
+    def test_source_follows_each_public_view(self):
+        files = site_files(ROOT)
+        for name in ('research.svg', 'v2-0.svg', 'prompt-2-0.txt', 'index.html'):
+            self.assertIn('arXiv:2610.40503v2', files[name].decode())
+        for doc in (read('README.md'), read('guide.md'), read('AWM-map.md'), files['index.html'].decode()):
+            for author in ('Guancheng Pan', 'Qixin Tan', 'Yang Yuan', 'Andrew Chi-Chih Yao'):
+                self.assertIn(author, doc)
+            self.assertIn('https://arxiv.org/abs/2610.40503v2', doc)
 
     def test_release_rejects_ambiguous_prompt_label(self):
         home = read('README.md').replace(' · [读 1.0–1.9 演化记录]', ' · [取用纯文本提示词]')

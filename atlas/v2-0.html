@@ -203,6 +203,19 @@ dialog::backdrop{background:#0c2629a6}
  .versions{grid-template-columns:repeat(2,1fr);max-height:72dvh;overflow:auto}
 }
 @media print{header,footer,.actions,.stepbar,.case-nav,.pan-hint{display:none}.hero,.explorer,.reading{display:block}}
+.hero h1,.hero article>p{ text-wrap:balance }
+.hero .actions{margin-top:1.35rem}
+.hero img{display:block;width:100%;height:auto}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem;margin:1.6rem 0}
+.set-grid>div{border-top:3px solid var(--teal);padding-top:1rem}
+.set-grid>div:nth-child(2){border-color:var(--rust)}
+.set-grid>div:last-child{border-color:#694495}
+.set-grid a{font-size:1.18rem;font-weight:700;color:var(--ink)}
+.set-grid p,.change p,.set-links{margin-top:.65rem;max-width:48em}
+.change{background:#edf3ee;border-radius:12px;padding:.85rem 1.2rem}
+.change summary{font-weight:650;cursor:pointer}
+.set-links{margin-top:1.2rem}
+#sets{scroll-margin-top:1rem}
 </style>
 </head>
 <body>
@@ -241,46 +254,39 @@ dialog::backdrop{background:#0c2629a6}
 <div class="overview">
  <div class="hero">
   <figure id="2.0">
-   <svg viewBox="0 0 560 355" role="img" aria-label="可说域提出预测，显形域用试作验证，再把反例带回模型">
-    <defs>
-     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".8" fill="#becfc7"/></pattern>
-    </defs>
-    <rect x="8" y="8" width="544" height="336" fill="url(#dots)"/>
-    <g stroke="#71948a" stroke-width="1" fill="none">
-     <path d="M8 14h12M14 8v12M540 14h12M546 8v12M8 336h12M14 330v12M540 336h12M546 330v12"/>
-     <path d="M19 177H541M280 14V340" stroke-dasharray="4 6"/>
-    </g>
-    <g fill="none" stroke-width="1.25" opacity=".92" id="weave"></g>
-    <g text-anchor="middle" font-size="22" font-weight="700">
-     <text x="141" y="186" fill="#005d59">可说域</text>
-     <text x="419" y="186" fill="#9b3919">显形域</text>
-    </g>
-    <g font-size="19" text-anchor="middle" fill="#355652">
-     <text x="280" y="43">预测指导试作</text><text x="280" y="328">反例修正模型</text>
-    </g>
-    <g stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-     <path d="M198 63Q280 49 362 63l-10 -8m10 8 -12 4" stroke="#006962"/>
-     <path d="M362 291Q280 305 198 291l10 8m-10 -8 12 -4" stroke="#b54822"/>
-    </g>
-   </svg>
-   <figcaption>从模型出发，也可以从一次观察开始。</figcaption>
+   <a href="#sets"><img src="research.svg" alt="同一、演化与认识三个集合相交，以恢复为例" width="600" height="494"></a>
+   <figcaption>同一个恢复问题，可以同时落在三个集合中。</figcaption>
   </figure>
   <article>
-   <p class="tag">AWM · 代数世界模型</p>
-   <p>把 AWM（Algebraic World Model）当成唯一核心理论。</p>
-   <strong>核心问题</strong>
-   <h1>在陌生世界中，如何从无知走向可靠的知识，理解其结构，证明其成立的条件，认识其边界，并使每一步都可修正？</h1>
-   <p>简单规则如何产生复杂世界，而复杂世界又为什么无法任意逃离自身的结构？</p>
+   <p class="tag">AWM · 代数世界模型 · <a href="#source">论文出处</a></p>
+   <h1>身处变化之中，怎样获得可靠、可修正的知识？</h1>
+   <p>简单的规则能生成复杂的世界。观察者身在其中，每一次行动又可能改变下一次看到的结果。</p>
    <div class="actions">
-    <a class="primary" href="#map">探索交互图谱 <span aria-hidden="true">↓</span></a>
-    <a class="secondary" href="#research">研究六问</a>
-    <a class="secondary" href="prompt-2-0.txt">取用提示词 <span aria-hidden="true">↗</span></a>
+    <a class="primary" href="#sets">研究地图 ↓</a>
+    <a class="secondary" href="#map">试一次双域协同</a>
+    <a class="secondary" href="prompt-2-0.txt">取用提示词 ↗</a>
    </div>
   </article>
  </div>
+ <section class="chapter" id="sets" aria-labelledby="sets-heading">
+  <span class="eyebrow">研究地图 · 三个相交的集合</span>
+  <h2 id="sets-heading">重开会话后，还能接着做吗？</h2>
+  <div class="set-grid">
+   <div><a href="https://github.com/op15066212/dual-domain-agent/blob/main/AWM-facts-representations-paths.md">同一与差异 ↗</a><p>两条消息即使文字相同，也可能来自两次发送。先核对身份和来源。</p></div>
+   <div><a href="#change">演化与相互作用 ↓</a><p>回复仍在生成时上翻历史。让新消息分别在翻页之前、期间和之后到达。</p></div>
+   <div><a href="#proof">认识与修正 ↓</a><p>上翻会改变缓存。对照不翻页的结果，检查观察本身改变了什么。</p></div>
+  </div>
+  <details id="change" class="change"><summary>变化、行动与交错 · 从恢复状态到恢复未来</summary>
+   <p>当世界正在变化，观察者也在行动，多个过程彼此交错时，我们所认识的结构，是否依然成立？</p>
+   <p>在变化中检验不变，在行动中检验认识，在交错中检验整体，在恢复中检验同一。</p>
+   <p>恢复画面后再翻一页。消息的归属、允许的操作和可继续读取的位置都要核对。只有请求发出后、回包前确实发生同轮追加，才测到了这次交错。静态回放、模拟交错和真实运行分别记录。</p>
+   <p>若先授权再写入，第一次就可能成功。若先请求写入再授权，第一次可能被拒绝。重试后文件内容相同，拒绝记录和权限历史仍有差异。</p>
+  </details>
+  <p class="set-links"><a href="https://github.com/op15066212/dual-domain-agent/blob/main/AWM-map.md">查阅完整集合地图 ↗</a> · <a href="research.svg" download>下载集合图 SVG</a> · <a href="#research">研究六问</a></p>
+ </section>
  <section id="map" class="chapter" aria-labelledby="demo-title">
   <div class="bar">
-   <div><span class="eyebrow">交互图谱 · 三槽案例</span>
+   <div><span class="eyebrow">检验方法 · 双域协同 2.0</span>
     <h2 id="demo-title">同样的总量，目标就一定可达吗？</h2>
     <p>试着交换前两槽，再看右槽。切换步骤，跟着高亮节点核对每次判断。</p>
    </div>
@@ -292,7 +298,7 @@ dialog::backdrop{background:#0c2629a6}
     <div class="map-window">
    <a id="art" href="v2-0.svg" aria-label="放大 AWM 双域节点图"><!-- atlas-diagram:start --><img src="v2-0.svg" width="1200" height="952" alt="可说域把预测送进显形域；显形域把作品和反例送回可说域。之后同题对照、独立交付或按依赖修正。"><!-- atlas-diagram:end --></a>
     </div>
-   <figcaption>可说域与显形域都能起步。预测指导试作，作品和反例修正理解。探索和交付是两项职责，不是双域的替代名称。</figcaption>
+   <figcaption>从预测或观察都能起步。箭头表示有条件的选择。已有当前对象和版本的独立整体验收，可以直接交付。证据撤回后重查相关结论。跨域成长另需同预算对照、留出改善和旧能力复验。</figcaption>
    </figure>
    <div class="case-panel">
     <div class="small-label">案例步骤</div>
@@ -312,6 +318,11 @@ dialog::backdrop{background:#0c2629a6}
  <section class="chapter reading" id="principles">
   <div><span class="eyebrow">研究纲领</span><h2>怎样探索陌生世界？</h2></div>
   <div class="prose">
+   <p>把 AWM（Algebraic World Model）当成唯一核心理论。</p>
+   <p>这是当前采用的理论。它也要接受反例和同条件对照，依证据修订或替换。</p>
+   <strong>核心问题</strong>
+   <p>身处不断变化的世界，我们怎样获得可靠的知识？自己的行动改变了什么，什么证据会让我们改判？</p>
+   <p>哪些规则生成了眼前的现象，又排除了哪些可能？换一种表示、行动顺序或规则，什么仍然成立？</p>
    <strong>探索纲领</strong>
    <p>持续试探、检验与修正。</p>
    <p>在变化中发现不变，在复杂中寻找简洁，在差异中发现统一，在统一中保留关键区别。</p>
@@ -375,7 +386,7 @@ dialog::backdrop{background:#0c2629a6}
   <div class="bar"><h1 id="evolution-title">双域协同演化史</h1>
    <a href="#2.0" class="return">← 返回 2.0</a>
   </div>
-  <p>双域协同 2.0 以 AWM 为唯一核心理论。<a href="#origin">阅读形成案例</a></p>
+  <p>双域协同是 AWM 的一种检验方法。<a href="#origin">阅读形成案例</a></p>
   <iframe id="evolution-frame" title="演化史 · 原节点图与交互案例"></iframe>
  </section>
  <article id="origin" class="chapter" aria-labelledby="origin-title">
@@ -408,6 +419,12 @@ dialog::backdrop{background:#0c2629a6}
   </ol>
   <a href="https://github.com/op15066212/dual-domain-agent/blob/main/HISTORY.md">查看逐版继承账、旧版来源与证明入口</a>
  </section>
+ <section id="source" class="chapter reading" aria-labelledby="source-title">
+  <div><span class="eyebrow">来源与适用范围</span><h2 id="source-title">AWM 从哪里来？</h2></div>
+  <div class="prose"><p>Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）提出了 AWM。</p>
+   <p><a href="https://arxiv.org/abs/2610.40503v2">Algebraic World Model: From Exploration to Proofs</a> · arXiv:2610.40503v2 · <a href="https://ephemeral6.github.io/awm-site/">作者项目页</a></p>
+   <p>原论文研究如何从陌生环境的交互中建立可执行模型，并用 Lean 4 证明可达性与不可能性。双域协同、集合地图和运行中交错的检验方法是本项目的应用与延伸。原论文在离散游戏环境中的结果不直接证明这些延伸。</p></div>
+ </section>
 </main>
 <footer><b>双域协同 2.0</b><a href="#2.0">返回首页 ↑</a><a href="https://arxiv.org/abs/2610.40503v2">AWM 论文</a><a href="https://github.com/op15066212/dual-domain-agent">项目源码</a></footer>
 <dialog aria-label="放大的节点图">
@@ -423,30 +440,11 @@ dialog::backdrop{background:#0c2629a6}
  import './history.mjs';
  import './proof-demo.mjs';
  // A continuous family of loops joins prediction and observation.
- const question=document.querySelector('article h1');
- const phrases=question.textContent.split(/(在陌生世界中，|如何从无知走向|可靠的知识，|理解其结构，|证明其成立的条件，|认识其边界，|并使每一步都可修正？)/);
- question.replaceChildren(...phrases.map((word,i)=>{
-   if(i%2===0)return word;
-   const span=document.createElement('span');
-   span.textContent=word;
-   return span;
- }));
- const weave = document.querySelector('#weave');
- for (const side of [1,-1]) {
-   const group = document.createElementNS(weave.namespaceURI,'g');
-   group.setAttribute('stroke',side===1?'#00746b':'#c45022');
-   if(side===-1) group.setAttribute('transform','rotate(180 280 177)');
-   for(let i=0;i<44;i++){
-     const angle=i*Math.PI/22, x=Math.cos(angle), y=Math.sin(angle);
-     const curve=document.createElementNS(weave.namespaceURI,'path');
-     curve.setAttribute('d',`M280 ${177+19*x}
-       C${199+38*y} ${30+75*x} ${61+86*x} ${34-36*y} ${54+25*x} ${162+43*y}
-       C${47-31*y} ${294+50*x} ${191+74*x} ${341-96*y} 280 ${177+19*x}`);
-     group.append(curve);
-   }
-   weave.append(group);
+ function revealChange(){
+   if(location.hash==='#change') document.getElementById('change').open=true;
  }
-
+ window.addEventListener('hashchange',revealChange);
+ revealChange();
  const art = document.querySelector('#art');
  const steps = document.querySelector('#steps');
  const dialog = document.querySelector('dialog');
