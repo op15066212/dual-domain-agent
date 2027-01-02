@@ -1,4 +1,4 @@
-# 双域协同 2.0 · AWM 模型记录
+# 双域协同 2.0 · AWM 模型记录 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 以 [FLOW.md](FLOW.md) 为准。模型和预测在可说域；实物和观察在显形域。证据须能从一侧追到另一侧，不能用摘要代替原件。这里是最小记录结构，不要求每项普通任务都填表。
 
@@ -16,3 +16,9 @@
 最小实例：令观测只包含「操作前后的总数」。当所有动作都守恒，目标总数不同则不可达。但总数相同不等于可达：若唯一允许动作是交换前两项，第三项就无法移动。这是抽象丢掉了区别，不是守恒关系有错。若实测某动作增加总数，则要撤回守恒前提及其支持的现实结论。
 
 [Lean 对照](formal/) · [可复跑实例](examples/awm.py)
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

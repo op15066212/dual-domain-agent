@@ -84,6 +84,21 @@ class FrontNavigation(unittest.TestCase):
                 self.assertIn(author, doc)
             self.assertIn('https://arxiv.org/abs/2610.40503v2', doc)
 
+    def test_awm_citations_survive_standalone_reading(self):
+        source = 'https://arxiv.org/abs/2610.40503v2'
+        for folder in (ROOT, ROOT / 'formal', ROOT / 'atlas', ROOT / 'references'):
+            for path in folder.glob('*.md'):
+                doc = path.read_text(encoding='utf8')
+                if 'awm' not in doc.lower() and '代数世界模型' not in doc:
+                    continue
+                with self.subTest(path=path.name):
+                    tail = doc.rsplit('\n## ', 1)[-1]
+                    self.assertIn(source, tail)
+                    self.assertIn('Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao', tail)
+                    if 'AWM' in doc.splitlines()[0]:
+                        self.assertIn(source, doc.splitlines()[0])
+        self.assertIn(source, site_files(ROOT)['evolution.html'].decode())
+
     def test_release_rejects_ambiguous_prompt_label(self):
         home = read('README.md').replace(' · [读 1.0–1.9 演化记录]', ' · [取用纯文本提示词]')
         with self.assertRaisesRegex(ValueError, '首页提示词入口'):

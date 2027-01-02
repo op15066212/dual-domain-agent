@@ -1,4 +1,4 @@
-# AWM 研究六问：差异的产生、约束与保留
+# AWM 研究六问：差异的产生、约束与保留 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 我认为，这六个问题正在逼近 AWM 的一个更深层次的核心。
 
@@ -425,3 +425,9 @@ f_1\sim_F f_2
 而知识的边界，恰恰出现在我们无法继续消除差异的地方。
 
 这与我们的五项实施原则高度一致，也为它们提供了可以进一步形式化的方向。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

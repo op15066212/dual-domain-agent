@@ -1,4 +1,4 @@
-# AWM · 事实、表示与路径
+# AWM · 事实、表示与路径 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 ## 基本原则
 
@@ -30,3 +30,9 @@
 ## 探索纲领
 
 **在变化中发现不变，在复杂中寻找简洁，在差异中发现统一，在统一中保留关键区别。**
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

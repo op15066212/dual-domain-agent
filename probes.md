@@ -48,3 +48,9 @@
 按 Issue #4 的 2026-12-31 07:54:04 UTC 正文复算。21 行分项之和与主表一致，第六节节选 28 个数值均匹配。各维度原分乘该列百分数后求和除以 20，双域在四个场景依次为 89、90.75、87.50、88.75，排名依次为 1、1、并列 7、5。这是对设计评分的算术核对，不能代替共同任务上的性能对照。
 
 核对第九节所引论文摘要后，仅取可单独检验的想法。[AWM](https://arxiv.org/abs/2610.40503) 用可执行假设对照观察。[EvoBelief](https://arxiv.org/abs/2610.12789) 把意外结果与影响决定的未知作为提出假设的线索。[HarnessWorld](https://arxiv.org/abs/2612.15249) 展望多步、先执行首步，论文的加权预测没有直接用于本例。[Memento 3](https://arxiv.org/abs/2610.11794) 与 [HarnessKG](https://arxiv.org/abs/2612.19018) 分别涉及可执行规则与结构化记忆。[CLS-RSI](https://arxiv.org/abs/2612.35114) 与 [HarnessWeaver](https://arxiv.org/abs/2612.16328) 把局部试验和持久更新分开。[Improving the Improver](https://arxiv.org/abs/2612.14010) 提醒逐代同条件评价，首尾差异可能掩盖波动。未独立复现这些论文的实验。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

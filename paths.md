@@ -78,3 +78,9 @@ Lean 4 的内建等式 `x = y` 属于 `Prop`。由于定义上的证明无关性
 - A. Grothendieck，[Pursuing Stacks，第 I 卷](https://smf.emath.fr/sites/default/files/2022-06/DM20-version-def__sample.pdf)，法国数学会样章及编者导言。重点看弱无穷群胚与同伦型的联系。
 - The Univalent Foundations Program，[Homotopy Type Theory](https://homotopytypetheory.org/book/)，第 2 章，特别是 §2.1、§2.3、§2.10，分别讨论高阶群胚、搬运与单价性。
 - [Lean 4 参考手册，Propositional Equality](https://lean-lang.org/doc/reference/latest/Basic-Propositions/Propositional-Equality/)，见 “Uniqueness of Equality Proofs”。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

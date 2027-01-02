@@ -56,3 +56,9 @@ python -B -m unittest discover -s tests -p test_discovery.py
 ## 还缺什么
 
 按议题 2026-12-31 09:05:20 UTC 版重算，双域和 59 个对照的分项和全部匹配，六种权重下双域名次为 1、1、1、3、2、9（同分同名次）。打分属于提议者判断，未用它推断行为。后续待测包括候选全错时提出新解释、分类本身出错、改变环境后的恢复和多轮迁移。保持 AWM 为唯一核心理论，同一反例也要检查模型、测量方式与核验者。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

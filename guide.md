@@ -1,4 +1,4 @@
-# 双域协同 2.0 · 怎样做一次 AWM 检验
+# 双域协同 2.0 · 怎样做一次 AWM 检验 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 [体验同题检验](https://op15066212.github.io/dual-domain-agent/v2-0.html) · [工作契约](FLOW.md) · [事实、表示与路径](AWM-facts-representations-paths.md) · [研究地图](AWM-map.md)
 

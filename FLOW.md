@@ -1,4 +1,4 @@
-# 双域协同 2.0 · AWM 双域往返
+# 双域协同 2.0 · AWM 双域往返 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 把 AWM（Algebraic World Model）当成唯一核心理论。
 

@@ -71,3 +71,9 @@ AWM 是唯一核心。下列来源提供局部方法。四项方向与其他候�
 |可重复检验|公开枚举与反例|独立断言和私有回放分开|公开样本不能替代宿主|
 |可形式验证|同题、升版、交付分别有定理|检查证明依赖|现实输入须外验|
 |可修正|退化后恢复索引|保留失效分支与判据|若映射错误需重验关联主张|
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

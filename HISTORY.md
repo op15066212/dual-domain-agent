@@ -32,3 +32,9 @@
 `AWM.Dual.evolution_retained` 核验十项已声明历史义务都有 2.0 模型内见证；它不证明历史叙述本身或实际部署已满足全部义务。
 
 旧文原件：[1.0](https://github.com/op15066212/dual-domain-agent/tree/v1.0) · [1.5 长版说明](https://github.com/op15066212/dual-domain-agent/blob/d5081280403ae78513e241ec6ea28ca239e8f3c3/README-1.5.md) · [1.8](https://github.com/op15066212/dual-domain-agent/tree/604f163a51f1e940b804984524fa8ce9174a7f7f) · [1.9 原提示词](https://github.com/op15066212/dual-domain-agent/blob/8f16637e3d76770d25e23f96531ee2cf024492e3/PROMPT.md)。早期各版的原例、后续修订和本仓变更证据不混入现行提示词。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

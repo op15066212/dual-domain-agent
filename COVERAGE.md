@@ -46,3 +46,9 @@
 | 1.9 | 愿望与同题保真 | 同一委托、授权、位置、版本、预算下才可续跑 |
 
 核验入口和模型边界见 [Lean 说明](formal/README.md)。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

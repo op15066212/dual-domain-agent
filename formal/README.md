@@ -1,4 +1,4 @@
-# 双域协同 2.0 · AWM 的 Lean 4 形式化
+# 双域协同 2.0 · AWM 的 Lean 4 形式化 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 在 `formal/` 运行 `lake build`。[`AWMLoop.lean`](AWMLoop.lean) 把不同版本、同题试探、独立观测、修订和实物交付接成一条可检查的链；`AWM.lean`、`AWMBridge.lean`、`DualDomain.lean` 提供局部定理和历史接口。旧模块的复用不构成第二核心理论；逐版见[继承账](../HISTORY.md)。
 
@@ -28,3 +28,9 @@
 核心定理有公理输出。少特设，保区别，跨域稳定，高压缩。可重复检验，可形式验证，可持续修正。让探索的方法，也成为探索的对象。形式验证核对明确前提下可陈述的结论；现实是否满足这些前提、试作是否有用、结果能否迁移，仍须独立复验。
 
 **验收边界。** 这里形式化的是明确的规则与可核验的证据关系，不是把整站叙述当作定理。网页的条件短句解释 Lean 的前提，不另外定义条件。口头意图如何发现、证据是否可信、授权是否真实、作品是否合意，以及跨域效果，仍要在任务现场独立检验。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

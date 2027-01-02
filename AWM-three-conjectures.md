@@ -1,4 +1,4 @@
-# AWM 三个猜想：命运判定、永久逃离与最小充分结构
+# AWM 三个猜想：命运判定、永久逃离与最小充分结构 [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 我认真重新考虑了这三个猜想。
 
@@ -892,3 +892,9 @@ M_T^{\min}=D_T
 这句话既适用于我们研究的世界，也适用于我们建立的世界模型，还适用于我们用来研究世界的方法本身。
 
 它可能是 AWM 最值得继续深入的一条基本原则。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

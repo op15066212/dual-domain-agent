@@ -22,3 +22,9 @@
 - `v2-0.svg` 是无脚本的可下载图；仓根 `creator.svg` 供 README 和旧兼容链接。
 - `evolution.html`、`history.mjs` 是唯一的演化史查看器与导航。顶部 1.0–1.9 在原页切换图和案例；没有 1.x 独立发布页。`history-prompt-1-9.txt` 仅作历史证物。[继承账](../HISTORY.md) 对照历史原件与 2.0。
 - `node examples/atlas.mjs` 检查渲染与静态图一致。改图后先用 `node examples/atlas.mjs --print` 生成新 SVG，核对差异，再用 `python -B examples/audit.py --write-atlas` 更新兼容图。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。

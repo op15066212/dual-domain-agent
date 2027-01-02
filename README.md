@@ -1,10 +1,10 @@
-# 双域协同 2.0 · AWM
+# 双域协同 2.0 · AWM [原论文 ↗](https://arxiv.org/abs/2610.40503v2 "Pan 等，2026 · AWM 原论文")
 
 [在线体验 2.0](https://op15066212.github.io/dual-domain-agent/v2-0.html) · [取用纯文本提示词](https://op15066212.github.io/dual-domain-agent/prompt-2-0.txt) · [读 1.0–1.9 演化记录](双域协同架构演化历史.md) · [事实、表示与路径](AWM-facts-representations-paths.md) · [研究地图](AWM-map.md)
 
 ## 身处变化之中，怎样获得可靠、可修正的知识？
 
-简单的规则能生成复杂的世界。观察者身在其中，每一次观察和行动又可能改变下一次看到的结果。AWM（代数世界模型）用两个问题组织研究。**什么决定了可能与不可能？我们凭什么知道？**
+简单的规则能生成复杂的世界。观察者身在其中，每一次观察和行动又可能改变下一次看到的结果。本项目借鉴 [Pan 等人提出的 AWM（代数世界模型）](https://arxiv.org/abs/2610.40503v2)，用两个问题组织研究。**什么决定了可能与不可能？我们凭什么知道？**
 
 [![三个研究集合相交于恢复问题](atlas/research.svg)](AWM-map.md)
 

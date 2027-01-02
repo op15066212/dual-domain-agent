@@ -93,3 +93,9 @@ e_0=1,\quad k e_k=\sum_{j=1}^k(-1)^{j-1}e_{k-j}p_j.
 > 我只是那矩阵类举例子，而不是说只改矩阵类。
 
 回到双域，下一次有人说“这两个对象可以互换”，可以直接问 **换过以后，接下来哪一步仍然允许做，哪一步可能得到不同的答案？** 这也是[双域互反律](REVIEW-RELATIONS.md#双域互反律)在数学构造中的一个检验。
+
+## AWM 来源
+
+Guancheng Pan、Qixin Tan、Yang Yuan、Andrew Chi-Chih Yao（2026）。[Algebraic World Model: From Exploration to Proofs](https://arxiv.org/abs/2610.40503v2)，arXiv:2610.40503v2。
+
+AWM（代数世界模型）由上述作者提出。本文的双域协同方法与案例属于本项目的应用与延伸。
