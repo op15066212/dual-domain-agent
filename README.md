@@ -46,6 +46,16 @@
 - [菜单里没有关键观察时怎么办](discovery.md) · 三槽盲测、逐次回执与核验反例。
 - [Lean 4](formal/) · [1.0–1.9 继承账](HISTORY.md) · [AWM 论文](https://arxiv.org/abs/2610.40503v2)
 
+### 先选一个可以亲手核对的问题
+
+| 想弄清什么 | 从哪里开始 | 怎样检查 |
+|---|---|---|
+| 两个样品总量一样，能否互相变换？ | [三槽试验](guide.md) | 只交换前两槽，检查第三槽能否改变。再放开一个动作，重查结论。 |
+| 两条记录看起来一样，交接时能否合并？ | [配对反例](misread.md) · [交接规则](REVIEW-RELATIONS.md#双域互反律) | 给两边补上同一条证据，比较接下来允许的动作。 |
+| 两段轨道的奇偶记录相同，涨跌也一样吗？ | [约瑟夫环与考拉兹轨道](https://github.com/op15066212/josephus-collatz-bridge#从-7-到-8-的反例) | 把起点 7 换成 263，按相同规则走八轮。一个终点高于起点，另一个低于起点。 |
+
+[复核方法中的形式化命题](formal/README.md) · [核对数学实例的证据和限制](https://github.com/op15066212/josephus-collatz-bridge/blob/main/docs/EvidenceLedger.md) · [查看配套技能](https://github.com/op15066212/dual-domain-skills)
+
 ![双域协同 2.0：可说域和显形域双向往返](creator.svg)
 
 旧版不再单独发布。顶部演化史可以逐版回看原节点图和案例；历史机制留在 2.0 实现、演化记录和 Git 中。Lean 证明显式规则的后果，不替代现实观察、授权判断或人的体验。
