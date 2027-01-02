@@ -66,7 +66,7 @@
 | E 证据 | 哪些已经核验？ | [覆盖边界](COVERAGE.md)、[核验入口](review.md) |
 | M 检验方法 | 怎样区分仍然可能的解释？ | [试探](probes.md)、[发现新观察](discovery.md)、[路径相容](path-compatibility.md)、[路径互换](paths.md)、[保留关系](REVIEW-RELATIONS.md)、[数学工具](math-toolbox.md) |
 | A 协作与执行 | 谁能在什么条件下做什么？ | [双域提示词](PROMPT.md)、[流程与契约](FLOW.md)、[操作指南](guide.md)。可说域给出预期，显形域核实结果。探索与交付贯穿两域 |
-| A 实例与复核 | 具体在哪些样本和版本上成立？ | [交接误读](misread.md)、[轨道案例](orbit-cases.md)、[运行中翻页](guide.md#两个操作各自成功一起做呢) |
+| A 实例与复核 | 具体在哪些样本和版本上成立？ | [交接误读](misread.md)、[轨道案例](orbit-cases.md)、[运行中翻页](guide.md#两个操作各自成功一起做呢)、[PiDeck #811 与 #816](references/pideck-live.md) |
 
 [继承记录](HISTORY.md)、[演化史](双域协同架构演化历史.md)、[架构评估](双域协同架构设计评估.md)和[榜单分析](主榜前十名架构分析.md)用于追溯选择。历史排名不能替今天的任务作决定。
 

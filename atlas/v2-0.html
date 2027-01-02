@@ -279,6 +279,7 @@ dialog::backdrop{background:#0c2629a6}
   <details id="change" class="change"><summary>变化、行动与交错 · 从恢复状态到恢复未来</summary>
    <p>当世界正在变化，观察者也在行动，多个过程彼此交错时，我们所认识的结构，是否依然成立？</p>
    <p>在变化中检验不变，在行动中检验认识，在交错中检验整体，在恢复中检验同一。</p>
+   <p>我们在 PiDeck <a href="https://github.com/ayuayue/PiDeck/pull/811">#811</a> 中统一时间线，又在 <a href="https://github.com/ayuayue/PiDeck/pull/816">#816</a> 中处理临时消息落在分页边界时的失败。<a href="https://github.com/op15066212/dual-domain-agent/blob/main/references/pideck-live.md">看六种操作顺序怎样检验</a></p>
    <p>恢复画面后再翻一页。消息的归属、允许的操作和可继续读取的位置都要核对。只有请求发出后、回包前确实发生同轮追加，才测到了这次交错。静态回放、模拟交错和真实运行分别记录。</p>
    <p>若先授权再写入，第一次就可能成功。若先请求写入再授权，第一次可能被拒绝。重试后文件内容相同，拒绝记录和权限历史仍有差异。</p>
   </details>
